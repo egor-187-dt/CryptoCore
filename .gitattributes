@@ -2,3 +2,5 @@
 requirements/** -text
 *.py text eol=lf
 *.toml text eol=lf
+# Preserve authoritative NIST response-file checksums.
+*.rsp -text

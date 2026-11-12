@@ -1,0 +1,50 @@
+{
+  "timestamp_utc": "2026-11-09T10:45:51.087025+00:00",
+  "scope": "Original NIST byte-oriented SHA256/SHA3-256 ShortMsg/LongMsg and Monte Carlo response files; original bytes preserved. API accepts whole bytes.",
+  "archives": [
+    {
+      "algorithm": "sha256",
+      "url": "https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Algorithm-Validation-Program/documents/shs/shabytetestvectors.zip",
+      "archive_sha256": "929ef80b7b3418aca026643f6f248815913b60e01741a44bba9e118067f4c9b8",
+      "files": {
+        "tests/vectors/nist/SHA256LongMsg.rsp": {
+          "sha256": "6fac36f37360bcf74ffcf4465c18e30d6d5a04cc90885b901fc3130c16060974",
+          "bytes": 426209,
+          "member": "shabytetestvectors/SHA256LongMsg.rsp"
+        },
+        "tests/vectors/nist/SHA256Monte.rsp": {
+          "sha256": "29ea30c6bb4b84e425fb8c1d731c6bb852dac935825f2bd1143e5d3c4f10bfb9",
+          "bytes": 8751,
+          "member": "shabytetestvectors/SHA256Monte.rsp"
+        },
+        "tests/vectors/nist/SHA256ShortMsg.rsp": {
+          "sha256": "75e1cb83994638481808e225b9eb0c1ebd0c232d952ac42b61abce6363be283c",
+          "bytes": 10299,
+          "member": "shabytetestvectors/SHA256ShortMsg.rsp"
+        }
+      }
+    },
+    {
+      "algorithm": "sha3",
+      "url": "https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Algorithm-Validation-Program/documents/sha3/sha-3bytetestvectors.zip",
+      "archive_sha256": "cd07701af2e47f5cc889d642528b4bf11f8b6eb55797c7307a96828ed8d8fc8c",
+      "files": {
+        "tests/vectors/nist/SHA3_256LongMsg.rsp": {
+          "sha256": "741b75d093aeb1de3536681b5e7e65090a5eca8015eb75c5f9be0feda47660d5",
+          "bytes": 1420540,
+          "member": "SHA3_256LongMsg.rsp"
+        },
+        "tests/vectors/nist/SHA3_256Monte.rsp": {
+          "sha256": "0b387d75eb7bb96070007ae570601675d4527f50295f41c9d0fbc6c03ec48ca4",
+          "bytes": 8801,
+          "member": "SHA3_256Monte.rsp"
+        },
+        "tests/vectors/nist/SHA3_256ShortMsg.rsp": {
+          "sha256": "e75b1ded16e9862eaaef9ad9b89402b9832f86fe818292634b2e54dc6b3540ff",
+          "bytes": 31406,
+          "member": "SHA3_256ShortMsg.rsp"
+        }
+      }
+    }
+  ]
+}

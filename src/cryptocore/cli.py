@@ -18,7 +18,8 @@ def hex16(value: str) -> bytes:
 
 def build_parser() -> argparse.ArgumentParser:
     """Construct the supported CLI; reject abbreviations and unknown flags."""
-    parser = argparse.ArgumentParser(prog="cryptocore", allow_abbrev=False)
+    parser = argparse.ArgumentParser(prog="cryptocore", allow_abbrev=False,
+                                     epilog="Hashing: cryptocore dgst --help")
     parser.add_argument("--algorithm", required=True, choices=("aes",))
     parser.add_argument("--mode", required=True, choices=MODE_NAMES)
     operation = parser.add_mutually_exclusive_group(required=True)
@@ -33,6 +34,10 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     """Return 0 on success, 1 for operation failures, argparse uses 2 for usage."""
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0] == "dgst":
+        from .dgst import main as digest_main
+        return digest_main(argv[1:])
     parser = build_parser()
     args = parser.parse_args(argv)
     if args.iv is not None and (args.encrypt or args.mode == "ecb"):

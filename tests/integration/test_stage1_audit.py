@@ -135,5 +135,6 @@ class SourceAuditTests(unittest.TestCase):
                         self.assertEqual(node.args[1].attr, "MODE_ECB")
                         calls.append(path.name)
         self.assertEqual(calls, ["aes.py"])
-        for future in ("hash", "mac", "kdf", "aead", "modes/gcm.py"):
+        # S4/S5 now authorize hash/mac; future S6/S7 remain out of scope.
+        for future in ("kdf", "aead", "modes/gcm.py"):
             self.assertFalse((ROOT / "src/cryptocore" / future).exists())
