@@ -1,0 +1,460 @@
+{
+  "timestamp_utc": "2026-11-12T20:24:31.587044+00:00",
+  "tools": {
+    "sha256sum": "C:\\Program Files\\Git\\usr\\bin\\sha256sum.exe",
+    "sha3sum": "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\sha3sum",
+    "openssl": "C:\\Program Files\\Git\\usr\\bin\\openssl.exe"
+  },
+  "commands": [
+    {
+      "command": [
+        "C:\\Program Files\\Git\\usr\\bin\\sha256sum.exe",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "sha256sum (GNU coreutils) 8.32\nCopyright (C) 2020 Free Software Foundation, Inc.\nLicense GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>.\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.\n\nWritten by Ulrich Drepper, Scott Miller, and David Madore.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Program Files\\Git\\usr\\bin\\openssl.exe",
+        "version"
+      ],
+      "exit_code": 0,
+      "stdout": "OpenSSL 3.5.3 16 Sep 2025 (Library: OpenSSL 3.5.3 16 Sep 2025)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\perl.exe",
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\sha3sum",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "1.05\r\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\perl.exe",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout": "\r\nThis is perl 5, version 42, subversion 3 (v5.42.3) built for MSWin32-x64-multi-thread\r\n\r\nCopyright 1987-2026, Larry Wall\r\n\r\nPerl may be copied only under the terms of either the Artistic License or the\r\nGNU General Public License, which may be found in the Perl 5 source kit.\r\n\r\nComplete documentation for Perl, including FAQ lists, should be found on\r\nthis system using \"man perl\" or \"perldoc perl\".  If you have access to the\r\nInternet, point your browser at https://www.perl.org/, the Perl Home Page.\r\n\r\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\.venv\\Scripts\\cryptocore.exe",
+        "dgst",
+        "--algorithm",
+        "sha256",
+        "--input",
+        "artifacts/sprint4_completion_20261112/system_compatibility/case0.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  artifacts/sprint4_completion_20261112/system_compatibility/case0.bin\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Program Files\\Git\\usr\\bin\\sha256sum.exe",
+        "artifacts/sprint4_completion_20261112/system_compatibility/case0.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 *artifacts/sprint4_completion_20261112/system_compatibility/case0.bin\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Program Files\\Git\\usr\\bin\\sha256sum.exe",
+        "--text",
+        "artifacts/sprint4_completion_20261112/system_compatibility/case0.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  artifacts/sprint4_completion_20261112/system_compatibility/case0.bin\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\.venv\\Scripts\\cryptocore.exe",
+        "dgst",
+        "--algorithm",
+        "sha3-256",
+        "--input",
+        "artifacts/sprint4_completion_20261112/system_compatibility/case0.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a  artifacts/sprint4_completion_20261112/system_compatibility/case0.bin\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Program Files\\Git\\usr\\bin\\openssl.exe",
+        "dgst",
+        "-sha3-256",
+        "artifacts/sprint4_completion_20261112/system_compatibility/case0.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "SHA3-256(artifacts/sprint4_completion_20261112/system_compatibility/case0.bin)= a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\perl.exe",
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\sha3sum",
+        "-a",
+        "256",
+        "-b",
+        "artifacts/sprint4_completion_20261112/system_compatibility/case0.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a *artifacts/sprint4_completion_20261112/system_compatibility/case0.bin\r\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\perl.exe",
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\sha3sum",
+        "-a",
+        "256",
+        "artifacts/sprint4_completion_20261112/system_compatibility/case0.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a *artifacts/sprint4_completion_20261112/system_compatibility/case0.bin\r\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\perl.exe",
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\sha3sum",
+        "-a",
+        "256",
+        "-t",
+        "artifacts/sprint4_completion_20261112/system_compatibility/case0.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a  artifacts/sprint4_completion_20261112/system_compatibility/case0.bin\r\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\.venv\\Scripts\\cryptocore.exe",
+        "dgst",
+        "--algorithm",
+        "sha256",
+        "--input",
+        "artifacts/sprint4_completion_20261112/system_compatibility/case1.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad  artifacts/sprint4_completion_20261112/system_compatibility/case1.bin\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Program Files\\Git\\usr\\bin\\sha256sum.exe",
+        "artifacts/sprint4_completion_20261112/system_compatibility/case1.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad *artifacts/sprint4_completion_20261112/system_compatibility/case1.bin\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Program Files\\Git\\usr\\bin\\sha256sum.exe",
+        "--text",
+        "artifacts/sprint4_completion_20261112/system_compatibility/case1.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad  artifacts/sprint4_completion_20261112/system_compatibility/case1.bin\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\.venv\\Scripts\\cryptocore.exe",
+        "dgst",
+        "--algorithm",
+        "sha3-256",
+        "--input",
+        "artifacts/sprint4_completion_20261112/system_compatibility/case1.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "3a985da74fe225b2045c172d6bd390bd855f086e3e9d525b46bfe24511431532  artifacts/sprint4_completion_20261112/system_compatibility/case1.bin\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Program Files\\Git\\usr\\bin\\openssl.exe",
+        "dgst",
+        "-sha3-256",
+        "artifacts/sprint4_completion_20261112/system_compatibility/case1.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "SHA3-256(artifacts/sprint4_completion_20261112/system_compatibility/case1.bin)= 3a985da74fe225b2045c172d6bd390bd855f086e3e9d525b46bfe24511431532\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\perl.exe",
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\sha3sum",
+        "-a",
+        "256",
+        "-b",
+        "artifacts/sprint4_completion_20261112/system_compatibility/case1.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "3a985da74fe225b2045c172d6bd390bd855f086e3e9d525b46bfe24511431532 *artifacts/sprint4_completion_20261112/system_compatibility/case1.bin\r\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\perl.exe",
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\sha3sum",
+        "-a",
+        "256",
+        "artifacts/sprint4_completion_20261112/system_compatibility/case1.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "3a985da74fe225b2045c172d6bd390bd855f086e3e9d525b46bfe24511431532 *artifacts/sprint4_completion_20261112/system_compatibility/case1.bin\r\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\perl.exe",
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\sha3sum",
+        "-a",
+        "256",
+        "-t",
+        "artifacts/sprint4_completion_20261112/system_compatibility/case1.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "3a985da74fe225b2045c172d6bd390bd855f086e3e9d525b46bfe24511431532  artifacts/sprint4_completion_20261112/system_compatibility/case1.bin\r\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\.venv\\Scripts\\cryptocore.exe",
+        "dgst",
+        "--algorithm",
+        "sha256",
+        "--input",
+        "artifacts/sprint4_completion_20261112/system_compatibility/case2.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880  artifacts/sprint4_completion_20261112/system_compatibility/case2.bin\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Program Files\\Git\\usr\\bin\\sha256sum.exe",
+        "artifacts/sprint4_completion_20261112/system_compatibility/case2.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880 *artifacts/sprint4_completion_20261112/system_compatibility/case2.bin\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Program Files\\Git\\usr\\bin\\sha256sum.exe",
+        "--text",
+        "artifacts/sprint4_completion_20261112/system_compatibility/case2.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880  artifacts/sprint4_completion_20261112/system_compatibility/case2.bin\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\.venv\\Scripts\\cryptocore.exe",
+        "dgst",
+        "--algorithm",
+        "sha3-256",
+        "--input",
+        "artifacts/sprint4_completion_20261112/system_compatibility/case2.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "9b04c091da96b997afb8f2585d608aebe9c4a904f7d52c8f28c7e4d2dd9fba5f  artifacts/sprint4_completion_20261112/system_compatibility/case2.bin\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Program Files\\Git\\usr\\bin\\openssl.exe",
+        "dgst",
+        "-sha3-256",
+        "artifacts/sprint4_completion_20261112/system_compatibility/case2.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "SHA3-256(artifacts/sprint4_completion_20261112/system_compatibility/case2.bin)= 9b04c091da96b997afb8f2585d608aebe9c4a904f7d52c8f28c7e4d2dd9fba5f\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\perl.exe",
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\sha3sum",
+        "-a",
+        "256",
+        "-b",
+        "artifacts/sprint4_completion_20261112/system_compatibility/case2.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "9b04c091da96b997afb8f2585d608aebe9c4a904f7d52c8f28c7e4d2dd9fba5f *artifacts/sprint4_completion_20261112/system_compatibility/case2.bin\r\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\perl.exe",
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\sha3sum",
+        "-a",
+        "256",
+        "artifacts/sprint4_completion_20261112/system_compatibility/case2.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "9b04c091da96b997afb8f2585d608aebe9c4a904f7d52c8f28c7e4d2dd9fba5f *artifacts/sprint4_completion_20261112/system_compatibility/case2.bin\r\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\perl.exe",
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\sha3sum",
+        "-a",
+        "256",
+        "-t",
+        "artifacts/sprint4_completion_20261112/system_compatibility/case2.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "9b04c091da96b997afb8f2585d608aebe9c4a904f7d52c8f28c7e4d2dd9fba5f  artifacts/sprint4_completion_20261112/system_compatibility/case2.bin\r\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\.venv\\Scripts\\cryptocore.exe",
+        "dgst",
+        "--algorithm",
+        "sha256",
+        "--input",
+        "artifacts/sprint4_completion_20261112/system_compatibility/case3.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "33851e1103c5929e315b9a576f6b44a50c41a4638f749580b97fdbde0bf9c414  artifacts/sprint4_completion_20261112/system_compatibility/case3.bin\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Program Files\\Git\\usr\\bin\\sha256sum.exe",
+        "artifacts/sprint4_completion_20261112/system_compatibility/case3.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "33851e1103c5929e315b9a576f6b44a50c41a4638f749580b97fdbde0bf9c414 *artifacts/sprint4_completion_20261112/system_compatibility/case3.bin\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\.venv\\Scripts\\cryptocore.exe",
+        "dgst",
+        "--algorithm",
+        "sha3-256",
+        "--input",
+        "artifacts/sprint4_completion_20261112/system_compatibility/case3.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "7271bdcf72a11cd83412f3e9d1a0659fd89b6f5e7762e45e078f0d45c8debed9  artifacts/sprint4_completion_20261112/system_compatibility/case3.bin\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Program Files\\Git\\usr\\bin\\openssl.exe",
+        "dgst",
+        "-sha3-256",
+        "artifacts/sprint4_completion_20261112/system_compatibility/case3.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "SHA3-256(artifacts/sprint4_completion_20261112/system_compatibility/case3.bin)= 7271bdcf72a11cd83412f3e9d1a0659fd89b6f5e7762e45e078f0d45c8debed9\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\perl.exe",
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\sha3sum",
+        "-a",
+        "256",
+        "-b",
+        "artifacts/sprint4_completion_20261112/system_compatibility/case3.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "7271bdcf72a11cd83412f3e9d1a0659fd89b6f5e7762e45e078f0d45c8debed9 *artifacts/sprint4_completion_20261112/system_compatibility/case3.bin\r\n",
+      "stderr": ""
+    }
+  ],
+  "cases": [
+    {
+      "algorithm": "sha256",
+      "bytes": 0,
+      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "system_command": "sha256sum",
+      "status": "PASSED",
+      "normalization": "Digest extracted; GNU Windows binary '*' and OpenSSL labels are not part of m4 output"
+    },
+    {
+      "algorithm": "sha3-256",
+      "bytes": 0,
+      "digest": "a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a",
+      "system_command": "openssl dgst -sha3-256",
+      "status": "PASSED",
+      "normalization": "Digest extracted; GNU Windows binary '*' and OpenSSL labels are not part of m4 output"
+    },
+    {
+      "algorithm": "sha256",
+      "bytes": 3,
+      "digest": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+      "system_command": "sha256sum",
+      "status": "PASSED",
+      "normalization": "Digest extracted; GNU Windows binary '*' and OpenSSL labels are not part of m4 output"
+    },
+    {
+      "algorithm": "sha3-256",
+      "bytes": 3,
+      "digest": "3a985da74fe225b2045c172d6bd390bd855f086e3e9d525b46bfe24511431532",
+      "system_command": "openssl dgst -sha3-256",
+      "status": "PASSED",
+      "normalization": "Digest extracted; GNU Windows binary '*' and OpenSSL labels are not part of m4 output"
+    },
+    {
+      "algorithm": "sha256",
+      "bytes": 256,
+      "digest": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880",
+      "system_command": "sha256sum",
+      "status": "PASSED",
+      "normalization": "Digest extracted; GNU Windows binary '*' and OpenSSL labels are not part of m4 output"
+    },
+    {
+      "algorithm": "sha3-256",
+      "bytes": 256,
+      "digest": "9b04c091da96b997afb8f2585d608aebe9c4a904f7d52c8f28c7e4d2dd9fba5f",
+      "system_command": "openssl dgst -sha3-256",
+      "status": "PASSED",
+      "normalization": "Digest extracted; GNU Windows binary '*' and OpenSSL labels are not part of m4 output"
+    },
+    {
+      "algorithm": "sha256",
+      "bytes": 260,
+      "digest": "33851e1103c5929e315b9a576f6b44a50c41a4638f749580b97fdbde0bf9c414",
+      "system_command": "sha256sum",
+      "status": "PASSED",
+      "normalization": "Digest extracted; GNU Windows binary '*' and OpenSSL labels are not part of m4 output"
+    },
+    {
+      "algorithm": "sha3-256",
+      "bytes": 260,
+      "digest": "7271bdcf72a11cd83412f3e9d1a0659fd89b6f5e7762e45e078f0d45c8debed9",
+      "system_command": "openssl dgst -sha3-256",
+      "status": "PASSED",
+      "normalization": "Digest extracted; GNU Windows binary '*' and OpenSSL labels are not part of m4 output"
+    }
+  ],
+  "sha3sum_command": [
+    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\perl.exe",
+    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\sha3sum"
+  ],
+  "literal_sha3sum_status": "PASSED",
+  "status": "PASSED"
+}

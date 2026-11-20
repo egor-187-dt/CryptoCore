@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--phase", required=True, choices=("sprint4", "stage2"))
+    parser.add_argument("--phase", required=True, choices=("sprint4", "sprint4_final", "stage2"))
     parser.add_argument("--full-tests", action="store_true")
     args = parser.parse_args()
     workspace = ROOT / "artifacts/stage2" / (args.phase + "_packaging")
@@ -65,6 +65,9 @@ def main():
                         "cryptocore/dgst.py", "cryptocore/digest_io.py"]
             if not set(required) <= set(members):
                 raise RuntimeError("Wheel omitted a hashing implementation file")
+            # Verify the previous sprints too, not just the six new hash/IO files.
+            required = sorted(p.relative_to(ROOT / "src").as_posix()
+                              for p in (ROOT / "src/cryptocore").rglob("*.py"))
             for relative in required:
                 if archive.read(relative) != (ROOT / "src" / relative).read_bytes():
                     raise RuntimeError(f"Wheel source differs: {relative}")

@@ -4,3 +4,6 @@ requirements/** -text
 *.toml text eol=lf
 # Preserve authoritative NIST response-file checksums.
 *.rsp -text
+# Preserve the exact generated kernels used by the recorded large-file runs.
+src/cryptocore/hash/_keccak.py -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+src/cryptocore/hash/_sha256.py -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

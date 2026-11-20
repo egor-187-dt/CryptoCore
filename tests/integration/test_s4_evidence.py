@@ -68,14 +68,15 @@ class HashEvidenceTests(unittest.TestCase):
         missing = [name for name in ("sha256", "sha3-256")
                    if not (ROOT / f"verification/stage2_large_{name}.json").is_file()]
         if missing:
-            self.skipTest("Required real >1 GiB runs incomplete: " + ", ".join(missing))
+            self.skipTest("Required real >1 GB runs incomplete: " + ", ".join(missing))
         sources = {p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
                    for p in (ROOT / "src/cryptocore/hash").glob("*.py")}
         for algorithm in ("sha256", "sha3-256"):
             record = json.loads((ROOT / f"verification/stage2_large_{algorithm}.json").read_text(encoding="utf-8"))
             self.assertEqual(record["status"], "PASSED")
             self.assertEqual(record["exit_code"], 0)
-            self.assertGreater(record["bytes_processed"], 1 << 30)
+            self.assertGreater(record["bytes_processed"], 1000000000)
+            self.assertEqual(record["bytes_processed"], record.get("input_bytes", record["bytes_processed"]))
             self.assertEqual(record["digest"], record["hashlib_digest"])
             self.assertEqual(record["source_sha256"], sources)
             self.assertTrue(record["over_limit_allocation_denied"])

@@ -1,3 +1,126 @@
+# Спринт 4 завершён — 2026-11-16 UTC
+
+**21/21 Must PASSED**, 85 PASSED / 0 FAILED / 0 ERROR / 0 SKIPPED. Оба полных последовательных прогона завершены; повторять их не требуется. Оригинальный sha3sum подтверждён. Спринт 5 не начат.
+
+Локальный WIP: `bee0b29eadaf675e9305a6d1f83cd20bc63ee08a`. Push и второй коммит не выполнялись. Итоговые правки/отчёты остаются незакоммиченными.
+
+[SPRINT4_REPORT.md](SPRINT4_REPORT.md), [реестр](verification/sprint4_requirements.json), [TESTING.md](TESTING.md).
+
+---
+
+# История продолжения и прежних прерванных запусков
+
+# CryptoCore — обе большие проверки завершены, 2026-11-16
+
+**SHA-256 PASSED:** 1 000 000 001 байт полностью прочитан с нулевого байта, **1690,534 с (28 мин 10,5 с)**, peak working set **23 769 088 байт = 22,668 МиБ**. Digest `9e47f0af13e7ef049b193f9669280ed3bfb4f03e7d3ce2e90116b8bb66ffd5ff` совпал с hashlib и внешним sha256sum. Job Object 96 МиБ и отказ выделения 192 МиБ подтверждены; sleep guard снят. [Результат](verification/stage2_large_sha256.json), [успешный новый execution](verification/sprint4_sha256_large_execution_resume2.json).
+
+**SHA3-256 PASSED** от 12 ноября сохранён и не повторялся: 3067,803 с, peak 22,703 МиБ, тот же размер файла. [Результат](verification/stage2_large_sha3-256.json). Ничего из старых результатов не удалено.
+
+**Сейчас выполняется новый wheel + полная регрессия из отдельной установки** (`tools/verify_stage2_wheel.py --phase sprint4_final --full-tests`). Их успех пока не объявлен. После них — аудит всех 21 Must и итоговые SPRINT4_REPORT.md, REQUIREMENTS_MATRIX.md, TESTING.md, STAGE2_PROGRESS.md. Обе гигабайтные проверки повторять не нужно.
+
+Спринт 5 не начат. Новый коммит/push не выполнялись, HEAD — прежний `bee0b29eadaf675e9305a6d1f83cd20bc63ee08a`.
+
+---
+
+# История до завершения SHA-256
+
+
+# CryptoCore — продолжение 2026-11-16
+
+По новому разрешению пользователя запущена **только собственная SHA-256** с нулевого байта существующего файла 1 000 000 001 байт. Контекст прерванного процесса не сохранялся, возобновление с 45,3% невозможно. Старт нового координатора: **2026-11-16 09:39:20 UTC**. Текущий статус — **RUNNING / NOT_VERIFIED** до полного чтения и независимой сверки.
+
+Готовый SHA3-256 **не повторялся**: сохранённый PASSED, 3067,803 с, peak working set 22,703 МиБ; все пять исходных hash-модулей совпали с сохранёнными SHA-256. Уточнение: полный SHA3 сверялся с hashlib; сохранённый внешний sha3sum-отчёт покрывал короткие входы, а не повторную обработку гигабайтного файла. Новый внешний `sha256sum` подтвердил неизменность всего большого файла за 3,511 с. [Проверка восстановления](verification/sprint4_resume_20261116.json).
+
+До завершения нового прогона и итоговой регрессии подтверждены **17/21 Must С4**. Открыты S4-HASH-4, S4-HASH-5, S4-IO-2, S4-TEST-4. Спринт 5 не начат. Коммиты и push не выполнялись, HEAD — прежний `bee0b29eadaf675e9305a6d1f83cd20bc63ee08a`.
+
+Предыдущий STOP перенесён в `artifacts/sprint4_completion_20261112/resume_20261116/STOP`; прежние progress/log/execution скопированы туда же. Ничего не удалено. Прерванный execution-отчёт сохранён, новый используется отдельно:
+
+```powershell
+.\.venv\Scripts\python.exe tools/verify_large_files.py --bytes 1000000001 --algorithms sha256 --work-dir artifacts/sprint4_completion_20261112/large --metadata verification/sprint4_minimal_input.json --execution-report verification/sprint4_sha256_large_execution_resume2.json --benchmark-report verification/sprint4_resume_sha256_20mib.json --stop-file artifacts/sprint4_completion_20261112/STOP
+```
+
+Каждый worker ограничен Job Object 96 МиБ committed memory, читает по 65536 байт. Временный запрос предотвращения автоматического сна не меняет системные настройки и снимается при выходе. Для корректной остановки создать новый STOP; готовый SHA3-отчёт останется нетронутым:
+
+```powershell
+Set-Content -LiteralPath artifacts/sprint4_completion_20261112/STOP -Value 'Requested pause'
+```
+
+После PASSED SHA-256: новый wheel и полная регрессия С1–С4, аудит 21 Must, REQUIREMENTS_MATRIX.md, SPRINT4_REPORT.md, TESTING.md и STAGE2_PROGRESS.md. Подготовленный генератор итоговой документации исправлен для чтения **успешного resume2-отчёта**, а не старой остановленной проверки. Готовые отчёты старых запусков не перезаписывать; Спринт 5 не начинать.
+
+---
+
+# История до продолжения 16 ноября
+
+
+# CryptoCore — работа остановлена 2026-11-13 (МСК)
+
+Остановлено по явному запросу пользователя. **Активных процессов проверки больше нет; временный запрет сна снят. Новые задачи и тесты не запускать без продолжения от пользователя.**
+
+- **SHA3-256 PASSED:** весь файл 1 000 000 001 байт, 3067,803 с (51 мин 7,8 с), peak working set 22,703 МиБ. Digest совпал с независимым эталоном. [Результат](verification/stage2_large_sha3-256.json). Этот прогон не повторять.
+- **SHA-256 INTERRUPTED / NOT_VERIFIED:** последняя сохранённая точка — 452 984 832 байта (45,30%, 432 МиБ), 1716,971 с. Координатор остановлен через STOP за 1720,139 с, 2026-11-12 21:39:50 UTC; sleep guard снят. Итогового digest и готового `verification/stage2_large_sha256.json` нет. [Прерванный запуск](verification/sprint4_sha256_large_execution.json). Это прерывание пользователем, а не обнаруженное несовпадение хеша.
+- **S4-TEST-3 закрыт:** штатный sha3sum 1.05 из разрешённого portable-пакета работает внутри artifacts; официальный SHA-256 архива проверен, PATH/система не изменены. [Реальные команды](verification/sprint4_system_compatibility_final.json). Три теста внешней совместимости прошли; это не новый полный прогон регрессии.
+- С4: **17/21 Must подтверждены; 4 NOT_VERIFIED:** S4-HASH-4, S4-HASH-5, S4-IO-2, S4-TEST-4. Полная приёмка не объявлена. Итоговая полная регрессия и новый wheel пока не запускались; SPRINT4_REPORT.md и окончательное обновление матрицы не выполнялись.
+- **WIP-коммит:** `bee0b29eadaf675e9305a6d1f83cd20bc63ee08a`. Последующие изменения средств проверки и документации сохранены на диске незакоммиченными. Push не выполнялся. Алгоритмы/CLI CryptoCore при завершении проверки не менялись. Спринт 5 не начат.
+
+Файл данных и все готовые/частичные результаты сохранены. Небольшие файлы остановленного SHA-256 скопированы в `artifacts/sprint4_completion_20261112/pause_20261113/`. STOP оставлен на месте, чтобы предотвратить случайный запуск.
+
+## Продолжение только после нового разрешения пользователя
+
+Контекст SHA-256 не сериализован: потребуется чтение с нулевого байта. Готовую SHA3-256 не повторять. Перед запуском проверить, что SHA-256 действительно ещё не завершён, и перенести STOP в архив; ничего не удалять. Команда использует новое имя execution-отчёта, чтобы не перезаписать историю остановки:
+
+```powershell
+Move-Item -LiteralPath artifacts/sprint4_completion_20261112/STOP -Destination artifacts/sprint4_completion_20261112/pause_20261113/STOP
+.\.venv\Scripts\python.exe tools/verify_large_files.py --bytes 1000000001 --algorithms sha256 --work-dir artifacts/sprint4_completion_20261112/large --metadata verification/sprint4_minimal_input.json --execution-report verification/sprint4_sha256_large_execution_resume2.json --benchmark-report verification/sprint4_resume_sha256_20mib.json --stop-file artifacts/sprint4_completion_20261112/STOP
+```
+
+После успешного SHA-256 — полная регрессия, wheel, аудит 21 Must и итоговые документы. Подготовленный генератор отчёта находится в `artifacts/sprint4_completion_20261112/finalize_docs.py`; при продолжении нужно учесть новое имя SHA-256 execution-отчёта вместо исходного прерванного. Спринт 5 не начинать.
+
+---
+
+# История до остановки
+
+
+# CryptoCore — продолжение Спринта 4, 2026-11-12
+
+**WIP-коммит: `bee0b29eadaf675e9305a6d1f83cd20bc63ee08a`**, без результатов запусков, больших данных и окружений; push не выполнялся. Спринт 5 не начат.
+
+Перед завершением больших проверок: **17/21 Must PASSED, 0 FAILED, 0 BLOCKED, 4 NOT_VERIFIED**. Открыты S4-HASH-4, S4-HASH-5, S4-IO-2, S4-TEST-4.
+
+S4-TEST-3 закрыт реальным `sha256sum` и оригинальным `sha3sum` 1.05 из разрешённого portable Strawberry Perl 5.42.3.1. SHA-256 архива совпал с официальным. Установка, изменение PATH и извлечение компилятора не выполнялись. Доказательства: [toolchain](verification/sprint4_sha3sum_toolchain.json), [команды/вывод](verification/sprint4_system_compatibility_final.json). Первый неудачный отчёт `sprint4_system_compatibility.json` сохранён: он выявил ошибочное предположение проверяющего адаптера о формате Windows, а не несовпадение digest. Штатная утилита на Windows использует binary-маркер `*`; отдельно проверены исходный вызов, binary и text режимы. Формат CryptoCore по ТЗ не менялся.
+
+Замеры на 20 МиБ: SHA3-256 — 65,8425 с (318510 байт/с), SHA-256 — 84,8448 с (247175 байт/с). Оценки для полного файла — 3139,6 и 4045,7 с. [Протокол и память пилота](verification/sprint4_completion_protocol.json).
+
+Размер нового общего файла: **1 000 000 001 байт** — минимум строго больше 1 ГБ = 10^9 байт; исходное m4 указывает ГБ, не ГиБ. Данные: `artifacts/sprint4_completion_20261112/large/large_input.bin`, [metadata](verification/sprint4_minimal_input.json). Старый файл 1 073 741 825 байт и результаты остановки сохранены. Каждый worker ограничен 96 МиБ committed memory; пилот подтвердил отказ выделения 192 МиБ.
+
+**SHA3-256 — PASSED; SHA-256 — RUNNING.** Первый прогон полностью обработал 1 000 000 001 байт за **3067,803 с**. Digest `f90c8ad9529b574e731ae03db825b44d28c61b0f017af9569dc6c19affc482f4` совпал с независимым эталоном; peak working set **23 805 952 байт (22,703 МиБ)**. [Готовый результат SHA3](verification/stage2_large_sha3-256.json) и [исполнение](verification/sprint4_sha3_large_execution.json) сохранены; sleep guard снят. SHA3-256 повторять не нужно. Второй алгоритм использует тот же файл, его отдельный итог будет в `verification/stage2_large_sha256.json`. Промежуточные progress-файлы не подтверждают успех.
+
+Чтобы корректно остановить текущий worker без удаления данных:
+
+```powershell
+Set-Content -LiteralPath artifacts/sprint4_completion_20261112/STOP -Value 'Requested pause'
+```
+
+Координатор проверяет STOP каждые 20 с, завершает свой worker и снимает временный запрет сна. Перед последующим продолжением проверить и архивировать STOP. Контекст хеша не сериализуется: незавершённый алгоритм начинает чтение с нулевого байта; завершённый повторять не нужно.
+
+Команда уже завершённого SHA3-прогона (повторять не нужно):
+
+```powershell
+.\.venv\Scripts\python.exe tools/verify_large_files.py --bytes 1000000001 --algorithms sha3-256 --work-dir artifacts/sprint4_completion_20261112/large --metadata verification/sprint4_minimal_input.json --execution-report verification/sprint4_sha3_large_execution.json --benchmark-report verification/sprint4_resume_sha3_20mib.json --stop-file artifacts/sprint4_completion_20261112/STOP
+```
+
+Текущий отдельный прогон SHA-256, запущенный после полного завершения SHA3:
+
+```powershell
+.\.venv\Scripts\python.exe tools/verify_large_files.py --bytes 1000000001 --algorithms sha256 --work-dir artifacts/sprint4_completion_20261112/large --metadata verification/sprint4_minimal_input.json --execution-report verification/sprint4_sha256_large_execution.json --benchmark-report verification/sprint4_resume_sha256_20mib.json --stop-file artifacts/sprint4_completion_20261112/STOP
+```
+
+После обоих успешных прогонов — полная регрессия, проверка wheel, аудит всех 21 Must и обновление REQUIREMENTS_MATRIX.md, TESTING.md, SPRINT4_REPORT.md. Спринт 5 не начинать.
+
+---
+
+# Историческая диагностика до WIP-коммита и нового запуска
+
+
 # CryptoCore — контрольная точка после восстановления
 
 Дата диагностики: **2026-11-12**. Среда: Windows, Python 3.14.0, существующее `.venv`.

@@ -1,0 +1,52 @@
+{
+  "started_utc": "2026-11-12T20:18:44.936674+00:00",
+  "finished_utc": "2026-11-12T21:09:52.759394+00:00",
+  "algorithm": "sha3-256",
+  "status": "PASSED",
+  "bytes_processed": 1000000001,
+  "seconds": 3067.8030548999086,
+  "bytes_per_second": 325966.16637524875,
+  "chunk_size": 65536,
+  "max_tail_bytes": 128,
+  "digest": "f90c8ad9529b574e731ae03db825b44d28c61b0f017af9569dc6c19affc482f4",
+  "hashlib_digest": "f90c8ad9529b574e731ae03db825b44d28c61b0f017af9569dc6c19affc482f4",
+  "matches_hashlib": true,
+  "input_sha256": "9e47f0af13e7ef049b193f9669280ed3bfb4f03e7d3ce2e90116b8bb66ffd5ff",
+  "over_limit_allocation_bytes": 201326592,
+  "over_limit_allocation_denied": true,
+  "process_memory_limit_bytes": 100663296,
+  "input_path": "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\large\\large_input.bin",
+  "input_bytes": 1000000001,
+  "size_definition": "GB = 1000000000 bytes; m4 requires strictly more than 1 GB",
+  "peak_working_set_bytes": 23805952,
+  "peak_pagefile_bytes": 15781888,
+  "python": "3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "source_sha256": {
+    "src/cryptocore/hash/__init__.py": "121598d1c36bf7ffcb8810bcc529cfb944ea8d70f4c333bccec619dd381ffe98",
+    "src/cryptocore/hash/_keccak.py": "0614a3eea947f9d58b2051da24e3443b213482d3062739f71cd03444e2c6878a",
+    "src/cryptocore/hash/_sha256.py": "66b4d11f2d74d8057569b23c75aed07a3706de2afbd5be5ad82a3f3deb19501d",
+    "src/cryptocore/hash/sha256.py": "f1c9e8a9adc1a0f68cce816d3b1960a3c85b55fe750f31a565de46bed5b713ac",
+    "src/cryptocore/hash/sha3_256.py": "a0fef20e435082f3305e8f11c0089424b5f8c442f3ce50e56c7646e5f4299b31"
+  },
+  "windows_job": {
+    "process_memory_limit": 100663296,
+    "peak_process_commit_bytes": 16310272,
+    "flags": 8448
+  },
+  "command": [
+    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\.venv\\Scripts\\python.exe",
+    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\tools\\verify_large_files.py",
+    "--worker",
+    "sha3-256",
+    "--memory-limit",
+    "100663296",
+    "--result",
+    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\large\\large_sha3-256_worker.json",
+    "--work-dir",
+    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\large",
+    "--metadata",
+    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\verification\\sprint4_minimal_input.json"
+  ],
+  "exit_code": 0
+}

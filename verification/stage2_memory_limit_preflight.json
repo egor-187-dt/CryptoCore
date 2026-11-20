@@ -1,0 +1,10 @@
+{
+  "exit_code": 0,
+  "stdout": "DENIED\n",
+  "stderr": "",
+  "job": {
+    "process_memory_limit": 100663296,
+    "peak_process_commit_bytes": 6217728,
+    "flags": 8448
+  }
+}

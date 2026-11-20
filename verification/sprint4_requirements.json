@@ -1,0 +1,303 @@
+{
+  "timestamp_utc": "2026-11-16T10:12:38.467278+00:00",
+  "counts": {
+    "PASSED": 21
+  },
+  "regression": "verification/sprint4_final_wheel_tests.json",
+  "requirements": [
+    {
+      "id": "S4-STR-1",
+      "priority": "Must",
+      "implemented": "Inherited Git, README, packaging, structure and prior sprint functionality",
+      "status": "PASSED",
+      "tested_by": [],
+      "missing_test_ids": [],
+      "evidence": [
+        "verification/sprint4_final_wheel_tests.json"
+      ]
+    },
+    {
+      "id": "S4-STR-2",
+      "priority": "Must",
+      "implemented": "src/cryptocore/hash; own SHA256/SHA3_256 and generated Python rounds",
+      "status": "PASSED",
+      "tested_by": [],
+      "missing_test_ids": [],
+      "evidence": [
+        "verification/sprint4_final_wheel_tests.json"
+      ]
+    },
+    {
+      "id": "S4-STR-3",
+      "priority": "Must",
+      "implemented": "README documents dgst, files, both algorithms and security properties",
+      "status": "PASSED",
+      "tested_by": [
+        "tests.integration.test_s1_cli_io.PackagingTests.test_git_packaging_and_readme",
+        "tests.integration.test_s4_dgst.DigestCLITests.test_actual_cli_stdout_output_binary_and_empty"
+      ],
+      "missing_test_ids": [],
+      "evidence": [
+        "verification/sprint4_final_wheel_tests.json",
+        "README.md"
+      ]
+    },
+    {
+      "id": "S4-STR-4",
+      "priority": "Must",
+      "implemented": "Setuptools includes all new modules; actual isolated wheel installation",
+      "status": "PASSED",
+      "tested_by": [],
+      "missing_test_ids": [],
+      "evidence": [
+        "verification/sprint4_final_wheel_tests.json",
+        "verification/sprint4_final_packaging.json"
+      ]
+    },
+    {
+      "id": "S4-CLI-1",
+      "priority": "Must",
+      "implemented": "Installed console entry point dispatches dgst",
+      "status": "PASSED",
+      "tested_by": [
+        "tests.integration.test_s4_dgst.DigestCLITests.test_actual_cli_stdout_output_binary_and_empty"
+      ],
+      "missing_test_ids": [],
+      "evidence": [
+        "verification/sprint4_final_wheel_tests.json"
+      ]
+    },
+    {
+      "id": "S4-CLI-2",
+      "priority": "Must",
+      "implemented": "sha256/sha3-256, required input, explicit output and stdin",
+      "status": "PASSED",
+      "tested_by": [
+        "tests.integration.test_s4_dgst.DigestCLITests.test_invalid_cli_and_forbidden_encryption_flags",
+        "tests.integration.test_s4_dgst.DigestCLITests.test_stdin_both_algorithms"
+      ],
+      "missing_test_ids": [],
+      "evidence": [
+        "verification/sprint4_final_wheel_tests.json"
+      ]
+    },
+    {
+      "id": "S4-CLI-3",
+      "priority": "Must",
+      "implemented": "Ordinary dgst rejects key/mode/iv/encrypt/decrypt",
+      "status": "PASSED",
+      "tested_by": [
+        "tests.integration.test_s4_dgst.DigestCLITests.test_invalid_cli_and_forbidden_encryption_flags"
+      ],
+      "missing_test_ids": [],
+      "evidence": [
+        "verification/sprint4_final_wheel_tests.json"
+      ]
+    },
+    {
+      "id": "S4-CLI-4",
+      "priority": "Must",
+      "implemented": "Lowercase digest, two spaces, original path, LF",
+      "status": "PASSED",
+      "tested_by": [
+        "tests.integration.test_s4_dgst.DigestCLITests.test_actual_cli_stdout_output_binary_and_empty"
+      ],
+      "missing_test_ids": [],
+      "evidence": [
+        "verification/sprint4_final_wheel_tests.json"
+      ]
+    },
+    {
+      "id": "S4-HASH-1",
+      "priority": "Must",
+      "implemented": "Own FIPS 180-4, IV/K, message schedule, 64 rounds, 64-bit length and padding",
+      "status": "PASSED",
+      "tested_by": [
+        "tests.unit.test_s4_sha256.SHA256Tests.test_nist_all_short_and_long_messages",
+        "tests.unit.test_s4_sha256.SHA256Tests.test_nist_monte_carlo",
+        "tests.unit.test_s4_sha256.SHA256Tests.test_boundaries_chunks_copy_and_repeat_digest"
+      ],
+      "missing_test_ids": [],
+      "evidence": [
+        "verification/sprint4_final_wheel_tests.json"
+      ]
+    },
+    {
+      "id": "S4-HASH-2",
+      "priority": "Must",
+      "implemented": "Own FIPS 202, 1600-bit sponge, rate 1088/capacity 512, 24 rounds and SHA3 suffix",
+      "status": "PASSED",
+      "tested_by": [
+        "tests.unit.test_s4_sha3.SHA3Tests.test_nist_all_short_and_long_messages",
+        "tests.unit.test_s4_sha3.SHA3Tests.test_nist_monte_carlo",
+        "tests.unit.test_s4_sha3.SHA3Tests.test_rate_boundaries_and_digest_snapshots"
+      ],
+      "missing_test_ids": [],
+      "evidence": [
+        "verification/sprint4_final_wheel_tests.json"
+      ]
+    },
+    {
+      "id": "S4-HASH-4",
+      "priority": "Must",
+      "implemented": "Empty inputs through complete files of 1000000001 bytes",
+      "status": "PASSED",
+      "tested_by": [],
+      "missing_test_ids": [],
+      "evidence": [
+        "verification/sprint4_final_wheel_tests.json",
+        "verification/stage2_large_sha256.json",
+        "verification/stage2_large_sha3-256.json"
+      ]
+    },
+    {
+      "id": "S4-HASH-5",
+      "priority": "Must",
+      "implemented": "Bounded state/tail and file reads; measured full-run working set",
+      "status": "PASSED",
+      "tested_by": [],
+      "missing_test_ids": [],
+      "evidence": [
+        "verification/sprint4_final_wheel_tests.json",
+        "verification/stage2_large_sha256.json",
+        "verification/stage2_large_sha3-256.json"
+      ]
+    },
+    {
+      "id": "S4-HASH-6",
+      "priority": "Must",
+      "implemented": "Exactly 64 lowercase hex digits",
+      "status": "PASSED",
+      "tested_by": [
+        "tests.unit.test_s4_sha256.SHA256Tests.test_types_length_limit_and_bounded_tail",
+        "tests.unit.test_s4_sha3.SHA3Tests.test_types_state_and_domain_separation"
+      ],
+      "missing_test_ids": [],
+      "evidence": [
+        "verification/sprint4_final_wheel_tests.json"
+      ]
+    },
+    {
+      "id": "S4-IO-1",
+      "priority": "Must",
+      "implemented": "Binary file/stdin reads",
+      "status": "PASSED",
+      "tested_by": [
+        "tests.integration.test_s4_dgst.DigestCLITests.test_actual_cli_stdout_output_binary_and_empty",
+        "tests.integration.test_s4_dgst.DigestCLITests.test_stdin_both_algorithms"
+      ],
+      "missing_test_ids": [],
+      "evidence": [
+        "verification/sprint4_final_wheel_tests.json"
+      ]
+    },
+    {
+      "id": "S4-IO-2",
+      "priority": "Must",
+      "implemented": "65536-byte reads under a proven 96 MiB per-process limit",
+      "status": "PASSED",
+      "tested_by": [
+        "tests.integration.test_s4_dgst.DigestCLITests.test_stream_reads_are_bounded_and_partial_read_error"
+      ],
+      "missing_test_ids": [],
+      "evidence": [
+        "verification/sprint4_final_wheel_tests.json",
+        "verification/stage2_large_sha256.json",
+        "verification/stage2_large_sha3-256.json"
+      ]
+    },
+    {
+      "id": "S4-IO-3",
+      "priority": "Must",
+      "implemented": "Identical output-file and stdout bytes",
+      "status": "PASSED",
+      "tested_by": [
+        "tests.integration.test_s4_dgst.DigestCLITests.test_actual_cli_stdout_output_binary_and_empty"
+      ],
+      "missing_test_ids": [],
+      "evidence": [
+        "verification/sprint4_final_wheel_tests.json"
+      ]
+    },
+    {
+      "id": "S4-IO-4",
+      "priority": "Must",
+      "implemented": "Filesystem/partial-write/replace errors, Windows locks, alias protection and output preservation",
+      "status": "PASSED",
+      "tested_by": [
+        "tests.integration.test_s4_dgst.DigestCLITests.test_read_errors_preserve_output_and_do_not_publish_digest",
+        "tests.integration.test_s4_dgst.DigestCLITests.test_output_failures_and_aliases_preserve_files",
+        "tests.integration.test_s4_dgst.DigestCLITests.test_windows_locked_digest_files"
+      ],
+      "missing_test_ids": [],
+      "evidence": [
+        "verification/sprint4_final_wheel_tests.json"
+      ]
+    },
+    {
+      "id": "S4-TEST-1",
+      "priority": "Must",
+      "implemented": "All selected original NIST byte-oriented ShortMsg/LongMsg/Monte Carlo response files",
+      "status": "PASSED",
+      "tested_by": [],
+      "missing_test_ids": [],
+      "evidence": [
+        "verification/sprint4_final_wheel_tests.json",
+        "tests/vectors/nist/SOURCES.json"
+      ]
+    },
+    {
+      "id": "S4-TEST-2",
+      "priority": "Must",
+      "implemented": "Empty SHA-256/SHA3-256 inputs through API and CLI",
+      "status": "PASSED",
+      "tested_by": [
+        "tests.integration.test_s4_dgst.DigestCLITests.test_actual_cli_stdout_output_binary_and_empty"
+      ],
+      "missing_test_ids": [],
+      "evidence": [
+        "verification/sprint4_final_wheel_tests.json"
+      ]
+    },
+    {
+      "id": "S4-TEST-3",
+      "priority": "Must",
+      "implemented": "Real sha256sum and original sha3sum, native binary/text output adaptation",
+      "status": "PASSED",
+      "tested_by": [
+        "tests.integration.test_s4_dgst.HashSystemCompatibilityTests.test_real_sha256sum",
+        "tests.integration.test_s4_dgst.HashSystemCompatibilityTests.test_real_sha3sum"
+      ],
+      "missing_test_ids": [],
+      "evidence": [
+        "verification/sprint4_final_wheel_tests.json",
+        "verification/sprint4_system_compatibility_final.json",
+        "verification/sprint4_sha3sum_toolchain.json"
+      ]
+    },
+    {
+      "id": "S4-TEST-4",
+      "priority": "Must",
+      "implemented": "Sequential full SHA3-256 then SHA-256 on the shared minimum >1 GB file",
+      "status": "PASSED",
+      "tested_by": [
+        "tests.integration.test_s4_evidence.HashEvidenceTests.test_completed_large_hash_runs"
+      ],
+      "missing_test_ids": [],
+      "evidence": [
+        "verification/sprint4_final_wheel_tests.json",
+        "verification/stage2_large_sha256.json",
+        "verification/stage2_large_sha3-256.json"
+      ]
+    }
+  ],
+  "ready": true,
+  "sprint5_started": false,
+  "source_sha256": {
+    "src/cryptocore/hash/sha256.py": "f1c9e8a9adc1a0f68cce816d3b1960a3c85b55fe750f31a565de46bed5b713ac",
+    "src/cryptocore/hash/sha3_256.py": "a0fef20e435082f3305e8f11c0089424b5f8c442f3ce50e56c7646e5f4299b31",
+    "src/cryptocore/hash/_keccak.py": "0614a3eea947f9d58b2051da24e3443b213482d3062739f71cd03444e2c6878a",
+    "src/cryptocore/hash/_sha256.py": "66b4d11f2d74d8057569b23c75aed07a3706de2afbd5be5ad82a3f3deb19501d",
+    "src/cryptocore/hash/__init__.py": "121598d1c36bf7ffcb8810bcc529cfb944ea8d70f4c333bccec619dd381ffe98"
+  }
+}

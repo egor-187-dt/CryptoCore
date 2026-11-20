@@ -39,6 +39,17 @@ def openssl_path() -> str | None:
     return None
 
 
+def sha3sum_command() -> list[str] | None:
+    """Use the original portable script by absolute paths; never modify PATH."""
+    portable = ROOT / "artifacts/sprint4_completion_20261112/sha3sum/perl"
+    interpreter = portable / "bin/perl.exe"
+    script = portable / "bin/sha3sum"
+    if interpreter.is_file() and script.is_file():
+        return [str(interpreter), str(script)]
+    found = shutil.which("sha3sum")
+    return [found] if found else None
+
+
 def run_cli(*args: str) -> subprocess.CompletedProcess:
     """Run the actual installed console entry point, capturing both streams."""
     return subprocess.run([str(CLI), *args], capture_output=True, timeout=60)

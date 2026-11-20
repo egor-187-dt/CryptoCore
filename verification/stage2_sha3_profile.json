@@ -1,0 +1,15 @@
+{
+  "timestamp_utc": "2026-11-09T11:05:28.507406+00:00",
+  "algorithm": "sha3-256",
+  "bytes": 65536,
+  "seconds": 0.12701239995658398,
+  "bytes_per_second": 515981.1169807188,
+  "expected_gib_plus_one_seconds": 2080.9711628267273,
+  "hashlib_seconds": 0.00019910000264644623,
+  "digest": "bbf9ee3fe69e96f0399d3aeafbb073de5b3ad525c8b3a85b29a36ae5f9829e91",
+  "matches_hashlib": true,
+  "python": "3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]",
+  "jit_enabled": false,
+  "profiled": true,
+  "implementation_sha256": "a0fef20e435082f3305e8f11c0089424b5f8c442f3ce50e56c7646e5f4299b31"
+}

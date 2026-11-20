@@ -1,0 +1,25 @@
+{
+  "timestamp_utc": "2026-11-16T09:38:12.643383+00:00",
+  "head": "bee0b29eadaf675e9305a6d1f83cd20bc63ee08a",
+  "branch": "master",
+  "sha3_saved_result_valid": true,
+  "sha3_rerun": false,
+  "sha3_independent_evidence_scope": "Full original run compared to hashlib; saved sha3sum report covers small inputs, not a full-file sha3sum invocation",
+  "source_mismatches": [],
+  "input_bytes": 1000000001,
+  "input_sha256": "9e47f0af13e7ef049b193f9669280ed3bfb4f03e7d3ce2e90116b8bb66ffd5ff",
+  "sha256sum": {
+    "command": [
+      "C:/Program Files/Git/usr/bin/sha256sum.exe",
+      "C:/Users/sizov/PycharmProjects/CryptoCore/artifacts/sprint4_completion_20261112/large/large_input.bin"
+    ],
+    "stdout": "9e47f0af13e7ef049b193f9669280ed3bfb4f03e7d3ce2e90116b8bb66ffd5ff *C:/Users/sizov/PycharmProjects/CryptoCore/artifacts/sprint4_completion_20261112/large/large_input.bin\n",
+    "stderr": "",
+    "exit_code": 0,
+    "seconds": 3.5105294003151357
+  },
+  "disk_free_bytes": 71143673856,
+  "prior_sha256_status": "INTERRUPTED",
+  "canonical_sha256_result_exists": false,
+  "future_modules_present": []
+}

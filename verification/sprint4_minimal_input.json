@@ -1,0 +1,12 @@
+{
+  "timestamp_utc": "2026-11-12T20:18:44.517100+00:00",
+  "path": "artifacts/sprint4_completion_20261112/large/large_input.bin",
+  "bytes": 1000000001,
+  "disk_free_before_bytes": 71785275392,
+  "generation_seconds": 6.313342600129545,
+  "generator": "bytes(range(256)) repeated, truncated to the requested length; streaming 1 MiB writes",
+  "reference_digests": {
+    "sha256": "9e47f0af13e7ef049b193f9669280ed3bfb4f03e7d3ce2e90116b8bb66ffd5ff",
+    "sha3-256": "f90c8ad9529b574e731ae03db825b44d28c61b0f017af9569dc6c19affc482f4"
+  }
+}

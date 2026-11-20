@@ -1,0 +1,40 @@
+{
+  "timestamp_utc": "2026-11-12T20:18:37.237246+00:00",
+  "wip_commit": "bee0b29eadaf675e9305a6d1f83cd20bc63ee08a",
+  "minimum_bytes": 1000000001,
+  "size_definition": "GB = 1000000000 bytes, strictly greater by one byte; original m4 says GB, not GiB",
+  "sequence": [
+    "sha3-256",
+    "sha256"
+  ],
+  "benchmarks": {
+    "sha256": {
+      "bytes": 20971520,
+      "seconds": 84.84478980023414,
+      "bytes_per_second": 247175.10703223082,
+      "estimated_full_seconds": 4045.7148497142284
+    },
+    "sha3-256": {
+      "bytes": 20971520,
+      "seconds": 65.84251230023801,
+      "bytes_per_second": 318510.3251281041,
+      "estimated_full_seconds": 3139.6156485595952
+    }
+  },
+  "disk_free_bytes": 71802122240,
+  "memory_preflight": {
+    "pilot_bytes": 65537,
+    "process_limit_bytes": 100663296,
+    "allocation_denied": true,
+    "peak_working_set_bytes": 23982080,
+    "windows_job": {
+      "process_memory_limit": 100663296,
+      "peak_process_commit_bytes": 16113664,
+      "flags": 8448
+    }
+  },
+  "prior_partial_results_preserved": true,
+  "old_input_preserved": "artifacts/stage2/large_input.bin",
+  "new_shared_input": "artifacts/sprint4_completion_20261112/large/large_input.bin",
+  "stop_file": "artifacts/sprint4_completion_20261112/STOP"
+}

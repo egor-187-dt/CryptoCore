@@ -14,7 +14,7 @@ from unittest.mock import patch
 from cryptocore.dgst import main
 from cryptocore.digest_io import check_output_path, digest_input, publish_text
 from cryptocore.hash.sha256 import SHA256
-from tests.support import CLI, ROOT, METRICS, openssl_path, run_cli
+from tests.support import CLI, ROOT, METRICS, openssl_path, run_cli, sha3sum_command
 
 
 class DigestCLITests(unittest.TestCase):
@@ -31,7 +31,8 @@ class DigestCLITests(unittest.TestCase):
 
     def test_actual_cli_stdout_output_binary_and_empty(self):
         for algorithm, reference in (("sha256", hashlib.sha256), ("sha3-256", hashlib.sha3_256)):
-            for data in (b"", self.source.read_bytes(), "Привет, мир!".encode()):
+            # Include a real file crossing the default 65536-byte CLI read size.
+            for data in (b"", self.source.read_bytes(), "Привет, мир!".encode(), bytes(range(256))*256+b"x"):
                 self.source.write_bytes(data)
                 expected = f"{reference(data).hexdigest()}  {self.source}\n".encode("utf-8")
                 result = run_cli(*self.args(algorithm))
@@ -173,6 +174,23 @@ class DigestCLITests(unittest.TestCase):
 
 
 class HashSystemCompatibilityTests(unittest.TestCase):
+    def test_real_sha3sum(self):
+        command = sha3sum_command()
+        if command is None:
+            self.skipTest("Original external sha3sum unavailable")
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "binary.bin"
+            for data in (b"", b"abc", bytes(range(256))*3, b"\r\n\x00\xff\r\n"):
+                path.write_bytes(data)
+                # Explicit binary mode preserves CR/LF on native Windows Perl.
+                external = subprocess.run(command + ["-a", "256", "-b", path.as_posix()],
+                                          capture_output=True, check=True, timeout=30,
+                                          env={**os.environ, "LC_ALL": "C", "LC_CTYPE": "C", "LANG": "C"})
+                own = run_cli("dgst", "--algorithm", "sha3-256", "--input", path.as_posix())
+                self.assertEqual(own.returncode, 0, own.stderr)
+                self.assertEqual(external.stdout.split()[0], own.stdout.split()[0])
+        METRICS["original_sha3sum_compatibility_cases"] = 4
+
     def test_real_sha256sum(self):
         tool = Path("C:/Program Files/Git/usr/bin/sha256sum.exe")
         if not tool.is_file():

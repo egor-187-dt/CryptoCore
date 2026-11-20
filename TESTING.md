@@ -1,37 +1,55 @@
 # Проверки CryptoCore и официальный NIST STS
 
-Дата актуализации: 2026-11-09. **Этап 1: 57/57 Must — PASSED; S3-TEST-3 закрыт реальным запуском NIST STS 2.1.2. Этап 2 проверяется отдельно.**
+Дата актуализации: 2026-11-16. **С1–С3: 57/57 Must PASSED; С4: 21/21 Must PASSED. Спринт 5 не начат.**
 
 ## Проверки Спринта 4
 
 ```powershell
-.\.venv\Scripts\python.exe tests/run_tests.py --report verification/sprint4_functional.json
-.\.venv\Scripts\python.exe tools/verify_stage2_wheel.py --phase sprint4
+.\.venv\Scripts\python.exe tools/verify_stage2_wheel.py --phase sprint4_final --full-tests
+.\.venv\Scripts\python.exe tools/audit_sprint4.py
 ```
 
-Функциональный запуск после исправления адаптера сравнения Windows `sha256sum`: **78 PASSED, 0 FAILED, 0 ERROR, 0 SKIPPED**, 122.614 с. Это регрессия всех прежних тестов и проверки хешей/CLI; она ещё не доказывает завершение тяжёлых проверок. [JSON](verification/sprint4_functional.json), [лог](verification/sprint4_functional.log). Первоначальная ошибка теста сохранена в `artifacts/stage2/sprint4_failed_adapter.*`; проверяемые алгоритмы не менялись из-за неё. Windows GNU `sha256sum` добавляет маркер `*` для бинарного ввода: в совместимости сравниваются hex-значения, а точный формат CryptoCore с двумя пробелами проверяется отдельно.
+Исторический функциональный запуск 9 ноября после исправления адаптера Windows `sha256sum`: **78 PASSED, 0 FAILED, 0 ERROR, 0 SKIPPED**, 122.614 с. Сам по себе он ещё не доказывал завершение тяжёлых проверок. [JSON](verification/sprint4_functional.json), [лог](verification/sprint4_functional.log). Первоначальная ошибка теста сохранена в `artifacts/stage2/sprint4_failed_adapter.*`; проверяемые алгоритмы не менялись из-за неё. Windows GNU `sha256sum` добавляет маркер `*` для бинарного ввода: сравниваются hex-значения, а точный формат CryptoCore с двумя пробелами проверяется отдельно.
 
-Оригинальные byte-oriented NIST CAVP-векторы ShortMsg/LongMsg/Monte Carlo: [источники, исходные имена и SHA-256](tests/vectors/nist/SOURCES.json). Все предоставленные случаи обоих выбранных алгоритмов запускаются; битовые сообщения, не кратные байту, вне контракта `update(bytes)`. Monte Carlo: 100 внешних × 1000 внутренних итераций на алгоритм. Независимый эталон в тестах — `hashlib`; производственный код его не импортирует. Совместимость проверяется настоящими `sha256sum` и `openssl dgst -sha3-256`. Буквальный `sha3sum -a 256` пока отсутствует, поэтому замена должна быть явно отражена в итоговой приёмке S4-TEST-3.
+Команды итоговой проверки выше фактически выполнены 16 ноября после получения обоих полных результатов: **85 PASSED, 0 FAILED, 0 ERROR, 0 SKIPPED**, 135,290 с. Wheel установлен отдельно и проверен вместе с CLI. [Регрессия](verification/sprint4_final_wheel_tests.json), [wheel](verification/sprint4_final_packaging.json), [реестр 21 Must](verification/sprint4_requirements.json). Уже существующие отчёты/окружения защищены от перезаписи; повторять их без причины не нужно. Текущий статус — в [PROGRESS_CHECKPOINT.md](PROGRESS_CHECKPOINT.md).
+
+Обычная повторная регрессия проверяет готовые доказательства больших прогонов, не запускает их снова:
+
+```powershell
+.\.venv\Scripts\python.exe tests/run_tests.py --report verification/local_s4.json
+```
+
+Оригинальные byte-oriented NIST CAVP-векторы ShortMsg/LongMsg/Monte Carlo: [источники, исходные имена и SHA-256](tests/vectors/nist/SOURCES.json). Все предоставленные случаи обоих выбранных алгоритмов запускаются; битовые сообщения, не кратные байту, вне контракта `update(bytes)`. Monte Carlo: 100 внешних × 1000 внутренних итераций на алгоритм. Независимый эталон в тестах — `hashlib`; производственный код его не импортирует.
+
+S4-TEST-3 подтверждён 2026-11-12 реальными `sha256sum`, оригинальным `sha3sum -a 256` 1.05 и дополнительным OpenSSL. Разрешённый portable Strawberry Perl 5.42.3.1 находится в `artifacts/sprint4_completion_20261112/sha3sum/`. [Официальный SHA-256 и состав извлечения](verification/sprint4_sha3sum_toolchain.json), [версии, команды, stdout/stderr](verification/sprint4_system_compatibility_final.json). На native Windows обе sum-утилиты добавляют binary-маркер `*`; сравниваются digest, а явные text-режимы на LF-безопасных данных отдельно подтверждают два пробела и путь. Для бинарных CR/LF применяется `-b`. Переводы stdout CRLF нормализуются к LF. Locale `C` задаётся только дочерним процессам, PATH не меняется. Первый неудачный отчёт проверки формата сохранён отдельно; алгоритмы не менялись.
+
+Воспроизводимое получение разрешённого инструмента без системной установки:
+
+```powershell
+.\.venv\Scripts\python.exe tools/bootstrap_sha3sum.py
+.\.venv\Scripts\python.exe tools/verify_hash_commands.py --report verification/local_system_compatibility.json --work-dir artifacts/local_system_compatibility
+```
 
 Профилирование и измерения до/после оптимизации: `verification/stage2_sha256_{before,after}.json`, `stage2_sha3_{before,after}.json`; исходные профили — `artifacts/stage2/` и `verification/*.profile.txt`. Оптимизация разворачивает фиксированные операции раундов в обычный Python; воспроизводимый генератор — `tools/generate_hash_kernels.py`. Все NIST KAT и регрессия после неё выполнены заново. JIT измерен отдельно, тяжёлый прогон использует обычный Python без JIT.
 
-Реальный большой файл готовится потоково один раз, повторно используется обоими алгоритмами и не входит в Git:
+Сохранённые независимые замеры **12 ноября** на 20 МиБ: SHA3-256 65,8425 с, SHA-256 84,8448 с; [протокол, скорости, оценка времени, пилот и RAM](verification/sprint4_completion_protocol.json). Это исторические оценки, не новое измерение 16 ноября. Общий файл подготовлен потоково один раз. Ниже команды фактически принятых полных прогонов: SHA3 выполнен 12 ноября, SHA-256 завершён после восстановления 16 ноября. **Оба уже PASSED и повторно не запускались.**
 
 ```powershell
-.\.venv\Scripts\python.exe tools/verify_large_files.py
+.\.venv\Scripts\python.exe tools/verify_large_files.py --bytes 1000000001 --algorithms sha3-256 --work-dir artifacts/sprint4_completion_20261112/large --metadata verification/sprint4_minimal_input.json --execution-report verification/sprint4_sha3_large_execution.json --benchmark-report verification/sprint4_resume_sha3_20mib.json --stop-file artifacts/sprint4_completion_20261112/STOP
+.\.venv\Scripts\python.exe tools/verify_large_files.py --bytes 1000000001 --algorithms sha256 --work-dir artifacts/sprint4_completion_20261112/large --metadata verification/sprint4_minimal_input.json --execution-report verification/sprint4_sha256_large_execution_resume2.json --benchmark-report verification/sprint4_resume_sha256_20mib.json --stop-file artifacts/sprint4_completion_20261112/STOP
 ```
 
-Размер **1 073 741 825 байт** (>1 ГиБ), генератор и независимые SHA-256/SHA3-256 — [metadata](verification/stage2_large_input.json). Предварительный замер и лимиты — [план/исполнение](verification/stage2_large_hashes_execution.json). Каждый worker получает реальный Windows Job Object с лимитом committed process memory **96 МиБ** до чтения данных; попытка выделить 192 МиБ обязана завершиться `MemoryError`. Это проверка размера больше **доступной процессу памяти**, а не утверждение, что файл больше физической RAM ноутбука. Чтение — 65536 байт, состояние/хвост ограничены. Запрос `SetThreadExecutionState` предотвращает автоматический сон на время запуска и затем снимается, постоянные настройки Windows не меняются. Явный сон/закрытие крышки этим API не блокируются.
+Размер **1 000 000 001 байт**: минимальное целое число байт строго больше **1 ГБ = 10^9 байт**, как указано в m4; ГиБ в исходном требовании не указан. [Metadata и эталонные SHA-256/SHA3-256](verification/sprint4_minimal_input.json). Старый файл 1 073 741 825 байт и прерванные результаты не изменялись. Каждый worker получает Windows Job Object с лимитом committed process memory **96 МиБ** до чтения данных; попытка выделить 192 МиБ обязана завершиться `MemoryError`. Это проверка размера больше **доступной процессу памяти**, а не всей физической RAM ноутбука. Чтение — 65536 байт; peak working set измеряется PSAPI, private commit — Job Object. Временный `SetThreadExecutionState` предотвращает автоматический сон и затем снимается; постоянные настройки Windows не меняются. Явный сон/закрытие крышки этим API не блокируются.
 
-До завершения обоих процессов большой тест имеет статус **NOT_VERIFIED**. Завершённые JSON связывают результат с SHA-256 исходных модулей; регрессия проверяет их актуальность без повторного многочасового чтения. Скрипт отказывается автоматически перезаписывать завершённые результаты. Повторять тяжёлую проверку следует в отдельной копии workspace или после явного архивирования её собственных результатов; старые проверки Этапа 1 не затрагиваются.
+Оба полных последовательных прогона **PASSED**: SHA3-256 3067.803 с, SHA-256 1690.534 с. Новая полная регрессия из установленного wheel: **85 PASSED, 0 FAILED/ERROR/SKIPPED**. [Отчёт и память](SPRINT4_REPORT.md), [регрессия](verification/sprint4_final_wheel_tests.json). Завершённые JSON связывают результат с SHA-256 исходных модулей; регрессия проверяет их актуальность без повторного многочасового чтения. Скрипт отказывается автоматически перезаписывать завершённые результаты. Повторять тяжёлую проверку следует в отдельной копии workspace или после явного архивирования её собственных результатов; старые проверки Этапа 1 не затрагиваются.
 
-## Регрессия
+## Историческая регрессия Спринтов 1–3
 
 ```powershell
 .\.venv\Scripts\python.exe tests/run_tests.py --report verification/local.json
 ```
 
-Последний фактический запуск: **62 PASSED, 0 FAILED, 0 ERROR, 0 SKIPPED**, 86.109 с. [JSON](verification/nist_sts_regression.json), [лог](verification/nist_sts_regression.log). Код 0 — полный успех; 1 — failures/errors; 2 — обязательная внешняя проверка пропущена. OpenSSL используется реальным subprocess; путь задаётся OPENSSL_EXE или определяется через PATH/Git for Windows.
+Запуск от 2026-11-09: **62 PASSED, 0 FAILED, 0 ERROR, 0 SKIPPED**, 86.109 с. [JSON](verification/nist_sts_regression.json), [лог](verification/nist_sts_regression.log). Он сохранён как историческое доказательство, не выдаётся за новый прогон. Код 0 — полный успех; 1 — failures/errors; 2 — обязательная внешняя проверка пропущена. OpenSSL используется реальным subprocess; путь задаётся OPENSSL_EXE или определяется через PATH/Git for Windows.
 
 Набор проверяет AES KAT, собственные пять режимов, PKCS#7, бинарный полный цикл, CLI, OpenSSL в обоих направлениях, RNG, атомарность файлов и память. tracemalloc измеряет Python-аллокации, не полный RSS. `NISTSTSAvailabilityTests.test_official_nist_sts_all_15` теперь валидирует реальные результаты STS и их происхождение: это не имитация статистических тестов и не новый запуск STS при каждом unittest.
 

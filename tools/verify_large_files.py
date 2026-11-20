@@ -7,7 +7,6 @@ are put in memory-limited Job Objects before any input is read.
 import argparse
 from datetime import datetime, timezone
 import hashlib
-import importlib
 import json
 import os
 from pathlib import Path
@@ -16,6 +15,7 @@ import shutil
 import subprocess
 import sys
 import time
+from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parents[1]
 ARTIFACTS = ROOT / "artifacts" / "stage2"
@@ -121,6 +121,8 @@ def worker(args):
         raise RuntimeError("Hash source changed during the run")
     original = json.loads(INPUT_META.read_text(encoding="utf-8"))
     passed = (count == original["bytes"] and digest == reference == original["reference_digests"][args.worker])
+    from windows_limits import memory_info
+    memory = memory_info(SimpleNamespace(_handle=-1))
     record = {"started_utc": timestamp, "finished_utc": utc(), "algorithm": args.worker,
               "status": "PASSED" if passed else "FAILED", "bytes_processed": count,
               "seconds": elapsed, "bytes_per_second": count / elapsed,
@@ -129,6 +131,10 @@ def worker(args):
               "input_sha256": original["reference_digests"]["sha256"],
               "over_limit_allocation_bytes": 2 * args.memory_limit, "over_limit_allocation_denied": denied,
               "process_memory_limit_bytes": args.memory_limit,
+              "input_path": str(INPUT), "input_bytes": original["bytes"],
+              "size_definition": "GB = 1000000000 bytes; m4 requires strictly more than 1 GB",
+              "peak_working_set_bytes": memory["peak_working_set_bytes"],
+              "peak_pagefile_bytes": memory["peak_pagefile_bytes"],
               "python": sys.version, "platform": platform.platform(), "source_sha256": sources}
     save(args.result, record)
     if not passed:
@@ -141,6 +147,8 @@ def run(args):
     from windows_limits import MemoryJob, memory_info, prevent_sleep
     original = prepare(args.bytes)
     algorithms = args.algorithms
+    if args.stop_file and args.stop_file.exists():
+        raise RuntimeError("Stop file already exists; review it before starting another run")
     for algorithm in algorithms:
         report = VERIFY / f"stage2_large_{algorithm}.json"
         if report.exists():
@@ -153,11 +161,16 @@ def run(args):
             "source_sha256": source_hashes(), "benchmarks": {}}
     for algorithm in algorithms:
         name = "sha256" if algorithm == "sha256" else "sha3"
-        record = json.loads((VERIFY / f"stage2_{name}_after.json").read_text(encoding="utf-8"))
+        benchmark = args.benchmark_report or VERIFY / f"stage2_{name}_after.json"
+        record = json.loads(benchmark.read_text(encoding="utf-8"))
+        if record["algorithm"] != algorithm:
+            raise RuntimeError("Benchmark algorithm differs from selected worker")
         plan["benchmarks"][algorithm] = {"bytes": record["bytes"], "seconds": record["seconds"],
                                           "bytes_per_second": record["bytes_per_second"],
                                           "estimated_seconds": args.bytes / record["bytes_per_second"]}
-    plan_path = VERIFY / "stage2_large_hashes_execution.json"
+    plan_path = args.execution_report or VERIFY / "stage2_large_hashes_execution.json"
+    if plan_path.exists():
+        raise RuntimeError("Execution report already exists; select a new --execution-report")
     save(plan_path, plan)
     print(json.dumps({"preflight": plan}), flush=True)
     children = []
@@ -170,7 +183,8 @@ def run(args):
             result = ARTIFACTS / f"large_{algorithm}_worker.json"
             log = (ARTIFACTS / f"large_{algorithm}.log").open("w", encoding="utf-8")
             command = [sys.executable, str(Path(__file__).resolve()), "--worker", algorithm,
-                       "--memory-limit", str(args.memory_limit), "--result", str(result)]
+                       "--memory-limit", str(args.memory_limit), "--result", str(result),
+                       "--work-dir", str(ARTIFACTS), "--metadata", str(INPUT_META)]
             process = subprocess.Popen(command, cwd=ROOT, stdin=subprocess.PIPE, stdout=log, stderr=log, text=True)
             children.append({"algorithm": algorithm, "process": process, "job": job, "log": log,
                              "result": result, "command": command, "peak_working_set_bytes": 0})
@@ -199,16 +213,19 @@ def run(args):
                         raise RuntimeError(f"{child['algorithm']} failed with exit {process.returncode}; see {child['log'].name}")
                     report = json.loads(child["result"].read_text(encoding="utf-8"))
                     report.update({"windows_job": child["job"].query(),
-                                   "peak_working_set_bytes": child["peak_working_set_bytes"],
+                                   "peak_working_set_bytes": max(report["peak_working_set_bytes"], child["peak_working_set_bytes"]),
                                    "command": child["command"], "exit_code": process.returncode})
                     save(VERIFY / f"stage2_large_{child['algorithm']}.json", report)
                     child["collected"] = True
             print(json.dumps({"elapsed_seconds": time.perf_counter() - began, "workers": snapshot}), flush=True)
             if active:
+                if args.stop_file and args.stop_file.exists():
+                    raise InterruptedError("Stopped by explicit request through --stop-file")
                 time.sleep(20)
         plan.update({"status": "PASSED", "finished_utc": utc(), "wall_seconds": time.perf_counter() - began})
     except BaseException as error:
-        plan.update({"status": "FAILED", "error": str(error), "finished_utc": utc(),
+        plan.update({"status": "INTERRUPTED" if isinstance(error, InterruptedError) else "FAILED",
+                     "error": str(error), "finished_utc": utc(),
                      "wall_seconds": time.perf_counter() - began})
         raise
     finally:
@@ -223,18 +240,31 @@ def run(args):
 
 
 def main():
+    global ARTIFACTS, INPUT, INPUT_META
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--bytes", type=int, default=(1 << 30) + 1)
-    parser.add_argument("--algorithms", nargs="+", choices=("sha256", "sha3-256"), default=["sha256", "sha3-256"])
+    parser.add_argument("--bytes", type=int, default=1000000001)
+    parser.add_argument("--algorithms", nargs="+", choices=("sha256", "sha3-256"))
     parser.add_argument("--memory-limit", type=int, default=96 * 1024 * 1024)
     parser.add_argument("--worker", choices=("sha256", "sha3-256"))
     parser.add_argument("--result", type=Path)
+    parser.add_argument("--work-dir", type=Path, default=ARTIFACTS)
+    parser.add_argument("--metadata", type=Path, default=INPUT_META)
+    parser.add_argument("--execution-report", type=Path)
+    parser.add_argument("--benchmark-report", type=Path)
+    parser.add_argument("--stop-file", type=Path)
     args = parser.parse_args()
+    ARTIFACTS = args.work_dir.resolve()
+    INPUT = ARTIFACTS / "large_input.bin"
+    INPUT_META = args.metadata.resolve()
+    if not ARTIFACTS.is_relative_to(ROOT / "artifacts"):
+        parser.error("--work-dir must stay inside the project's artifacts directory")
     if args.worker:
         worker(args)
     else:
-        if args.bytes <= (1 << 30):
-            parser.error("Acceptance run must use more than 1 GiB")
+        if not args.algorithms or len(args.algorithms) != 1:
+            parser.error("Select exactly one algorithm per invocation; run them sequentially")
+        if args.bytes <= 1000000000:
+            parser.error("Acceptance run must use more than 1 GB (1000000000 bytes)")
         if args.memory_limit < 48 * 1024 * 1024 or args.memory_limit >= args.bytes:
             parser.error("Memory limit must be >=48 MiB and smaller than the file")
         run(args)

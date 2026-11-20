@@ -1,0 +1,8 @@
+{
+  "bytes": 65536,
+  "seconds_profiled": 0.14309500018134713,
+  "bytes_per_second_profiled": 457989.4469893772,
+  "estimated_gib_seconds_profiled": 2344.4684851546476,
+  "digest": "7daca2095d0438260fa849183dfc67faa459fdf4936e1bc91eec6b281b27e4c2",
+  "jit_enabled": false
+}

@@ -1,0 +1,31 @@
+{
+  "timestamp_utc": "2026-11-16T09:39:20.877223+00:00",
+  "status": "PASSED",
+  "algorithms": [
+    "sha256"
+  ],
+  "bytes": 1000000001,
+  "chunk_size": 65536,
+  "process_memory_limit_bytes": 100663296,
+  "memory_scope": "Committed memory available to each worker process, limited by a Windows Job Object; not physical host RAM",
+  "disk_free_bytes": 71004049408,
+  "source_sha256": {
+    "src/cryptocore/hash/__init__.py": "121598d1c36bf7ffcb8810bcc529cfb944ea8d70f4c333bccec619dd381ffe98",
+    "src/cryptocore/hash/_keccak.py": "0614a3eea947f9d58b2051da24e3443b213482d3062739f71cd03444e2c6878a",
+    "src/cryptocore/hash/_sha256.py": "66b4d11f2d74d8057569b23c75aed07a3706de2afbd5be5ad82a3f3deb19501d",
+    "src/cryptocore/hash/sha256.py": "f1c9e8a9adc1a0f68cce816d3b1960a3c85b55fe750f31a565de46bed5b713ac",
+    "src/cryptocore/hash/sha3_256.py": "a0fef20e435082f3305e8f11c0089424b5f8c442f3ce50e56c7646e5f4299b31"
+  },
+  "benchmarks": {
+    "sha256": {
+      "bytes": 20971520,
+      "seconds": 84.84478980023414,
+      "bytes_per_second": 247175.10703223082,
+      "estimated_seconds": 4045.7148497142284
+    }
+  },
+  "sleep_prevention_result": 2147483648,
+  "finished_utc": "2026-11-16T10:07:40.995423+00:00",
+  "wall_seconds": 1700.1151867997833,
+  "sleep_prevention_released": 2147483649
+}

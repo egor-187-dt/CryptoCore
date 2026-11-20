@@ -137,4 +137,4 @@
 
 ## Текущее состояние этапа 1
 
-С1: 16/16 Must PASSED; С2: 19/19; С3: 22/22, включая настоящий NIST STS. Все 15 семейств/188 подтестов прошли на 100 МБ; регрессия 62 PASSED, без ошибок и пропусков. [NIST_STS_REPORT.md](NIST_STS_REPORT.md), [STAGE1_AUDIT.md](STAGE1_AUDIT.md). Спринт 4 не начинался.
+С1: 16/16 Must PASSED; С2: 19/19; С3: 22/22, включая настоящий NIST STS. Все 15 семейств/188 подтестов прошли на 100 МБ; регрессия 62 PASSED, без ошибок и пропусков. [NIST_STS_REPORT.md](NIST_STS_REPORT.md), [STAGE1_AUDIT.md](STAGE1_AUDIT.md). Спринт 4 завершён: 21/21 Must PASSED; SPRINT4_REPORT.md и verification/sprint4_requirements.json. Спринт 5 не начат.
