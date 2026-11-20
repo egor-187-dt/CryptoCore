@@ -1,6 +1,35 @@
 # Проверки CryptoCore и официальный NIST STS
 
-Дата актуализации: 2026-11-16. **С1–С3: 57/57 Must PASSED; С4: 21/21 Must PASSED. Спринт 5 не начат.**
+Дата актуализации: 2026-11-20. **С1–С5: 99/99 Must PASSED; С5: 21/21. Спринт 6 не начат.**
+
+## Проверки Спринта 5
+
+Фактическая итоговая регрессия С1–С5 из отдельно установленного wheel: **104 PASSED / 0 FAILED / 0 ERROR / 0 SKIPPED**, 138.297 с. [Регрессия](verification/sprint5_wheel_tests.json), [лог](verification/sprint5_wheel_tests.log), [wheel](verification/sprint5_packaging.json), [все Must](verification/sprint5_requirements.json), [отчёт](SPRINT5_REPORT.md). Все прежние 85 тестов пройдены снова. Прежние STS и гигабайтные SHA-прогоны не повторялись.
+
+Обычное повторение (выберите ещё не существующее имя отчёта):
+
+```powershell
+.\.venv\Scripts\python.exe tests/run_tests.py --report verification/local_sprint5.json
+.\.venv\Scripts\python.exe tests/run_tests.py --pattern test_s5*.py --report verification/local_sprint5_only.json
+.\.venv\Scripts\python.exe tools/audit_sprint5.py --output verification/local_sprint5_audit.json
+```
+
+Последняя команда проверяет сохранённую финальную регрессию и evidence; это не новый запуск тестов. Runner отказывается перезаписывать существующие JSON/логи. Исходные RFC-векторы получены непосредственно с RFC Editor: [fixture, URL, SHA-256, разделы](tests/vectors/rfc4231_hmac_sha256.json). tools/prepare_hmac_vectors.py извлекает все семь случаев в новый --output. Случай 5 сравнивает только опубликованный 128-битный префикс, прочие — полные теги. Никакая проверка не подменяет ожидаемое значение вычислением собственной HMAC.
+
+Независимые тесты используют стандартный hmac только как oracle. Проверены 154 сочетания ключа/сообщения, 80 разбиений, API пустого ключа/сообщения, copy/digest/update, вызов compare_digest, 12 CLI сочетаний, 16 ошибок аргументов, подмена одного бита, неверный ключ и повреждённый MAC. Частичные ошибки чтения/fsync/replace и алиасы сохраняют данные. PowerShell-примеры README фактически выполнены: [запуск](verification/sprint5_readme_examples.json).
+
+Отдельный реальный HMAC-файл **100 663 297 байт** обработан за **198.853 с**, working set **22.672 МиБ**, private commit **14.492 МиБ**. Windows Job Object ограничил доступную **процессу** committed memory 64 МиБ до чтения; попытка выделить 128 МиБ отклонена. Это не утверждение о превышении всей физической RAM компьютера. Пилот 1 МиБ и предварительная оценка времени сохранены; результат полностью совпал с независимым hmac. [Пилот](verification/sprint5_memory_pilot.json), [протокол](verification/sprint5_memory_protocol.json), [полный прогон](verification/sprint5_memory.json).
+
+Фактически исполненные команды подготовки/приёмки (результаты уже существуют, повторно в этом workspace не запускать):
+
+```powershell
+.\.venv\Scripts\python.exe tools/verify_hmac_memory.py --pilot
+.\.venv\Scripts\python.exe tools/verify_hmac_memory.py --full
+.\.venv\Scripts\python.exe tools/verify_stage2_wheel.py --phase sprint5 --full-tests
+.\.venv\Scripts\python.exe tools/audit_sprint5.py
+```
+
+Для нового эксперимента нужна отдельная копия проекта/набор результатов; инструменты сохраняют прежние файлы и отказываются их перезаписывать. Данные, wheel, venv и логи worker находятся внутри artifacts/. При явном запросе остановки файл artifacts/sprint5_20261120/memory/STOP или Ctrl+C прерывает worker, оставляя статус INTERRUPTED, а не PASSED. Временный запрос предотвращения сна снят; постоянные настройки Windows не менялись.
 
 ## Проверки Спринта 4
 

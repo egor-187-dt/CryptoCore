@@ -1,6 +1,6 @@
 # CryptoCore
 
-Учебная потоковая CLI-утилита шифрования файлов AES-128 и хеширования SHA-256/SHA3-256. Режимы AES и хеш-функции реализованы в проекте; библиотека предоставляет только AES-блок.
+Учебная потоковая CLI-утилита шифрования файлов AES-128, хеширования SHA-256/SHA3-256 и аутентификации HMAC-SHA256. Режимы AES и хеш-функции реализованы в проекте; библиотека предоставляет только AES-блок.
 
 ## Установка и сборка (PowerShell, Python 3.14)
 
@@ -81,7 +81,31 @@ cryptocore --algorithm aes --mode cbc --decrypt --key 2b7e151628aed2a6abf7158809
 
 Формат: 64 строчных hex-символа, **два пробела**, исходный путь, перевод строки. `--output` записывает те же UTF-8/LF байты вместо stdout. `--input -` читает бинарный stdin; аргументы шифрования у `dgst` запрещены. Файлы читаются по 65536 байт; результат публикуется атомарно, при ошибке прежний output сохраняется. Для библиотечного API доступны `cryptocore.hash.SHA256` и `SHA3_256`: `update(bytes) -> None`, `digest() -> bytes`, `hexdigest() -> str`, независимый `copy()`. Повторный digest не меняет состояние, после него можно продолжать update.
 
-Оригинальные byte-oriented NIST KAT (ShortMsg, LongMsg и Monte Carlo) находятся в `tests/vectors/nist/`, происхождение и SHA-256 файлов — в `SOURCES.json`. Спринт 4 завершён: **21/21 Must PASSED**, полный файл 1 000 000 001 байт проверен обоими алгоритмами. Новая регрессия установленного wheel: **85 PASSED, 0 FAILED/ERROR/SKIPPED**. [Отчёт и доказательства](SPRINT4_REPORT.md), [состояние Этапа 2](STAGE2_PROGRESS.md). Спринт 5 не начат.
+Оригинальные byte-oriented NIST KAT (ShortMsg, LongMsg и Monte Carlo) находятся в `tests/vectors/nist/`, происхождение и SHA-256 файлов — в `SOURCES.json`. Спринт 4 завершён: **21/21 Must PASSED**, полный файл 1 000 000 001 байт проверен обоими алгоритмами. Новая регрессия установленного wheel: **85 PASSED, 0 FAILED/ERROR/SKIPPED**. [Отчёт и доказательства](SPRINT4_REPORT.md), [состояние Этапа 2](STAGE2_PROGRESS.md). Спринт 5 завершён: **21/21 Must PASSED**, новая регрессия С1–С5 из wheel — **104 PASSED**, без ошибок и пропусков. [Отчёт С5](SPRINT5_REPORT.md). Спринт 6 не начат.
+
+### Спринт 5: HMAC-SHA256
+
+HMAC проверяет подлинность и целостность сообщения с общим **секретным ключом**. Реализована конструкция RFC 2104: `SHA256((K0 xor opad) || SHA256((K0 xor ipad) || message))`, где ключ длиннее 64 байт сначала хешируется, короткий дополняется нулями, `ipad=0x36`, `opad=0x5c`. Используется собственная SHA-256 CryptoCore; библиотека `hmac` предоставляет только `compare_digest` для сравнения тегов. Эталонные векторы — [RFC 4231](https://www.rfc-editor.org/rfc/rfc4231.html).
+
+Пример PowerShell с публичным демонстрационным ключом (для настоящих данных нужен отдельный случайный секретный ключ):
+
+```powershell
+New-Item -ItemType Directory -Force artifacts/hmac-demo | Out-Null
+[System.IO.File]::WriteAllBytes((Join-Path (Get-Location) 'artifacts/hmac-demo/message.bin'), [System.Text.Encoding]::UTF8.GetBytes('message'))
+$macKey = '00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff'
+.\.venv\Scripts\cryptocore.exe dgst --algorithm sha256 --hmac --key $macKey --input artifacts/hmac-demo/message.bin
+.\.venv\Scripts\cryptocore.exe dgst --algorithm sha256 --hmac --key $macKey --input artifacts/hmac-demo/message.bin --output artifacts/hmac-demo/message.mac
+.\.venv\Scripts\cryptocore.exe dgst --algorithm sha256 --hmac --key $macKey --input artifacts/hmac-demo/message.bin --verify artifacts/hmac-demo/message.mac
+$LASTEXITCODE
+```
+
+Генерация выдаёт `64_строчных_hex_символа INPUT_FILE_PATH` с **одним пробелом** и LF, либо записывает те же UTF-8 байты через `--output`. Обычный хеш сохраняет два пробела. `--verify FILE` читает полный 256-битный тег из первого hex-токена UTF-8 файла; допускаются BOM, пробельные символы и верхний регистр, имя файла игнорируется: проверяемые данные всегда задаёт `--input`. Размер записи ограничен 1 МиБ. Усечённые теги не принимаются. При совпадении stdout содержит `[OK] HMAC verification successful`, код 0; при несовпадении сообщение идёт в stderr, код 1. Ошибки аргументов дают код 2. `--verify` и `--output` несовместимы, ожидаемый MAC не перезаписывается.
+
+Для `--hmac` алгоритм по умолчанию — `sha256`; явно выбранный `sha3-256` отклоняется. `--key` обязателен, строгий hex чётной длины, без пробелов или `0x`; размер не ограничен 16 байтами AES. Явно переданный пустой ключ математически поддерживается, но не обеспечивает секретности. Обычный `dgst` по-прежнему требует алгоритм и отвергает ключ. `--input -` поддерживает бинарный stdin. Файлы читаются по 65536 байт, результат публикуется атомарно после успешного чтения и записи.
+
+API: `from cryptocore.mac import HMAC`; `context = HMAC(key_bytes)`, затем многократные `update(bytes)`, `digest()` (32 байта), `hexdigest()` (64 символа), `copy()`, `verify(expected_bytes) -> bool`. Получение digest не меняет контекст. Для реальных ключей используйте CSPRNG, например существующую `cryptocore.csprng.generate_random_bytes(32)`, и храните ключ отдельно от данных и MAC.
+
+HMAC не шифрует данные; любой обладатель общего ключа может создавать корректные теги, поэтому это не цифровая подпись. Для защиты от повторов протокол должен аутентифицировать соответствующий контекст/номер сообщения. HMAC устраняет проблему наивного `SHA256(key || message)`. Ключ в командной строке может быть виден в истории shell и списке процессов. В Python не гарантируются очистка всех копий ключа и постоянное время всей реализации; безопасный helper используется именно для сравнения тегов. Учебная реализация не заменяет независимый аудит промышленного применения. AES-CMAC не реализован.
 
 ### Спринт 3: ключи и случайность
 

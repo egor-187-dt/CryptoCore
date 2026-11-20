@@ -1,6 +1,6 @@
 # План разработки CryptoCore: восемь спринтов
 
-Дата: 2026-11-06. Целевая среда: Python 3.14, Windows, PyCharm. Это базовый план восьми спринтов. С1–С3 реализованы по порядку; отчёты SPRINT1_REPORT.md–SPRINT3_REPORT.md фиксируют контрольные точки. S3-TEST-3 закрыт реальным NIST STS 2026-11-09; С1–С3 приняты (57/57 Must). С4–С8 не начинались.
+Дата: 2026-11-06. Целевая среда: Python 3.14, Windows, PyCharm. Это базовый план восьми спринтов. С1–С3 реализованы по порядку; отчёты SPRINT1_REPORT.md–SPRINT3_REPORT.md фиксируют контрольные точки. S3-TEST-3 закрыт реальным NIST STS 2026-11-09; С1–С3 приняты (57/57 Must). С4–С5 завершены (42/42 Must); С6–С8 не начинались.
 
 Источники: [матрица](REQUIREMENTS_MATRIX.md), [реестр противоречий](REQUIREMENTS_CONFLICTS.md), [архитектура](ARCHITECTURE.md), [силлабус](requirements/syllabus_scientific_ru.md). Полные ID сохраняют привязку к спринтам; все перечисленные ниже группы означают **все** строки группы в соответствующем исходном документе, включая подпункты.
 
@@ -137,4 +137,4 @@
 
 ## Текущее состояние этапа 1
 
-С1: 16/16 Must PASSED; С2: 19/19; С3: 22/22, включая настоящий NIST STS. Все 15 семейств/188 подтестов прошли на 100 МБ; регрессия 62 PASSED, без ошибок и пропусков. [NIST_STS_REPORT.md](NIST_STS_REPORT.md), [STAGE1_AUDIT.md](STAGE1_AUDIT.md). Спринт 4 завершён: 21/21 Must PASSED; SPRINT4_REPORT.md и verification/sprint4_requirements.json. Спринт 5 не начат.
+С1: 16/16 Must PASSED; С2: 19/19; С3: 22/22, включая настоящий NIST STS. Все 15 семейств/188 подтестов прошли на 100 МБ; регрессия 62 PASSED, без ошибок и пропусков. [NIST_STS_REPORT.md](NIST_STS_REPORT.md), [STAGE1_AUDIT.md](STAGE1_AUDIT.md). Спринт 4 завершён: 21/21 Must PASSED; SPRINT4_REPORT.md и verification/sprint4_requirements.json. Спринт 5 завершён: 21/21 Must PASSED, регрессия С1–С5 104 PASSED. SPRINT5_REPORT.md; Спринт 6 не начат.

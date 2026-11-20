@@ -1,0 +1,7 @@
+{
+  "purpose": "Execute README HMAC PowerShell commands using a public demonstration key",
+  "status": "PASSED",
+  "command": "if (Test-Path -LiteralPath 'artifacts/hmac-demo') { throw 'Preserve existing demo directory' }\nNew-Item -ItemType Directory -Force artifacts/hmac-demo | Out-Null\n[System.IO.File]::WriteAllBytes((Join-Path (Get-Location) 'artifacts/hmac-demo/message.bin'), [System.Text.Encoding]::UTF8.GetBytes('message'))\n$macKey = '00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff'\n.\\.venv\\Scripts\\cryptocore.exe dgst --algorithm sha256 --hmac --key $macKey --input artifacts/hmac-demo/message.bin\nif ($LASTEXITCODE -ne 0) { throw 'stdout example failed' }\n.\\.venv\\Scripts\\cryptocore.exe dgst --algorithm sha256 --hmac --key $macKey --input artifacts/hmac-demo/message.bin --output artifacts/hmac-demo/message.mac\nif ($LASTEXITCODE -ne 0) { throw 'output example failed' }\n.\\.venv\\Scripts\\cryptocore.exe dgst --algorithm sha256 --hmac --key $macKey --input artifacts/hmac-demo/message.bin --verify artifacts/hmac-demo/message.mac\nif ($LASTEXITCODE -ne 0) { throw 'verify example failed' }\n$LASTEXITCODE",
+  "exit_code": 0,
+  "stdout": "6b57d7c2bcec90e6b8bf2e7ad2ef79fceeac80fa29b135de846814346ae7007a artifacts/hmac-demo/message.bin\n[OK] HMAC verification successful\n0\r\n"
+}

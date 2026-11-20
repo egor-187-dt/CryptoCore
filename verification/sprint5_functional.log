@@ -1,0 +1,23 @@
+test_generate_then_verify_and_flexible_record (tests.integration.test_s5_hmac_cli.HMACCLITests.test_generate_then_verify_and_flexible_record) ... ok
+test_invalid_arguments_preserve_output_and_do_not_echo_key (tests.integration.test_s5_hmac_cli.HMACCLITests.test_invalid_arguments_preserve_output_and_do_not_echo_key) ... ok
+test_key_lengths_empty_file_and_implicit_sha256 (tests.integration.test_s5_hmac_cli.HMACCLITests.test_key_lengths_empty_file_and_implicit_sha256) ... ok
+test_malformed_or_oversized_expected_mac (tests.integration.test_s5_hmac_cli.HMACCLITests.test_malformed_or_oversized_expected_mac) ... ok
+test_missing_files_directories_and_output_aliases (tests.integration.test_s5_hmac_cli.HMACCLITests.test_missing_files_directories_and_output_aliases) ... ok
+test_one_bit_file_tamper_is_rejected (tests.integration.test_s5_hmac_cli.HMACCLITests.test_one_bit_file_tamper_is_rejected) ... ok
+test_partial_read_and_publish_failures_preserve_output (tests.integration.test_s5_hmac_cli.HMACCLITests.test_partial_read_and_publish_failures_preserve_output) ... ok
+test_rfc_file_stdout_and_output_format (tests.integration.test_s5_hmac_cli.HMACCLITests.test_rfc_file_stdout_and_output_format) ... ok
+test_stdin_and_multiple_real_file_chunks (tests.integration.test_s5_hmac_cli.HMACCLITests.test_stdin_and_multiple_real_file_chunks) ... ok
+test_wrong_key_and_corrupted_tag_are_rejected (tests.integration.test_s5_hmac_cli.HMACCLITests.test_wrong_key_and_corrupted_tag_are_rejected) ... ok
+test_digest_snapshots_copy_and_update_after_digest (tests.unit.test_s5_hmac.HMACTests.test_digest_snapshots_copy_and_update_after_digest) ... ok
+test_full_tag_verification_and_constant_time_helper (tests.unit.test_s5_hmac.HMACTests.test_full_tag_verification_and_constant_time_helper) ... ok
+test_key_and_message_boundaries_against_independent_hmac (tests.unit.test_s5_hmac.HMACTests.test_key_and_message_boundaries_against_independent_hmac) ... ok
+test_key_normalization_and_zero_padding (tests.unit.test_s5_hmac.HMACTests.test_key_normalization_and_zero_padding) ... ok
+test_own_sha256_and_no_library_mac_computation (tests.unit.test_s5_hmac.HMACTests.test_own_sha256_and_no_library_mac_computation) ... ok
+test_random_stream_partitions (tests.unit.test_s5_hmac.HMACTests.test_random_stream_partitions) ... ok
+test_rfc4231_all_seven_cases (tests.unit.test_s5_hmac.HMACTests.test_rfc4231_all_seven_cases) ... ok
+test_types_and_failed_update_preserves_state (tests.unit.test_s5_hmac.HMACTests.test_types_and_failed_update_preserves_state) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 14.534s
+
+OK

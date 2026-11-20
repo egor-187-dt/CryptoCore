@@ -1,0 +1,342 @@
+{
+  "timestamp_utc": "2026-11-20T10:14:30.961796+00:00",
+  "counts": {
+    "PASSED": 21
+  },
+  "requirements": [
+    {
+      "id": "S5-STR-1",
+      "priority": "Must",
+      "implemented": "Prior 85 test IDs all passed again; isolated wheel retains prior APIs/CLI",
+      "status": "PASSED",
+      "tested_by": [],
+      "missing_test_ids": [],
+      "evidence": [
+        "verification/sprint5_wheel_tests.json",
+        "verification/sprint5_packaging.json"
+      ]
+    },
+    {
+      "id": "S5-STR-2",
+      "priority": "Must",
+      "implemented": "cryptocore.mac.HMAC plus bounded MAC record IO in installed package",
+      "status": "PASSED",
+      "tested_by": [
+        "tests.unit.test_s5_hmac.HMACTests.test_own_sha256_and_no_library_mac_computation"
+      ],
+      "missing_test_ids": [],
+      "evidence": [
+        "verification/sprint5_wheel_tests.json"
+      ]
+    },
+    {
+      "id": "S5-STR-3",
+      "priority": "Must",
+      "implemented": "README describes generation, verification, secret keys and HMAC security",
+      "status": "PASSED",
+      "tested_by": [
+        "tests.integration.test_s5_hmac_cli.HMACCLITests.test_rfc_file_stdout_and_output_format",
+        "tests.integration.test_s5_hmac_cli.HMACCLITests.test_generate_then_verify_and_flexible_record"
+      ],
+      "missing_test_ids": [],
+      "evidence": [
+        "verification/sprint5_wheel_tests.json",
+        "README.md"
+      ]
+    },
+    {
+      "id": "S5-CLI-1",
+      "priority": "Must",
+      "implemented": "dgst --hmac dispatches own HMAC-SHA256",
+      "status": "PASSED",
+      "tested_by": [
+        "tests.integration.test_s5_hmac_cli.HMACCLITests.test_rfc_file_stdout_and_output_format"
+      ],
+      "missing_test_ids": [],
+      "evidence": [
+        "verification/sprint5_wheel_tests.json"
+      ]
+    },
+    {
+      "id": "S5-CLI-2",
+      "priority": "Must",
+      "implemented": "Required explicit even-length hex key, variable length; no key in ordinary dgst",
+      "status": "PASSED",
+      "tested_by": [
+        "tests.integration.test_s5_hmac_cli.HMACCLITests.test_key_lengths_empty_file_and_implicit_sha256",
+        "tests.integration.test_s5_hmac_cli.HMACCLITests.test_invalid_arguments_preserve_output_and_do_not_echo_key"
+      ],
+      "missing_test_ids": [],
+      "evidence": [
+        "verification/sprint5_wheel_tests.json"
+      ]
+    },
+    {
+      "id": "S5-CLI-3",
+      "priority": "Must",
+      "implemented": "64 lowercase hex digits, one space, input path, UTF-8/LF",
+      "status": "PASSED",
+      "tested_by": [
+        "tests.integration.test_s5_hmac_cli.HMACCLITests.test_rfc_file_stdout_and_output_format"
+      ],
+      "missing_test_ids": [],
+      "evidence": [
+        "verification/sprint5_wheel_tests.json"
+      ]
+    },
+    {
+      "id": "S5-MAC-1",
+      "priority": "Must",
+      "implemented": "RFC 2104 construction calls own SHA256; library only compares tags",
+      "status": "PASSED",
+      "tested_by": [
+        "tests.unit.test_s5_hmac.HMACTests.test_own_sha256_and_no_library_mac_computation",
+        "tests.unit.test_s5_hmac.HMACTests.test_rfc4231_all_seven_cases"
+      ],
+      "missing_test_ids": [],
+      "evidence": [
+        "verification/sprint5_wheel_tests.json"
+      ]
+    },
+    {
+      "id": "S5-MAC-2",
+      "priority": "Must",
+      "implemented": "Hash keys longer than 64 bytes; zero pad short keys",
+      "status": "PASSED",
+      "tested_by": [
+        "tests.unit.test_s5_hmac.HMACTests.test_key_normalization_and_zero_padding",
+        "tests.unit.test_s5_hmac.HMACTests.test_key_and_message_boundaries_against_independent_hmac"
+      ],
+      "missing_test_ids": [],
+      "evidence": [
+        "verification/sprint5_wheel_tests.json"
+      ]
+    },
+    {
+      "id": "S5-MAC-3",
+      "priority": "Must",
+      "implemented": "Inner/outer hashes with 0x36/0x5c pads, snapshot digest",
+      "status": "PASSED",
+      "tested_by": [
+        "tests.unit.test_s5_hmac.HMACTests.test_rfc4231_all_seven_cases",
+        "tests.unit.test_s5_hmac.HMACTests.test_digest_snapshots_copy_and_update_after_digest"
+      ],
+      "missing_test_ids": [],
+      "evidence": [
+        "verification/sprint5_wheel_tests.json"
+      ]
+    },
+    {
+      "id": "S5-MAC-4",
+      "priority": "Must",
+      "implemented": "Variable bytes key including empty, 16/64/100/131/1024 bytes",
+      "status": "PASSED",
+      "tested_by": [
+        "tests.unit.test_s5_hmac.HMACTests.test_key_and_message_boundaries_against_independent_hmac"
+      ],
+      "missing_test_ids": [],
+      "evidence": [
+        "verification/sprint5_wheel_tests.json"
+      ]
+    },
+    {
+      "id": "S5-MAC-5",
+      "priority": "Must",
+      "implemented": "Bounded state and 65536-byte file reads",
+      "status": "PASSED",
+      "tested_by": [
+        "tests.integration.test_s5_evidence.HMACMemoryEvidenceTests.test_completed_file_larger_than_available_process_memory",
+        "tests.unit.test_s5_hmac.HMACTests.test_random_stream_partitions"
+      ],
+      "missing_test_ids": [],
+      "evidence": [
+        "verification/sprint5_wheel_tests.json",
+        "verification/sprint5_memory.json"
+      ]
+    },
+    {
+      "id": "S5-IO-1",
+      "priority": "Must",
+      "implemented": "Binary file/stdin chunks using shared digest_input",
+      "status": "PASSED",
+      "tested_by": [
+        "tests.integration.test_s5_hmac_cli.HMACCLITests.test_stdin_and_multiple_real_file_chunks",
+        "tests.integration.test_s5_evidence.HMACMemoryEvidenceTests.test_completed_file_larger_than_available_process_memory"
+      ],
+      "missing_test_ids": [],
+      "evidence": [
+        "verification/sprint5_wheel_tests.json"
+      ]
+    },
+    {
+      "id": "S5-IO-2",
+      "priority": "Must",
+      "implemented": "Bounded UTF-8/BOM expected-record parsing; full hex tag, filename ignored",
+      "status": "PASSED",
+      "tested_by": [
+        "tests.integration.test_s5_hmac_cli.HMACCLITests.test_generate_then_verify_and_flexible_record",
+        "tests.integration.test_s5_hmac_cli.HMACCLITests.test_malformed_or_oversized_expected_mac"
+      ],
+      "missing_test_ids": [],
+      "evidence": [
+        "verification/sprint5_wheel_tests.json"
+      ]
+    },
+    {
+      "id": "S5-IO-3",
+      "priority": "Must",
+      "implemented": "Atomic HMAC record publication; preserve source/output on errors",
+      "status": "PASSED",
+      "tested_by": [
+        "tests.integration.test_s5_hmac_cli.HMACCLITests.test_rfc_file_stdout_and_output_format",
+        "tests.integration.test_s5_hmac_cli.HMACCLITests.test_partial_read_and_publish_failures_preserve_output",
+        "tests.integration.test_s5_hmac_cli.HMACCLITests.test_missing_files_directories_and_output_aliases"
+      ],
+      "missing_test_ids": [],
+      "evidence": [
+        "verification/sprint5_wheel_tests.json"
+      ]
+    },
+    {
+      "id": "S5-TEST-1",
+      "priority": "Must",
+      "implemented": "RFC 4231 cases 1-7 from official hex fields; case 5 is explicitly a prefix check",
+      "status": "PASSED",
+      "tested_by": [
+        "tests.unit.test_s5_hmac.HMACTests.test_rfc4231_all_seven_cases"
+      ],
+      "missing_test_ids": [],
+      "evidence": [
+        "verification/sprint5_wheel_tests.json",
+        "tests/vectors/rfc4231_hmac_sha256.json"
+      ]
+    },
+    {
+      "id": "S5-TEST-2",
+      "priority": "Must",
+      "implemented": "Generate then verify same MAC, exit 0 and explicit success",
+      "status": "PASSED",
+      "tested_by": [
+        "tests.integration.test_s5_hmac_cli.HMACCLITests.test_generate_then_verify_and_flexible_record"
+      ],
+      "missing_test_ids": [],
+      "evidence": [
+        "verification/sprint5_wheel_tests.json"
+      ]
+    },
+    {
+      "id": "S5-TEST-3",
+      "priority": "Must",
+      "implemented": "A one-bit input change fails verification, exit 1",
+      "status": "PASSED",
+      "tested_by": [
+        "tests.integration.test_s5_hmac_cli.HMACCLITests.test_one_bit_file_tamper_is_rejected"
+      ],
+      "missing_test_ids": [],
+      "evidence": [
+        "verification/sprint5_wheel_tests.json"
+      ]
+    },
+    {
+      "id": "S5-TEST-4",
+      "priority": "Must",
+      "implemented": "Wrong key and corrupted full tag fail; binary compare_digest is exercised",
+      "status": "PASSED",
+      "tested_by": [
+        "tests.integration.test_s5_hmac_cli.HMACCLITests.test_wrong_key_and_corrupted_tag_are_rejected",
+        "tests.unit.test_s5_hmac.HMACTests.test_full_tag_verification_and_constant_time_helper"
+      ],
+      "missing_test_ids": [],
+      "evidence": [
+        "verification/sprint5_wheel_tests.json"
+      ]
+    },
+    {
+      "id": "S5-TEST-5",
+      "priority": "Must",
+      "implemented": "16/64/100 byte keys plus boundary keys independently verified",
+      "status": "PASSED",
+      "tested_by": [
+        "tests.unit.test_s5_hmac.HMACTests.test_key_and_message_boundaries_against_independent_hmac",
+        "tests.integration.test_s5_hmac_cli.HMACCLITests.test_key_lengths_empty_file_and_implicit_sha256"
+      ],
+      "missing_test_ids": [],
+      "evidence": [
+        "verification/sprint5_wheel_tests.json"
+      ]
+    },
+    {
+      "id": "S5-TEST-6",
+      "priority": "Must",
+      "implemented": "Empty message/file, including empty-key API",
+      "status": "PASSED",
+      "tested_by": [
+        "tests.unit.test_s5_hmac.HMACTests.test_key_and_message_boundaries_against_independent_hmac",
+        "tests.integration.test_s5_hmac_cli.HMACCLITests.test_key_lengths_empty_file_and_implicit_sha256"
+      ],
+      "missing_test_ids": [],
+      "evidence": [
+        "verification/sprint5_wheel_tests.json"
+      ]
+    },
+    {
+      "id": "S5-TEST-7",
+      "priority": "Must",
+      "implemented": "Actual complete 100663297-byte HMAC under enforced 64 MiB process limit",
+      "status": "PASSED",
+      "tested_by": [
+        "tests.integration.test_s5_evidence.HMACMemoryEvidenceTests.test_completed_file_larger_than_available_process_memory"
+      ],
+      "missing_test_ids": [],
+      "evidence": [
+        "verification/sprint5_wheel_tests.json",
+        "verification/sprint5_memory.json",
+        "verification/sprint5_memory_protocol.json"
+      ]
+    },
+    {
+      "id": "S5-CLI-4",
+      "priority": "Should",
+      "implemented": "--verify is implemented because IO-2/TEST-2..4 require it (C10)",
+      "status": "PASSED",
+      "tested_by": [
+        "tests.integration.test_s5_hmac_cli.HMACCLITests.test_generate_then_verify_and_flexible_record",
+        "tests.integration.test_s5_hmac_cli.HMACCLITests.test_wrong_key_and_corrupted_tag_are_rejected"
+      ],
+      "missing_test_ids": [],
+      "evidence": [
+        "verification/sprint5_wheel_tests.json"
+      ]
+    }
+  ],
+  "ready": true,
+  "previous_85_tests_passed_again": true,
+  "source_sha256": {
+    "src/cryptocore/__init__.py": "dafc2d85aa180611441820d07d0783690c8de81d10b2b1c96249413841ee084b",
+    "src/cryptocore/aes.py": "8540cd7d2783be3acffb1b344365943c9d848f8752fe9048792a28e78b3b185d",
+    "src/cryptocore/cli.py": "5c6b701fa8e7c4e35a164be5a5d4276d5d320860fa8bf217ce5ca5341c4be382",
+    "src/cryptocore/csprng.py": "872f3ab63523eee6e27a3e0403d0dc79ee7a68e6d0e5930ce403e49160f8cf23",
+    "src/cryptocore/dgst.py": "52770cf71961bf21ca3a7a43d43ae47129f3e75b88955fb24bff76440dfef0e9",
+    "src/cryptocore/digest_io.py": "221f47b9b871c4b9a1e33c0c963102dca0d283d10f00b27493e0ae9efa0c7104",
+    "src/cryptocore/file_io.py": "f27791dce14df9231ab4204f0cb388c136b13bc6482bb283ed7b41174b02a1fc",
+    "src/cryptocore/hash/__init__.py": "121598d1c36bf7ffcb8810bcc529cfb944ea8d70f4c333bccec619dd381ffe98",
+    "src/cryptocore/hash/_keccak.py": "0614a3eea947f9d58b2051da24e3443b213482d3062739f71cd03444e2c6878a",
+    "src/cryptocore/hash/_sha256.py": "66b4d11f2d74d8057569b23c75aed07a3706de2afbd5be5ad82a3f3deb19501d",
+    "src/cryptocore/hash/sha256.py": "f1c9e8a9adc1a0f68cce816d3b1960a3c85b55fe750f31a565de46bed5b713ac",
+    "src/cryptocore/hash/sha3_256.py": "a0fef20e435082f3305e8f11c0089424b5f8c442f3ce50e56c7646e5f4299b31",
+    "src/cryptocore/mac/__init__.py": "eb0f19f93952663024b600ab6983efeef0cd1750fa7addad0c90cdc481eaa3e2",
+    "src/cryptocore/mac/hmac.py": "c7bc2c4e307dc6beaa0d05b2fbafbf69a3b1f08c0a904efcc86d8e4ef6c4608c",
+    "src/cryptocore/mac_io.py": "2a3cd30f6f6dda1b2df6de34b85e48ebeed444577059836ed8238e116d10b20b",
+    "src/cryptocore/modes/__init__.py": "9bb840d6b68a25b07a320e12e33b884207bdd3bd42b1e3c232c5f708d26d069e",
+    "src/cryptocore/modes/_common.py": "cf941064ac80864fe0421f0ee9ca3844561bd626b32f94f93e5009e586216817",
+    "src/cryptocore/modes/_padded.py": "e007cec1d848db9f8d191f352a2453c264922883f30babe693bf6f88d2d5108e",
+    "src/cryptocore/modes/_stream.py": "6727271aa5199a801eccd212a531384b57391d794ebd36f777afafed52e99dbe",
+    "src/cryptocore/modes/cbc.py": "4c3a6db173ff1c956037f710b01554fde15e8dd1024dc09584106b897deccc90",
+    "src/cryptocore/modes/cfb.py": "fd251cbe11619cdc81cb0bb863d7010d5cfbe729c5c2c7086eec7355c8dd2c8c",
+    "src/cryptocore/modes/ctr.py": "3be4a609a25e2a20d948c216f12e22171ca12c8e78824b2b9d8990b5f6cfc386",
+    "src/cryptocore/modes/ecb.py": "f09c8b40944ddd3ffad9691b145450624f73ed498fc243504b0ae9deedf7b9a5",
+    "src/cryptocore/modes/ofb.py": "8b42e114e92ee21673cd5a0aa42f4418dd138fcf62785a6f58fa81f7e39459ba",
+    "src/cryptocore/padding.py": "21d2e7d746c68f026a47892c4eb182207fe274afb09c15b8ad1ddefbe5488cc2"
+  },
+  "sprint6_started": false
+}

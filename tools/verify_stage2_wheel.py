@@ -15,9 +15,12 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--phase", required=True, choices=("sprint4", "sprint4_final", "stage2"))
+    parser.add_argument("--phase", required=True, choices=("sprint4", "sprint4_final", "sprint5", "stage2"))
     parser.add_argument("--full-tests", action="store_true")
     args = parser.parse_args()
+    report_path = ROOT / f"verification/{args.phase}_packaging.json"
+    if report_path.exists() or report_path.with_suffix(".log").exists():
+        parser.error("Report/log exists; preserve it and choose a new phase/workspace")
     workspace = ROOT / "artifacts/stage2" / (args.phase + "_packaging")
     workspace.mkdir(parents=True, exist_ok=True)
     wheel_dir = workspace / "wheels"
@@ -25,7 +28,6 @@ def main():
     report = {"timestamp_utc": datetime.now(timezone.utc).isoformat(),
               "status": "FAILED", "phase": args.phase, "commands": []}
     log = []
-    report_path = ROOT / f"verification/{args.phase}_packaging.json"
 
     def run(command, *, cwd=workspace, expected=0):
         env = os.environ.copy()
@@ -63,6 +65,8 @@ def main():
             required = ["cryptocore/hash/sha256.py", "cryptocore/hash/sha3_256.py",
                         "cryptocore/hash/_sha256.py", "cryptocore/hash/_keccak.py",
                         "cryptocore/dgst.py", "cryptocore/digest_io.py"]
+            if args.phase == "sprint5":
+                required += ["cryptocore/mac/__init__.py", "cryptocore/mac/hmac.py", "cryptocore/mac_io.py"]
             if not set(required) <= set(members):
                 raise RuntimeError("Wheel omitted a hashing implementation file")
             # Verify the previous sprints too, not just the six new hash/IO files.
@@ -90,9 +94,24 @@ for cls, oracle in ((SHA256, hashlib.sha256), (SHA3_256, hashlib.sha3_256)):
         assert context.digest() == oracle(data).digest()
         assert context.hexdigest() == oracle(data).hexdigest()
         cases += 1
-print(json.dumps({"package":str(location), "prefix":str(root), "hash_api_cases":cases}))
+hmac_cases = 0
+if sys.argv[-1] == "sprint5":
+    import hmac
+    from cryptocore.mac import HMAC
+    for key_length in (0, 16, 64, 100, 131):
+        key = bytes(range(key_length))
+        for length in (0, 65, 65537):
+            data = bytes(i % 251 for i in range(length))
+            context = HMAC(key)
+            for pos in range(0, length, 4096): context.update(data[pos:pos+4096])
+            expected = hmac.digest(key, data, "sha256")
+            assert context.digest() == expected
+            assert context.hexdigest() == expected.hex()
+            assert context.verify(expected)
+            hmac_cases += 1
+print(json.dumps({"package":str(location), "prefix":str(root), "hash_api_cases":cases, "hmac_api_cases":hmac_cases}))
 ''', encoding="utf-8")
-        report["api"] = json.loads(run([python, api_script]).stdout)
+        report["api"] = json.loads(run([python, api_script, args.phase]).stdout)
         source = workspace / "binary.bin"
         source.write_bytes(bytes(range(256)) + b"\r\n\x00\xff")
         examples = 0
@@ -119,6 +138,28 @@ print(json.dumps({"package":str(location), "prefix":str(root), "hash_api_cases":
             if restored.read_bytes() != source.read_bytes():
                 raise RuntimeError("Installed AES round trip differs")
         report.update({"digest_cli_cases": examples, "aes_roundtrip_modes": 5})
+        if args.phase == "sprint5":
+            import hmac
+            key = bytes(range(100))
+            expected = f"{hmac.digest(key, source.read_bytes(), 'sha256').hex()} {source}\n".encode("utf-8")
+            command = [cli, "dgst", "--algorithm", "sha256", "--hmac", "--key", key.hex(), "--input", source]
+            macfile = workspace / "expected.mac"
+            if run(command).stdout != expected:
+                raise RuntimeError("Installed HMAC stdout differs")
+            if run(command + ["--output", macfile]).stdout or macfile.read_bytes() != expected:
+                raise RuntimeError("Installed HMAC output differs")
+            if run(command + ["--verify", macfile]).stdout != b"[OK] HMAC verification successful\n":
+                raise RuntimeError("Installed HMAC verification differs")
+            original = source.read_bytes()
+            source.write_bytes(bytes([original[0] ^ 1]) + original[1:])
+            run(command + ["--verify", macfile], expected=1)
+            source.write_bytes(original)
+            wrong_key = command.copy()
+            wrong_key[6] = (b"\xff" * 100).hex()
+            run(wrong_key + ["--verify", macfile], expected=1)
+            macfile.write_bytes(b"0" * 64 + b" ignored\n")
+            run(command + ["--verify", macfile], expected=1)
+            report["hmac_cli_cases"] = 6
         if args.full_tests:
             run([python, ROOT / "tests/run_tests.py", "--report",
                  ROOT / f"verification/{args.phase}_wheel_tests.json"], cwd=ROOT)

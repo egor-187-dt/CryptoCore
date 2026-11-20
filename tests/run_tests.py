@@ -10,6 +10,7 @@ from pathlib import Path
 import platform
 import subprocess
 import sys
+import time
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -46,16 +47,23 @@ class RecordedResult(unittest.TextTestResult):
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--report", type=Path, help="Write JSON plus adjacent .log")
+    parser.add_argument("--pattern", default="test*.py", help="unittest discovery pattern")
     args = parser.parse_args()
-    suite = unittest.defaultTestLoader.discover(str(ROOT / "tests"), top_level_dir=str(ROOT))
+    if args.report and (args.report.exists() or args.report.with_suffix(".log").exists()):
+        parser.error("Report/log already exists; choose another --report to preserve it")
+    suite = unittest.defaultTestLoader.discover(str(ROOT / "tests"), pattern=args.pattern, top_level_dir=str(ROOT))
     log = io.StringIO()
     runner = unittest.TextTestRunner(stream=Tee(log), verbosity=2, resultclass=RecordedResult)
+    started_utc = datetime.now(timezone.utc).isoformat()
+    started = time.perf_counter()
     result = runner.run(suite)
+    elapsed = time.perf_counter() - started
     content = log.getvalue()
     openssl = openssl_path()
     version = subprocess.run([openssl, "version"], capture_output=True, text=True, timeout=15).stdout.strip() if openssl else None
     record = {
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+        "started_utc": started_utc, "elapsed_seconds": elapsed, "pattern": args.pattern,
         "python": platform.python_version(), "platform": platform.platform(),
         "pycryptodome": importlib.metadata.version("pycryptodome"),
         "openssl_executable": openssl, "openssl_version": version,

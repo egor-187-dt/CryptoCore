@@ -1,0 +1,13 @@
+{
+  "created_utc": "2026-11-20T10:07:10.745056+00:00",
+  "pilot_status": "PASSED",
+  "pilot_report": "verification\\sprint5_memory_pilot.json",
+  "pilot_bytes": 1048576,
+  "pilot_seconds": 2.3449852000921965,
+  "pilot_peak_working_set_bytes": 24023040,
+  "full_bytes": 100663297,
+  "process_memory_limit_bytes": 67108864,
+  "estimated_full_seconds": 225.118581445203,
+  "input_larger_than_available_process_memory": true,
+  "old_hash_and_STS_runs_repeated": false
+}
