@@ -1,0 +1,72 @@
+{
+  "timestamp_utc": "2026-11-25T14:38:28.426240+00:00",
+  "status": "PASSED",
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\.venv\\Scripts\\cryptocore.exe",
+        "--algorithm",
+        "aes",
+        "--mode",
+        "gcm",
+        "--key",
+        "2b7e151628aed2a6abf7158809cf4f3c",
+        "--aad",
+        "aabbcc",
+        "--encrypt",
+        "--input",
+        "message.bin",
+        "--output",
+        "message.gcm"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\.venv\\Scripts\\cryptocore.exe",
+        "--algorithm",
+        "aes",
+        "--mode",
+        "gcm",
+        "--key",
+        "2b7e151628aed2a6abf7158809cf4f3c",
+        "--aad",
+        "aabbcc",
+        "--decrypt",
+        "--input",
+        "message.gcm",
+        "--output",
+        "restored.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\.venv\\Scripts\\cryptocore.exe",
+        "--algorithm",
+        "aes",
+        "--mode",
+        "gcm",
+        "--key",
+        "2b7e151628aed2a6abf7158809cf4f3c",
+        "--aad",
+        "aabbcc",
+        "--decrypt",
+        "--input",
+        "message.gcm",
+        "--output",
+        "should_not_exist.bin",
+        "--aad",
+        "aabbcd"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "cryptocore: error: Authentication failed\r\n"
+    }
+  ],
+  "cwd": "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint6\\readme_examples"
+}

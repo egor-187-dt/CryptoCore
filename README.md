@@ -1,6 +1,21 @@
 # CryptoCore
 
+Спринт 6 добавляет собственный AES-128-GCM и библиотечную композицию Encrypt-then-MAC. Текущие контракты, ограничения и доказательства: [GCM](GCM.md), [EtM](ENCRYPT_THEN_MAC.md), [уточнения ТЗ](SPRINT6_CONTRACTS.md), [отчёт С6](SPRINT6_REPORT.md). Спринты 7–8 не реализованы. Версия пакета — 0.2.0.
+
 Учебная потоковая CLI-утилита шифрования файлов AES-128, хеширования SHA-256/SHA3-256 и аутентификации HMAC-SHA256. Режимы AES и хеш-функции реализованы в проекте; библиотека предоставляет только AES-блок.
+
+## AES-GCM и AAD (Спринт 6)
+
+GCM обеспечивает конфиденциальность и аутентификацию. AAD аутентифицируется, но остаётся открытым. Для одного ключа nonce нельзя повторять; CLI генерирует случайные12 байт через CSPRNG, а управление сроком жизни ключа остаётся обязанностью пользователя. 1000 уникальных nonce в тесте не доказывают невозможность коллизий.
+
+```powershell
+.\.venv\Scripts\cryptocore.exe --algorithm aes --mode gcm --encrypt --key 2b7e151628aed2a6abf7158809cf4f3c --aad aabbcc --input message.bin --output message.gcm
+.\.venv\Scripts\cryptocore.exe --algorithm aes --mode gcm --decrypt --key 2b7e151628aed2a6abf7158809cf4f3c --aad aabbcc --input message.gcm --output restored.bin
+```
+
+Это публичный демонстрационный ключ, не секрет для реальных данных. Формат — `nonce12 || C || tag16`, без PKCS#7. При decrypt с явным --iv вход строго `C || tag16` без nonce-префикса. Неверный корректный hex AAD, nonce, ключ, ciphertext или tag вызывают код1 и Authentication failed; plaintext не выдаётся и существующий выходной файл сохраняется. Некорректный hex — отдельная ошибка аргументов, код2. Огромный AAD обрабатывается порциями через API, а не через неограниченный argv. Подробнее: [GCM.md](GCM.md).
+
+EtM доступен как `cryptocore.aead.encrypt_then_mac.EncryptThenMAC` с отдельными Ke16 и Km32, полным HMAC-тегом32 и однозначным MAC-входом, включающим режим/IV/длины/C/AAD. Новый файловый формат и CLI для EtM не вводятся. [API, расхождение с упрощённой формулой и ограничения](ENCRYPT_THEN_MAC.md). Обычный EtM не гарантирует обнаружения неверного только Ke при правильном Km. Constant-time Python, уничтожение ключей и сертификация не заявляются.
 
 ## Установка и сборка (PowerShell, Python 3.14)
 
@@ -81,7 +96,7 @@ cryptocore --algorithm aes --mode cbc --decrypt --key 2b7e151628aed2a6abf7158809
 
 Формат: 64 строчных hex-символа, **два пробела**, исходный путь, перевод строки. `--output` записывает те же UTF-8/LF байты вместо stdout. `--input -` читает бинарный stdin; аргументы шифрования у `dgst` запрещены. Файлы читаются по 65536 байт; результат публикуется атомарно, при ошибке прежний output сохраняется. Для библиотечного API доступны `cryptocore.hash.SHA256` и `SHA3_256`: `update(bytes) -> None`, `digest() -> bytes`, `hexdigest() -> str`, независимый `copy()`. Повторный digest не меняет состояние, после него можно продолжать update.
 
-Оригинальные byte-oriented NIST KAT (ShortMsg, LongMsg и Monte Carlo) находятся в `tests/vectors/nist/`, происхождение и SHA-256 файлов — в `SOURCES.json`. Спринт 4 завершён: **21/21 Must PASSED**, полный файл 1 000 000 001 байт проверен обоими алгоритмами. Новая регрессия установленного wheel: **85 PASSED, 0 FAILED/ERROR/SKIPPED**. [Отчёт и доказательства](SPRINT4_REPORT.md), [состояние Этапа 2](STAGE2_PROGRESS.md). Спринт 5 завершён: **21/21 Must PASSED**, новая регрессия С1–С5 из wheel — **104 PASSED**, без ошибок и пропусков. [Отчёт С5](SPRINT5_REPORT.md). Спринт 6 не начат.
+Оригинальные byte-oriented NIST KAT (ShortMsg, LongMsg и Monte Carlo) находятся в `tests/vectors/nist/`, происхождение и SHA-256 файлов — в `SOURCES.json`. Спринт 4 завершён: **21/21 Must PASSED**, полный файл 1 000 000 001 байт проверен обоими алгоритмами. Новая регрессия установленного wheel: **85 PASSED, 0 FAILED/ERROR/SKIPPED**. [Отчёт и доказательства](SPRINT4_REPORT.md), [состояние Этапа 2](STAGE2_PROGRESS.md). Спринт 5 завершён: **21/21 Must PASSED**, новая регрессия С1–С5 из wheel — **104 PASSED**, без ошибок и пропусков. [Отчёт С5](SPRINT5_REPORT.md). Спринт 6 реализован; фактическая приёмка — в SPRINT6_REPORT.md. Спринты 7–8 не начаты.
 
 ### Спринт 5: HMAC-SHA256
 

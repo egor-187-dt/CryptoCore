@@ -1,3 +1,39 @@
+# Текущая проверка CryptoCore — Спринт 6
+
+Актуализировано 2026-11-25. С6: **27/27 Must, 1/1 Should PASSED по уточнениям пользователя**. По проекту **126/172 Must, 11/20 Should**. Новая финальная регрессия из отдельного wheel: **126 PASSED / 0 FAILED / 0 ERROR / 0 SKIPPED**, 197.816 с; все прежние104 test IDs прошли. С7–С8 не начаты.
+
+[Все28 требований](SPRINT6_REPORT.md), [реестр](verification/sprint6_requirements.json), [запуск](verification/sprint6_wheel_tests.json), [wheel](verification/sprint6_packaging.json), [уточнения](SPRINT6_CONTRACTS.md). C18 расширяет исходную формулу, буквальный MAC(C||AAD) не заявляется. Первый полный запуск с историческим запретом С6 сохранён: verification/sprint6_regression.json (125 PASSED,1 FAILED); после исправления выполнена новая полная регрессия.
+
+Одна команда обычной полной регрессии; имя отчёта должно быть свободно:
+
+```powershell
+.\.venv\Scripts\python.exe tests/run_tests.py --report verification/sprint6_repeat.json
+```
+
+Новые тесты: test_s6_gcm.py, test_s6_etm.py, test_s6_cli_io.py, test_s6_evidence.py. 2250 официальных CAVP AES128/tag128, включая590 ожидаемых отказов;60 API EVP случаев в обоих направлениях и12 CLI-сочетаний;1000 nonce, подмена и файловые ошибки. Происхождение fixtures: tests/vectors/nist_gcm_sources.json. Сохранённые fixtures повторно не скачиваются и не заменяются.
+
+Новый настоящий AAD100663297 байт прочитан в обеих фазах под Windows Job limit67108864:21.532093 с, peak working set25120768,private commit16457728 байт;1537 чтений по65536 максимум на фазу. Тег dc030787e28762f762301e55fab4782a совпал с EVP. Это API-тест, не огромный --aad argv. [Пилот](verification/sprint6_memory_pilot.json), [предварительный план](verification/sprint6_memory_protocol.json), [полный результат](verification/sprint6_memory_full.json), [benchmark](verification/sprint6_benchmark.json).
+
+Для диагностического повторения используйте отдельную копию с незанятыми S6 resource/work путями, сохранив оригинальные доказательства:
+
+```powershell
+.\.venv\Scripts\python.exe tools/verify_gcm_memory.py --pilot
+# Изучить verification/sprint6_memory_protocol.json: прогноз, лимиты, диск.
+.\.venv\Scripts\python.exe tools/verify_gcm_memory.py --full
+```
+
+Скрипт отказывается перезаписывать результаты. STOP-файл artifacts/sprint6/memory/STOP или Ctrl+C прерывает worker с INTERRUPTED, не PASSED. Запрос предотвращения сна временный. Обычная регрессия проверяет сохранённое resource evidence без повторения большого прогона.
+
+Независимый адаптер tests/openssl_evp.py использует реальную OpenSSL3.x DLL, по умолчанию C:/Program Files/Git/mingw64/bin/libcrypto-3-x64.dll. Для другой существующей DLL задайте абсолютный CRYPTOCORE_LIBCRYPTO только в процессе запуска. PATH/системная установка не нужны. Нерабочий EVP даёт ошибку, не skip; openssl enc -aes-128-gcm не применяется.
+
+Первую отдельную сборку выполняет tools/verify_sprint6_wheel.py: новый venv, offline PyCryptodome wheel, pip check,29 совпавших source files,15 GCM API и1 EtM API smoke,CLI и полная126-регрессия. Установленный Python: artifacts/sprint6/packaging/venv/Scripts/python.exe. Повтор в занятых путях запрещён; нужна отдельная копия, не удаление оригиналов.
+
+На другой машине для полного набора нужны также прежние внешние инструменты и доказательства из исторических инструкций ниже; отсутствие не закрывает Must. STS, большие SHA/HMAC при С6 не повторялись, их ядро сохранено побайтово.
+
+---
+
+# Исторические протоколы С1–С5 (сохранены ниже)
+
 # Проверки CryptoCore и официальный NIST STS
 
 Дата актуализации: 2026-11-20. **С1–С5: 99/99 Must PASSED; С5: 21/21. Спринт 6 не начат.**

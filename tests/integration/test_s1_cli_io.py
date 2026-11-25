@@ -61,7 +61,8 @@ class CLIIOTests(unittest.TestCase):
     def test_invalid_values_and_future_features(self):
         base = command("ecb", True, self.source, self.dest)
         for flag, values in (("--key", ("", "00", "g"*32, "00 "*16, "0"*31, "00"*24, "00"*32)),
-                             ("--mode", ("gcm", "unknown")), ("--algorithm", ("sha256", "aes256"))):
+                             # S6 intentionally adds GCM; unknown modes remain errors.
+                             ("--mode", ("unknown",)), ("--algorithm", ("sha256", "aes256"))):
             for value in values:
                 args = base.copy()
                 args[args.index(flag)+1] = value

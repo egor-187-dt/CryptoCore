@@ -1,0 +1,25 @@
+{
+  "retrieved_utc": "2026-11-25T14:22:45.007496+00:00",
+  "url": "https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Algorithm-Validation-Program/documents/mac/gcmtestvectors.zip",
+  "archive_bytes": 9154174,
+  "archive_sha256": "f9fc479e134cde2980b3bb7cddbcb567b2cd96fd753835243ed067699f26a023",
+  "scope": "All official AES-128 records with full 128-bit tags; unsupported shorter tags/AES192/256 excluded",
+  "sources": [
+    {
+      "name": "gcmEncryptExtIV128.rsp",
+      "bytes": 2930939,
+      "sha256": "30156236f768b0d81e58a3e5bd3bd79ce294cf9ef0ba0a84cf7b869c89ebd9fd"
+    },
+    {
+      "name": "gcmDecrypt128.rsp",
+      "bytes": 2748606,
+      "sha256": "0d1f98d0c9e176ede1f3e85484dd13de92c3436ca97df378ec3481e04c19a732"
+    }
+  ],
+  "fixture": "nist_gcm.json",
+  "fixture_sha256": "aff15f6f3c03bafb5f1d17c8fc74c2e503de6a4220146e319eadf58740e37190",
+  "records": 2250,
+  "encrypt": 1125,
+  "decrypt_success": 535,
+  "decrypt_fail": 590
+}

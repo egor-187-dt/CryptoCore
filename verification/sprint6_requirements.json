@@ -1,0 +1,490 @@
+{
+  "timestamp_utc": "2026-11-25T14:40:47.484758+00:00",
+  "status": "PASSED",
+  "acceptance_basis": "Original m6 plus explicit user C05/C14/C16/C18/C13/C15/C17/C23 working clarifications dated 2026-11-25; no original requirement files edited",
+  "C18_literal_original_formula_compatible": false,
+  "C18_external_literal_only_acceptance": "BLOCKED if explicit user canonical-MAC refinement is not accepted; no insecure legacy fallback",
+  "must": {
+    "PASSED": 27,
+    "FAILED": 0,
+    "BLOCKED": 0,
+    "NOT_VERIFIED": 0
+  },
+  "should": {
+    "PASSED": 1,
+    "FAILED": 0,
+    "BLOCKED": 0,
+    "NOT_VERIFIED": 0
+  },
+  "cumulative_must": {
+    "passed": 126,
+    "total": 172
+  },
+  "cumulative_should": {
+    "passed": 11,
+    "total": 20
+  },
+  "requirements": [
+    {
+      "id": "S6-STR-1",
+      "priority": "Must",
+      "status": "PASSED",
+      "implemented": "Previous 104 tests passed; original requirements, evidence and crypto core hashes retained",
+      "test_ids": [
+        "tests.integration.test_s6_evidence.Sprint6EvidenceTests.test_previous_evidence_requirements_and_core_preserved",
+        "tests.integration.test_s6_evidence.Sprint6EvidenceTests.test_all_previous_104_test_ids_retained"
+      ],
+      "evidence": [
+        "verification/sprint6_wheel_tests.json",
+        "verification/sprint6_packaging.json",
+        "verification/sprint6_memory_full.json",
+        "SPRINT6_CONTRACTS.md"
+      ]
+    },
+    {
+      "id": "S6-STR-2",
+      "priority": "Must",
+      "status": "PASSED",
+      "implemented": "Own GCM plus aead/EtM and file workflow included in installed wheel",
+      "test_ids": [
+        "tests.integration.test_s6_evidence.Sprint6EvidenceTests.test_official_fixture_integrity_and_own_runtime"
+      ],
+      "evidence": [
+        "verification/sprint6_wheel_tests.json",
+        "verification/sprint6_packaging.json",
+        "verification/sprint6_memory_full.json",
+        "SPRINT6_CONTRACTS.md"
+      ]
+    },
+    {
+      "id": "S6-STR-3",
+      "priority": "Must",
+      "status": "PASSED",
+      "implemented": "README and dedicated GCM/EtM contracts, examples, failure/security documentation",
+      "test_ids": [
+        "tests.integration.test_s6_cli_io.GCMFileTests.test_cli_roundtrip_explicit_nonce_and_openssl_both_directions"
+      ],
+      "evidence": [
+        "verification/sprint6_wheel_tests.json",
+        "verification/sprint6_packaging.json",
+        "verification/sprint6_memory_full.json",
+        "SPRINT6_CONTRACTS.md"
+      ]
+    },
+    {
+      "id": "S6-STR-4",
+      "priority": "Must",
+      "status": "PASSED",
+      "implemented": "Fresh offline wheel installation; all runtime Python files match archive",
+      "test_ids": [
+        "tests.integration.test_s6_evidence.Sprint6EvidenceTests.test_official_fixture_integrity_and_own_runtime"
+      ],
+      "evidence": [
+        "verification/sprint6_wheel_tests.json",
+        "verification/sprint6_packaging.json",
+        "verification/sprint6_memory_full.json",
+        "SPRINT6_CONTRACTS.md"
+      ]
+    },
+    {
+      "id": "S6-CLI-1",
+      "priority": "Must",
+      "status": "PASSED",
+      "implemented": "--mode gcm on actual installed console entry point",
+      "test_ids": [
+        "tests.integration.test_s6_cli_io.GCMFileTests.test_cli_roundtrip_explicit_nonce_and_openssl_both_directions"
+      ],
+      "evidence": [
+        "verification/sprint6_wheel_tests.json",
+        "verification/sprint6_packaging.json",
+        "verification/sprint6_memory_full.json",
+        "SPRINT6_CONTRACTS.md"
+      ]
+    },
+    {
+      "id": "S6-CLI-2",
+      "priority": "Must",
+      "status": "PASSED",
+      "implemented": "Strict optional hex --aad, empty default; rejected on other modes",
+      "test_ids": [
+        "tests.integration.test_s6_cli_io.GCMFileTests.test_invalid_arguments_and_no_new_commands",
+        "tests.integration.test_s6_cli_io.GCMFileTests.test_cli_roundtrip_explicit_nonce_and_openssl_both_directions"
+      ],
+      "evidence": [
+        "verification/sprint6_wheel_tests.json",
+        "verification/sprint6_packaging.json",
+        "verification/sprint6_memory_full.json",
+        "SPRINT6_CONTRACTS.md"
+      ]
+    },
+    {
+      "id": "S6-CLI-3",
+      "priority": "Must",
+      "status": "PASSED",
+      "implemented": "Random CSPRNG nonce12 prefix; no explicit encrypt IV",
+      "test_ids": [
+        "tests.integration.test_s6_cli_io.GCMFileTests.test_1000_random_nonce_prefixes_and_generated_key",
+        "tests.integration.test_s6_cli_io.GCMFileTests.test_invalid_arguments_and_no_new_commands"
+      ],
+      "evidence": [
+        "verification/sprint6_wheel_tests.json",
+        "verification/sprint6_packaging.json",
+        "verification/sprint6_memory_full.json",
+        "SPRINT6_CONTRACTS.md"
+      ]
+    },
+    {
+      "id": "S6-CLI-4",
+      "priority": "Must",
+      "status": "PASSED",
+      "implemented": "C05 explicit: prefix12 without --iv, raw C/tag with --iv; no heuristics",
+      "test_ids": [
+        "tests.integration.test_s6_cli_io.GCMFileTests.test_cli_roundtrip_explicit_nonce_and_openssl_both_directions",
+        "tests.integration.test_s6_cli_io.GCMFileTests.test_authentication_failures_preserve_output_and_hide_plaintext"
+      ],
+      "evidence": [
+        "verification/sprint6_wheel_tests.json",
+        "verification/sprint6_packaging.json",
+        "verification/sprint6_memory_full.json",
+        "SPRINT6_CONTRACTS.md"
+      ]
+    },
+    {
+      "id": "S6-CLI-5",
+      "priority": "Must",
+      "status": "PASSED",
+      "implemented": "Authentication failure returns 1, no stdout/plaintext, preserves output",
+      "test_ids": [
+        "tests.integration.test_s6_cli_io.GCMFileTests.test_authentication_failures_preserve_output_and_hide_plaintext"
+      ],
+      "evidence": [
+        "verification/sprint6_wheel_tests.json",
+        "verification/sprint6_packaging.json",
+        "verification/sprint6_memory_full.json",
+        "SPRINT6_CONTRACTS.md"
+      ]
+    },
+    {
+      "id": "S6-AEAD-1",
+      "priority": "Must",
+      "status": "PASSED",
+      "implemented": "Own HMAC EtM with separate Ke16/Km32 and full tag32; explicitly requested C18 canonical extension, NOT literal MAC(C||AAD)",
+      "test_ids": [
+        "tests.unit.test_s6_etm.EtMTests.test_all_modes_empty_and_boundary_messages",
+        "tests.unit.test_s6_etm.EtMTests.test_unambiguous_boundaries_and_independent_key_contract"
+      ],
+      "evidence": [
+        "verification/sprint6_wheel_tests.json",
+        "verification/sprint6_packaging.json",
+        "verification/sprint6_memory_full.json",
+        "SPRINT6_CONTRACTS.md"
+      ]
+    },
+    {
+      "id": "S6-AEAD-2",
+      "priority": "Must",
+      "status": "PASSED",
+      "implemented": "Own GCM SP800-38D with single-block AES only",
+      "test_ids": [
+        "tests.unit.test_s6_gcm.GCMTests.test_official_nist_full_tag_vectors",
+        "tests.integration.test_s6_evidence.Sprint6EvidenceTests.test_official_fixture_integrity_and_own_runtime"
+      ],
+      "evidence": [
+        "verification/sprint6_wheel_tests.json",
+        "verification/sprint6_packaging.json",
+        "verification/sprint6_memory_full.json",
+        "SPRINT6_CONTRACTS.md"
+      ]
+    },
+    {
+      "id": "S6-AEAD-3",
+      "priority": "Must",
+      "status": "PASSED",
+      "implemented": "GF polynomial/table multiplier verified against Algorithm1; actual performance benchmark",
+      "test_ids": [
+        "tests.unit.test_s6_gcm.GCMTests.test_field_tables_and_inc32"
+      ],
+      "evidence": [
+        "verification/sprint6_wheel_tests.json",
+        "verification/sprint6_packaging.json",
+        "verification/sprint6_memory_full.json",
+        "SPRINT6_CONTRACTS.md"
+      ]
+    },
+    {
+      "id": "S6-AEAD-4",
+      "priority": "Must",
+      "status": "PASSED",
+      "implemented": "Variable nonces/J0, arbitrary allowed AAD/message byte lengths; streaming/limits",
+      "test_ids": [
+        "tests.unit.test_s6_gcm.GCMTests.test_stream_partitions_against_independent_implementations",
+        "tests.unit.test_s6_gcm.GCMTests.test_lengths_types_and_terminal_states",
+        "tests.integration.test_s6_evidence.Sprint6EvidenceTests.test_completed_real_aad_larger_than_process_memory"
+      ],
+      "evidence": [
+        "verification/sprint6_wheel_tests.json",
+        "verification/sprint6_packaging.json",
+        "verification/sprint6_memory_full.json",
+        "SPRINT6_CONTRACTS.md"
+      ]
+    },
+    {
+      "id": "S6-AEAD-5",
+      "priority": "Must",
+      "status": "PASSED",
+      "implemented": "Full tag16, nonce12/C/tag16 file; no PKCS7",
+      "test_ids": [
+        "tests.integration.test_s6_cli_io.GCMFileTests.test_cli_roundtrip_explicit_nonce_and_openssl_both_directions"
+      ],
+      "evidence": [
+        "verification/sprint6_wheel_tests.json",
+        "verification/sprint6_packaging.json",
+        "verification/sprint6_memory_full.json",
+        "SPRINT6_CONTRACTS.md"
+      ]
+    },
+    {
+      "id": "S6-AEAD-6",
+      "priority": "Must",
+      "status": "PASSED",
+      "implemented": "No plaintext before tag; same private ciphertext snapshot decrypted",
+      "test_ids": [
+        "tests.unit.test_s6_gcm.GCMTests.test_no_plaintext_before_verify_and_cleanup",
+        "tests.integration.test_s6_cli_io.GCMFileTests.test_no_output_temporary_before_tag_and_input_mutation_snapshot"
+      ],
+      "evidence": [
+        "verification/sprint6_wheel_tests.json",
+        "verification/sprint6_packaging.json",
+        "verification/sprint6_memory_full.json",
+        "SPRINT6_CONTRACTS.md"
+      ]
+    },
+    {
+      "id": "S6-IO-1",
+      "priority": "Must",
+      "status": "PASSED",
+      "implemented": "Binary nonce12/C/tag16 writer",
+      "test_ids": [
+        "tests.integration.test_s6_cli_io.GCMFileTests.test_cli_roundtrip_explicit_nonce_and_openssl_both_directions"
+      ],
+      "evidence": [
+        "verification/sprint6_wheel_tests.json",
+        "verification/sprint6_packaging.json",
+        "verification/sprint6_memory_full.json",
+        "SPRINT6_CONTRACTS.md"
+      ]
+    },
+    {
+      "id": "S6-IO-2",
+      "priority": "Must",
+      "status": "PASSED",
+      "implemented": "Binary parser with explicit C05 raw variant and truncated input rejection",
+      "test_ids": [
+        "tests.integration.test_s6_cli_io.GCMFileTests.test_cli_roundtrip_explicit_nonce_and_openssl_both_directions",
+        "tests.integration.test_s6_cli_io.GCMFileTests.test_authentication_failures_preserve_output_and_hide_plaintext"
+      ],
+      "evidence": [
+        "verification/sprint6_wheel_tests.json",
+        "verification/sprint6_packaging.json",
+        "verification/sprint6_memory_full.json",
+        "SPRINT6_CONTRACTS.md"
+      ]
+    },
+    {
+      "id": "S6-IO-3",
+      "priority": "Must",
+      "status": "PASSED",
+      "implemented": "No output created before authentication; cleanup/preserve on all tested IO failures",
+      "test_ids": [
+        "tests.integration.test_s6_cli_io.GCMFileTests.test_no_output_temporary_before_tag_and_input_mutation_snapshot",
+        "tests.integration.test_s6_cli_io.GCMFileTests.test_filesystem_errors_cleanup_and_input_aliases",
+        "tests.integration.test_s6_cli_io.GCMFileTests.test_partial_reads_writes_and_output_failure_cleanup"
+      ],
+      "evidence": [
+        "verification/sprint6_wheel_tests.json",
+        "verification/sprint6_packaging.json",
+        "verification/sprint6_memory_full.json",
+        "SPRINT6_CONTRACTS.md"
+      ]
+    },
+    {
+      "id": "S6-IO-4",
+      "priority": "Must",
+      "status": "PASSED",
+      "implemented": "Bytes/chunk AAD API; CLI hex decoded strictly to bytes",
+      "test_ids": [
+        "tests.unit.test_s6_gcm.GCMTests.test_stream_partitions_against_independent_implementations",
+        "tests.integration.test_s6_evidence.Sprint6EvidenceTests.test_completed_real_aad_larger_than_process_memory"
+      ],
+      "evidence": [
+        "verification/sprint6_wheel_tests.json",
+        "verification/sprint6_packaging.json",
+        "verification/sprint6_memory_full.json",
+        "SPRINT6_CONTRACTS.md"
+      ]
+    },
+    {
+      "id": "S6-TEST-1",
+      "priority": "Must",
+      "status": "PASSED",
+      "implemented": "All 2250 official AES128/full-tag CAVP records",
+      "test_ids": [
+        "tests.unit.test_s6_gcm.GCMTests.test_official_nist_full_tag_vectors",
+        "tests.integration.test_s6_evidence.Sprint6EvidenceTests.test_official_fixture_integrity_and_own_runtime"
+      ],
+      "evidence": [
+        "verification/sprint6_wheel_tests.json",
+        "verification/sprint6_packaging.json",
+        "verification/sprint6_memory_full.json",
+        "SPRINT6_CONTRACTS.md"
+      ]
+    },
+    {
+      "id": "S6-TEST-2",
+      "priority": "Must",
+      "status": "PASSED",
+      "implemented": "API and actual CLI roundtrips, empty/boundary/multichunk data",
+      "test_ids": [
+        "tests.unit.test_s6_gcm.GCMTests.test_stream_partitions_against_independent_implementations",
+        "tests.integration.test_s6_cli_io.GCMFileTests.test_cli_roundtrip_explicit_nonce_and_openssl_both_directions"
+      ],
+      "evidence": [
+        "verification/sprint6_wheel_tests.json",
+        "verification/sprint6_packaging.json",
+        "verification/sprint6_memory_full.json",
+        "SPRINT6_CONTRACTS.md"
+      ]
+    },
+    {
+      "id": "S6-TEST-3",
+      "priority": "Must",
+      "status": "PASSED",
+      "implemented": "Wrong but valid hex AAD fails authentication with no plaintext",
+      "test_ids": [
+        "tests.integration.test_s6_cli_io.GCMFileTests.test_authentication_failures_preserve_output_and_hide_plaintext",
+        "tests.unit.test_s6_gcm.GCMTests.test_every_bit_tampering_and_wrong_key"
+      ],
+      "evidence": [
+        "verification/sprint6_wheel_tests.json",
+        "verification/sprint6_packaging.json",
+        "verification/sprint6_memory_full.json",
+        "SPRINT6_CONTRACTS.md"
+      ]
+    },
+    {
+      "id": "S6-TEST-4",
+      "priority": "Must",
+      "status": "PASSED",
+      "implemented": "Every bit of sample nonce/C/AAD/tag/key tested; CLI failures preserve files",
+      "test_ids": [
+        "tests.unit.test_s6_gcm.GCMTests.test_every_bit_tampering_and_wrong_key",
+        "tests.integration.test_s6_cli_io.GCMFileTests.test_authentication_failures_preserve_output_and_hide_plaintext"
+      ],
+      "evidence": [
+        "verification/sprint6_wheel_tests.json",
+        "verification/sprint6_packaging.json",
+        "verification/sprint6_memory_full.json",
+        "SPRINT6_CONTRACTS.md"
+      ]
+    },
+    {
+      "id": "S6-TEST-5",
+      "priority": "Must",
+      "status": "PASSED",
+      "implemented": "1000 actual encrypt workflows produce 1000 unique nonce12; empirical only",
+      "test_ids": [
+        "tests.integration.test_s6_cli_io.GCMFileTests.test_1000_random_nonce_prefixes_and_generated_key"
+      ],
+      "evidence": [
+        "verification/sprint6_wheel_tests.json",
+        "verification/sprint6_packaging.json",
+        "verification/sprint6_memory_full.json",
+        "SPRINT6_CONTRACTS.md"
+      ]
+    },
+    {
+      "id": "S6-TEST-6",
+      "priority": "Must",
+      "status": "PASSED",
+      "implemented": "Empty AAD and empty plaintext checked against official/independent references",
+      "test_ids": [
+        "tests.unit.test_s6_gcm.GCMTests.test_official_nist_full_tag_vectors",
+        "tests.unit.test_s6_gcm.GCMTests.test_stream_partitions_against_independent_implementations"
+      ],
+      "evidence": [
+        "verification/sprint6_wheel_tests.json",
+        "verification/sprint6_packaging.json",
+        "verification/sprint6_memory_full.json",
+        "SPRINT6_CONTRACTS.md"
+      ]
+    },
+    {
+      "id": "S6-TEST-7",
+      "priority": "Must",
+      "status": "PASSED",
+      "implemented": "Real 100663297-byte AAD in both phases under enforced 67108864-byte process limit; OpenSSL EVP tag equality",
+      "test_ids": [
+        "tests.integration.test_s6_evidence.Sprint6EvidenceTests.test_completed_real_aad_larger_than_process_memory"
+      ],
+      "evidence": [
+        "verification/sprint6_wheel_tests.json",
+        "verification/sprint6_packaging.json",
+        "verification/sprint6_memory_full.json",
+        "SPRINT6_CONTRACTS.md"
+      ]
+    },
+    {
+      "id": "S6-TEST-8",
+      "priority": "Should",
+      "status": "PASSED",
+      "implemented": "Real independent OpenSSL EVP AES128-GCM in both directions via test-only ctypes C ABI",
+      "test_ids": [
+        "tests.unit.test_s6_gcm.GCMTests.test_stream_partitions_against_independent_implementations",
+        "tests.integration.test_s6_cli_io.GCMFileTests.test_cli_roundtrip_explicit_nonce_and_openssl_both_directions"
+      ],
+      "evidence": [
+        "verification/sprint6_wheel_tests.json",
+        "verification/sprint6_packaging.json",
+        "verification/sprint6_memory_full.json",
+        "SPRINT6_CONTRACTS.md"
+      ]
+    },
+    {
+      "id": "S6-TEST-9",
+      "priority": "Must",
+      "status": "PASSED",
+      "implemented": "EtM all five existing modes, independent canonical HMAC oracle, tampering/truncation/no decrypt before MAC",
+      "test_ids": [
+        "tests.unit.test_s6_etm.EtMTests.test_all_modes_empty_and_boundary_messages",
+        "tests.unit.test_s6_etm.EtMTests.test_tampering_and_no_decrypt_before_mac",
+        "tests.unit.test_s6_etm.EtMTests.test_unambiguous_boundaries_and_independent_key_contract"
+      ],
+      "evidence": [
+        "verification/sprint6_wheel_tests.json",
+        "verification/sprint6_packaging.json",
+        "verification/sprint6_memory_full.json",
+        "SPRINT6_CONTRACTS.md"
+      ]
+    }
+  ],
+  "previous_104_passed": true,
+  "previous_protected_files": 134,
+  "preserved_original_untracked_files": 60,
+  "changed_prior_files": [
+    "ARCHITECTURE.md",
+    "IMPLEMENTATION_PLAN.md",
+    "README.md",
+    "pyproject.toml",
+    "src/cryptocore/cli.py",
+    "tests/integration/test_s1_cli_io.py",
+    "tests/integration/test_s5_evidence.py",
+    "tests/integration/test_stage1_audit.py"
+  ],
+  "head": "720cc74f13949c01de9aeea7dd9fac0b2ab05e80",
+  "next_sprints_started": false,
+  "limitations": [
+    "EtM not key committing: wrong Ke alone with right Km may pass MAC",
+    "No global key/nonce ledger; operational SP800-38D section8 budget/uniqueness is caller responsibility",
+    "No constant-time Python or guaranteed key erasure/certification claims"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "timestamp_utc": "2026-11-25T14:32:46.171670+00:00",
+  "python": "3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "gf_elements": 4096,
+  "table_setup_seconds": 0.00042940000003000023,
+  "serial_GF_seconds": 0.1087110000003122,
+  "table_GF_seconds": 0.0065690000001268345,
+  "table_GF_speedup": 16.549094230204474,
+  "processed_bytes": 1048576,
+  "encrypt_seconds": 0.3965987000001405,
+  "encrypt_bytes_per_second": 2643921.9291430567,
+  "aad_seconds": 0.10950480000019525,
+  "aad_bytes_per_second": 9575616.776599111,
+  "source_sha256": "52a99d8f35215d34bae718a216688cedeab2d56b71c524421db6c169ec17ace4",
+  "interpretation": "Reference bit-serial GF versus equal-result table multiplication; not a claim of changing an accepted algorithm"
+}

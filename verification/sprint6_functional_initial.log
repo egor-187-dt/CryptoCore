@@ -1,0 +1,21 @@
+test_1000_random_nonce_prefixes_and_generated_key (tests.integration.test_s6_cli_io.GCMFileTests.test_1000_random_nonce_prefixes_and_generated_key) ... ok
+test_authentication_failures_preserve_output_and_hide_plaintext (tests.integration.test_s6_cli_io.GCMFileTests.test_authentication_failures_preserve_output_and_hide_plaintext) ... ok
+test_cli_roundtrip_explicit_nonce_and_openssl_both_directions (tests.integration.test_s6_cli_io.GCMFileTests.test_cli_roundtrip_explicit_nonce_and_openssl_both_directions) ... ok
+test_filesystem_errors_cleanup_and_input_aliases (tests.integration.test_s6_cli_io.GCMFileTests.test_filesystem_errors_cleanup_and_input_aliases) ... ok
+test_invalid_arguments_and_no_new_commands (tests.integration.test_s6_cli_io.GCMFileTests.test_invalid_arguments_and_no_new_commands) ... ok
+test_no_output_temporary_before_tag_and_input_mutation_snapshot (tests.integration.test_s6_cli_io.GCMFileTests.test_no_output_temporary_before_tag_and_input_mutation_snapshot) ... ok
+test_snapshot_write_read_failures_and_cleanup (tests.integration.test_s6_cli_io.GCMFileTests.test_snapshot_write_read_failures_and_cleanup) ... ok
+test_all_modes_empty_and_boundary_messages (tests.unit.test_s6_etm.EtMTests.test_all_modes_empty_and_boundary_messages) ... ok
+test_tampering_and_no_decrypt_before_mac (tests.unit.test_s6_etm.EtMTests.test_tampering_and_no_decrypt_before_mac) ... ok
+test_unambiguous_boundaries_and_independent_key_contract (tests.unit.test_s6_etm.EtMTests.test_unambiguous_boundaries_and_independent_key_contract) ... ok
+test_every_bit_tampering_and_wrong_key (tests.unit.test_s6_gcm.GCMTests.test_every_bit_tampering_and_wrong_key) ... ok
+test_field_tables_and_inc32 (tests.unit.test_s6_gcm.GCMTests.test_field_tables_and_inc32) ... ok
+test_lengths_types_and_terminal_states (tests.unit.test_s6_gcm.GCMTests.test_lengths_types_and_terminal_states) ... ok
+test_no_plaintext_before_verify_and_cleanup (tests.unit.test_s6_gcm.GCMTests.test_no_plaintext_before_verify_and_cleanup) ... ok
+test_official_nist_full_tag_vectors (tests.unit.test_s6_gcm.GCMTests.test_official_nist_full_tag_vectors) ... ok
+test_stream_partitions_against_independent_implementations (tests.unit.test_s6_gcm.GCMTests.test_stream_partitions_against_independent_implementations) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 38.249s
+
+OK

@@ -1,0 +1,11 @@
+{
+  "created_utc": "2026-11-25T14:27:06.533989+00:00",
+  "pilot_status": "PASSED",
+  "pilot_aad_bytes": 1048576,
+  "pilot_seconds": 0.2784006000001682,
+  "full_aad_bytes": 100663297,
+  "limit": 67108864,
+  "estimated_full_seconds": 26.72645786551965,
+  "full_input_exceeds_process_memory": true,
+  "two_real_full_aad_reads": true
+}

@@ -1,0 +1,105 @@
+{
+  "timestamp_utc": "2026-11-25T14:51:28.255568+00:00",
+  "status": "PASSED",
+  "head": "720cc74f13949c01de9aeea7dd9fac0b2ab05e80",
+  "github_master": "720cc74f13949c01de9aeea7dd9fac0b2ab05e80",
+  "base_master_synchronized": true,
+  "source_manifest_entries_verified": 97,
+  "source_manifest_mismatches": [],
+  "prior_protected_files_unchanged": 134,
+  "original_60_untracked_preserved": true,
+  "historical_report_bodies_preserved": true,
+  "historical_checkpoint_testing_bodies_preserved": true,
+  "requirement_rows_original_fields_preserved": 199,
+  "matrix_passed_by_sprint": {
+    "S1": {
+      "Must": 16,
+      "Should": 3
+    },
+    "S2": {
+      "Must": 19,
+      "Should": 2
+    },
+    "S3": {
+      "Must": 22,
+      "Should": 2
+    },
+    "S4": {
+      "Must": 21,
+      "Should": 2
+    },
+    "S5": {
+      "Must": 21,
+      "Should": 1
+    },
+    "S6": {
+      "Must": 27,
+      "Should": 1
+    }
+  },
+  "final_tests": {
+    "tests_run": 126,
+    "passed": 126,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "elapsed_seconds": 197.81645219999973
+  },
+  "wheel_sha256": "b794639e3623592b3983bae5de9b7e58a6284012d7821a043ce0ea3296f22d81",
+  "wheel_README_metadata_matches_current": true,
+  "sprint6_changed_or_new_files": [
+    "ARCHITECTURE.md",
+    "ENCRYPT_THEN_MAC.md",
+    "GCM.md",
+    "IMPLEMENTATION_PLAN.md",
+    "PROGRESS_CHECKPOINT.md",
+    "README.md",
+    "REQUIREMENTS_CONFLICTS.md",
+    "REQUIREMENTS_MATRIX.md",
+    "SPRINT5_REPORT.md",
+    "SPRINT6_CONTRACTS.md",
+    "SPRINT6_REPORT.md",
+    "STAGE2_PROGRESS.md",
+    "TESTING.md",
+    "pyproject.toml",
+    "src/cryptocore/aead/__init__.py",
+    "src/cryptocore/aead/encrypt_then_mac.py",
+    "src/cryptocore/aead/file_io.py",
+    "src/cryptocore/cli.py",
+    "src/cryptocore/modes/gcm.py",
+    "tests/integration/test_s1_cli_io.py",
+    "tests/integration/test_s5_evidence.py",
+    "tests/integration/test_s6_cli_io.py",
+    "tests/integration/test_s6_evidence.py",
+    "tests/integration/test_stage1_audit.py",
+    "tests/openssl_evp.py",
+    "tests/unit/test_s6_etm.py",
+    "tests/unit/test_s6_gcm.py",
+    "tests/vectors/nist_gcm.json",
+    "tests/vectors/nist_gcm_sources.json",
+    "tools/audit_sprint6.py",
+    "tools/benchmark_gcm.py",
+    "tools/prepare_gcm_vectors.py",
+    "tools/verify_gcm_memory.py",
+    "tools/verify_sprint6_wheel.py",
+    "verification/sprint6_baseline.json",
+    "verification/sprint6_benchmark.json",
+    "verification/sprint6_final_review.json",
+    "verification/sprint6_functional.json",
+    "verification/sprint6_functional.log",
+    "verification/sprint6_functional_initial.json",
+    "verification/sprint6_functional_initial.log",
+    "verification/sprint6_memory_full.json",
+    "verification/sprint6_memory_pilot.json",
+    "verification/sprint6_memory_protocol.json",
+    "verification/sprint6_packaging.json",
+    "verification/sprint6_readme_examples.json",
+    "verification/sprint6_regression.json",
+    "verification/sprint6_regression.log",
+    "verification/sprint6_requirements.json",
+    "verification/sprint6_wheel_tests.json",
+    "verification/sprint6_wheel_tests.log"
+  ],
+  "new_commit_or_push": false,
+  "sprint7_or_8_started": false
+}

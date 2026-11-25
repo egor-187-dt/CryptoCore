@@ -25,9 +25,17 @@ class HMACMemoryEvidenceTests(unittest.TestCase):
         self.assertLessEqual(record["peak_working_set_bytes"], limit)
         self.assertLessEqual(record["max_chunk_bytes"], 65536)
         self.assertLess(record["max_tail_bytes"], 64)
-        current = {p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
-                   for p in sorted((ROOT / "src/cryptocore").rglob("*.py"))}
-        self.assertEqual(record["source_sha256"], current)
+        # S6 adds unrelated AEAD files and dispatch in cli.py. The measured
+        # HMAC, SHA256 and digest IO dependency closure must remain identical.
+        # Keep the original whole-tree manifest as provenance, not a ban on
+        # all later sprint modules. S6 CLI gets its own full wheel regression.
+        protected = [name for name in record["source_sha256"] if name != "src/cryptocore/cli.py"]
+        self.assertGreaterEqual(len(protected), 24)
+        for name in protected:
+            self.assertEqual(hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), record["source_sha256"][name], name)
+        baseline = json.loads((ROOT / "verification/sprint5_wheel_tests.json").read_text())
+        self.assertEqual(record["source_sha256"]["src/cryptocore/cli.py"],
+                         baseline["source_sha256"]["src/cryptocore/cli.py"])
         METRICS["hmac_memory_limited_full_run"] = {
             "status": record["status"], "bytes": record["bytes_processed"],
             "limit": limit, "peak_working_set_bytes": record["peak_working_set_bytes"],

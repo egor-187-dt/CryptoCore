@@ -1,0 +1,75 @@
+{
+  "started_utc": "2026-11-25T14:27:05.513060+00:00",
+  "status": "PASSED",
+  "phase": "pilot",
+  "aad_bytes": 1048576,
+  "chunk_bytes": 65536,
+  "process_memory_limit_bytes": 67108864,
+  "data": "artifacts\\sprint6\\memory\\pilot\\aad.bin",
+  "data_sha256": "fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83",
+  "generator": "bytes(range(256)) repeated; real file, 65536-byte writes/reads",
+  "key_hex": "000102030405060708090a0b0c0d0e0f",
+  "nonce_hex": "000102030405060708090a0b",
+  "plaintext_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff78",
+  "independent_tag": "5a226c9c09feef1c0203d4432f312922",
+  "independent_ciphertext": "936da5cd621ef15343db6b813aae7e07a33708f547f8ebe1fe38eb360859bc73a585f9d4d0a591c468dd23cceca4f9bdfcae26c330b2004c167748e9967128dbda4fb70d1b098c596b793b143077461438fdd7385dc9cb95aea49d8ce014d45700442977726eb913c83614b49f84b874aba2c993d7387c8e5dc5e409b0978206ee3502403bd2a41f7c210eded3e4a9e1033ce1a10e017f51b4270823c908a2ad3747da78cec0a96d35579882230458ae65d0f5beabbcd504f2b64a5900b84b2cc8906ecd156484b6441f6973ddbe983dec4773244f51a20f4c074a7abd6b1e964227a54a2ca5362b83064c3aa40a2e09ffbb34fa36cc26343762cf765b743c2b8f",
+  "openssl_evp": {
+    "library": "C:\\Program Files\\Git\\mingw64\\bin\\libcrypto-3-x64.dll",
+    "sha256": "28fd020e3aa36258a7b05b3b6d3ae1a16c4a90777fdc13c513173519bd3bc617",
+    "version": "OpenSSL 3.5.3 16 Sep 2025",
+    "interface": "EVP AES-128-GCM; ctypes C ABI; no openssl enc fallback"
+  },
+  "disk_free_before_bytes": 69229019136,
+  "scope": "streaming API AAD, encrypt AND decrypt; not CLI hex argv; per-process commit limit",
+  "command": [
+    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\.venv\\Scripts\\python.exe",
+    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\tools\\verify_gcm_memory.py",
+    "--worker",
+    "--data",
+    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint6\\memory\\pilot\\aad.bin",
+    "--result",
+    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint6\\memory\\pilot\\worker.json"
+  ],
+  "sleep_guard_requested": 2147483648,
+  "exit_code": 0,
+  "phases": [
+    {
+      "phase": "encrypt",
+      "aad_bytes_processed": 1048576,
+      "read_calls": 16,
+      "max_chunk_bytes": 65536,
+      "max_tail_bytes": 0,
+      "seconds": 0.14531320000014603
+    },
+    {
+      "phase": "decrypt",
+      "aad_bytes_processed": 1048576,
+      "read_calls": 16,
+      "max_chunk_bytes": 65536,
+      "max_tail_bytes": 0,
+      "seconds": 0.1267904000001181
+    }
+  ],
+  "seconds": 0.2784006000001682,
+  "ciphertext": "936da5cd621ef15343db6b813aae7e07a33708f547f8ebe1fe38eb360859bc73a585f9d4d0a591c468dd23cceca4f9bdfcae26c330b2004c167748e9967128dbda4fb70d1b098c596b793b143077461438fdd7385dc9cb95aea49d8ce014d45700442977726eb913c83614b49f84b874aba2c993d7387c8e5dc5e409b0978206ee3502403bd2a41f7c210eded3e4a9e1033ce1a10e017f51b4270823c908a2ad3747da78cec0a96d35579882230458ae65d0f5beabbcd504f2b64a5900b84b2cc8906ecd156484b6441f6973ddbe983dec4773244f51a20f4c074a7abd6b1e964227a54a2ca5362b83064c3aa40a2e09ffbb34fa36cc26343762cf765b743c2b8f",
+  "tag": "5a226c9c09feef1c0203d4432f312922",
+  "source_sha256": {
+    "src/cryptocore/aes.py": "8540cd7d2783be3acffb1b344365943c9d848f8752fe9048792a28e78b3b185d",
+    "src/cryptocore/aead/__init__.py": "24848632354027d2b6a8a9ec2d2e0514076190ca9570c6372ce2e4a54076bf5a",
+    "src/cryptocore/modes/gcm.py": "52a99d8f35215d34bae718a216688cedeab2d56b71c524421db6c169ec17ace4"
+  },
+  "over_limit_allocation_denied": true,
+  "over_limit_allocation_bytes": 134217728,
+  "peak_working_set_bytes": 25497600,
+  "working_set_bytes": 25497600,
+  "peak_pagefile_bytes": 16982016,
+  "windows_job": {
+    "process_memory_limit": 67108864,
+    "peak_process_commit_bytes": 16982016,
+    "flags": 8448
+  },
+  "matches_independent": true,
+  "finished_utc": "2026-11-25T14:27:06.533163+00:00",
+  "wall_seconds": 1.012809599999855,
+  "sleep_guard_released": 2147483649
+}

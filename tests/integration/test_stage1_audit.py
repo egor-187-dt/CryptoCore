@@ -135,6 +135,7 @@ class SourceAuditTests(unittest.TestCase):
                         self.assertEqual(node.args[1].attr, "MODE_ECB")
                         calls.append(path.name)
         self.assertEqual(calls, ["aes.py"])
-        # S4/S5 now authorize hash/mac; future S6/S7 remain out of scope.
-        for future in ("kdf", "aead", "modes/gcm.py"):
+        # S6 now authorizes own AEAD/GCM; future S7 remains out of scope.
+        # The AES single-block and OS RNG checks above are unchanged.
+        for future in ("kdf",):
             self.assertFalse((ROOT / "src/cryptocore" / future).exists())
