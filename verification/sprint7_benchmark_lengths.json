@@ -1,0 +1,106 @@
+{
+  "started_utc": "2026-11-30T09:52:07.877534+00:00",
+  "status": "PASSED",
+  "measurements": [
+    {
+      "iterations": 10000,
+      "dklen": 16,
+      "seconds": 3.415610599971842,
+      "derived_key_hex": "7d274995ce88c3a7ceef55f4eb9a930d",
+      "source_sha256": {
+        "src/cryptocore/kdf/__init__.py": "68e079ef9a636d66084a877bb91c84cdf84b75c72cabc23161a369f392cd5c10",
+        "src/cryptocore/kdf/_common.py": "ec5424cdf93014a98a499110df11cb980b84b9ee668446471587e468b0b8e95f",
+        "src/cryptocore/kdf/hierarchy.py": "69f8efe21aee88b5a8d6d2417b0dfb9fca675ea33733b9346dd945222eca09cd",
+        "src/cryptocore/kdf/pbkdf2.py": "709dc7238cf5f603862d12aee45b170dabca9e02d5321cd48cb20c5c9a24e233",
+        "src/cryptocore/mac/hmac.py": "c7bc2c4e307dc6beaa0d05b2fbafbf69a3b1f08c0a904efcc86d8e4ef6c4608c",
+        "src/cryptocore/hash/sha256.py": "f1c9e8a9adc1a0f68cce816d3b1960a3c85b55fe750f31a565de46bed5b713ac",
+        "src/cryptocore/hash/_sha256.py": "66b4d11f2d74d8057569b23c75aed07a3706de2afbd5be5ad82a3f3deb19501d"
+      },
+      "python": "3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+      "peak_working_set_bytes": 28168192,
+      "working_set_bytes": 27250688,
+      "peak_pagefile_bytes": 15486976,
+      "command": [
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\.venv\\Scripts\\python.exe",
+        "-B",
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\tools\\benchmark_kdf_lengths.py",
+        "--worker",
+        "16"
+      ],
+      "exit_code": 0,
+      "independent_hashlib_hex": "7d274995ce88c3a7ceef55f4eb9a930d",
+      "matches_independent": true
+    },
+    {
+      "iterations": 10000,
+      "dklen": 33,
+      "seconds": 6.988808499998413,
+      "derived_key_hex": "7d274995ce88c3a7ceef55f4eb9a930dc7c1652f3cfc23c41ef0bcc32adad81e5a",
+      "source_sha256": {
+        "src/cryptocore/kdf/__init__.py": "68e079ef9a636d66084a877bb91c84cdf84b75c72cabc23161a369f392cd5c10",
+        "src/cryptocore/kdf/_common.py": "ec5424cdf93014a98a499110df11cb980b84b9ee668446471587e468b0b8e95f",
+        "src/cryptocore/kdf/hierarchy.py": "69f8efe21aee88b5a8d6d2417b0dfb9fca675ea33733b9346dd945222eca09cd",
+        "src/cryptocore/kdf/pbkdf2.py": "709dc7238cf5f603862d12aee45b170dabca9e02d5321cd48cb20c5c9a24e233",
+        "src/cryptocore/mac/hmac.py": "c7bc2c4e307dc6beaa0d05b2fbafbf69a3b1f08c0a904efcc86d8e4ef6c4608c",
+        "src/cryptocore/hash/sha256.py": "f1c9e8a9adc1a0f68cce816d3b1960a3c85b55fe750f31a565de46bed5b713ac",
+        "src/cryptocore/hash/_sha256.py": "66b4d11f2d74d8057569b23c75aed07a3706de2afbd5be5ad82a3f3deb19501d"
+      },
+      "python": "3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+      "peak_working_set_bytes": 27914240,
+      "working_set_bytes": 26992640,
+      "peak_pagefile_bytes": 15196160,
+      "command": [
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\.venv\\Scripts\\python.exe",
+        "-B",
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\tools\\benchmark_kdf_lengths.py",
+        "--worker",
+        "33"
+      ],
+      "exit_code": 0,
+      "independent_hashlib_hex": "7d274995ce88c3a7ceef55f4eb9a930dc7c1652f3cfc23c41ef0bcc32adad81e5a",
+      "matches_independent": true
+    },
+    {
+      "iterations": 10000,
+      "dklen": 64,
+      "seconds": 6.773662499967031,
+      "derived_key_hex": "7d274995ce88c3a7ceef55f4eb9a930dc7c1652f3cfc23c41ef0bcc32adad81e5a2f2f8678a05b62d4c25336311b1b80e6a932ecd48bef043e43cc440683f5e5",
+      "source_sha256": {
+        "src/cryptocore/kdf/__init__.py": "68e079ef9a636d66084a877bb91c84cdf84b75c72cabc23161a369f392cd5c10",
+        "src/cryptocore/kdf/_common.py": "ec5424cdf93014a98a499110df11cb980b84b9ee668446471587e468b0b8e95f",
+        "src/cryptocore/kdf/hierarchy.py": "69f8efe21aee88b5a8d6d2417b0dfb9fca675ea33733b9346dd945222eca09cd",
+        "src/cryptocore/kdf/pbkdf2.py": "709dc7238cf5f603862d12aee45b170dabca9e02d5321cd48cb20c5c9a24e233",
+        "src/cryptocore/mac/hmac.py": "c7bc2c4e307dc6beaa0d05b2fbafbf69a3b1f08c0a904efcc86d8e4ef6c4608c",
+        "src/cryptocore/hash/sha256.py": "f1c9e8a9adc1a0f68cce816d3b1960a3c85b55fe750f31a565de46bed5b713ac",
+        "src/cryptocore/hash/_sha256.py": "66b4d11f2d74d8057569b23c75aed07a3706de2afbd5be5ad82a3f3deb19501d"
+      },
+      "python": "3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+      "peak_working_set_bytes": 28307456,
+      "working_set_bytes": 27389952,
+      "peak_pagefile_bytes": 15630336,
+      "command": [
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\.venv\\Scripts\\python.exe",
+        "-B",
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\tools\\benchmark_kdf_lengths.py",
+        "--worker",
+        "64"
+      ],
+      "exit_code": 0,
+      "independent_hashlib_hex": "7d274995ce88c3a7ceef55f4eb9a930dc7c1652f3cfc23c41ef0bcc32adad81e5a2f2f8678a05b62d4c25336311b1b80e6a932ecd48bef043e43cc440683f5e5",
+      "matches_independent": true
+    }
+  ],
+  "password_hex": "43727970746f436f7265205337207075626c69632062656e63686d61726b2070617373776f7264",
+  "salt_hex": "000102030405060708090a0b0c0d0e0f",
+  "public_test_fixtures": true,
+  "scope": "Supplemental 10k calculations at dkLen16/33/64; core 10k/100k/1M comparison remains dkLen32",
+  "sleep_guard_requested": 2147483648,
+  "sleep_guard_released": 2147483649,
+  "finished_utc": "2026-11-30T09:52:26.886257+00:00"
+}

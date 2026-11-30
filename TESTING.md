@@ -1,4 +1,47 @@
-# Текущая проверка CryptoCore — Спринт 6
+# Текущая проверка CryptoCore — Спринт 7
+
+Итог: **22/22 Must, 3/3 Should; 151 PASSED / 0 FAILED / 0 ERROR / 0 SKIPPED**, 514.457 с из установленного wheel0.3.0. Накопленно148/172 Must,14/20 Should; Could источника пароля отложен. Все прежние126 тестов прошли, технических блокеров нет. C19 явно согласован пользователем и подлежит учёту при преподавательской приёмке.
+
+2026-11-30. Реализация ограничена С7. Итоговые числа и статусы: [SPRINT7_REPORT.md](SPRINT7_REPORT.md), [реестр каждого требования](verification/sprint7_requirements.json), [полная регрессия wheel](verification/sprint7_wheel_tests.json), [пакет](verification/sprint7_packaging.json). Рабочие уточнения отделены от оригинального m7 в [SPRINT7_CONTRACTS.md](SPRINT7_CONTRACTS.md); C19 означает оба SHA256-вектора RFC7914 §11, не SHA1 из RFC6070. API/безопасность/проверенные команды: [KDF.md](KDF.md).
+
+Быстрая относительно прежних тяжёлых экспериментов регрессия; выберите свободное имя отчёта:
+
+```powershell
+.\.venv\Scripts\python.exe -B tests/run_tests.py --report verification/sprint7_repeat.json
+.\.venv\Scripts\python.exe -B tests/run_tests.py --pattern 'test_s7*.py' --report verification/sprint7_functional_repeat.json
+```
+
+Полная регрессия включает оба RFC7914-вектора целиком (c1 и c80000, dk64), все прежние126 test IDs, NIST AES/SHA/GCM KAT и RFC4231, реальный OpenSSL, 1000 генераций salt и отдельные реальные вызовы derive с автоматическим salt. Негативные тесты проверяют отклонение c>1M до PRF, строгий hex, файловые ошибки, неполную запись, fsync/replace, сохранность output и отсутствие секрета в диагностике. Старые STS, гигабайтные SHA и GCM/HMAC ресурсные прогоны проверяются по сохранённым доказательствам и SHA зависимостей, без повторения тяжёлых расчётов. Эти исторические доказательства не выдаются за новые запуски.
+
+Исходная сборка/изолированная установка и полная регрессия выполнены `tools/verify_sprint7_wheel.py`; скрипт сознательно откажется перезаписывать уже существующие каталоги/отчёты. Для повторной проверки wheel используйте новые пути (manual_repeat_1 должен отсутствовать):
+
+```powershell
+.\.venv\Scripts\python.exe -m pip wheel --no-build-isolation --no-deps . --wheel-dir artifacts/sprint7/manual_repeat_1/wheels
+.\.venv\Scripts\python.exe -m venv artifacts/sprint7/manual_repeat_1/venv
+.\artifacts\sprint7\manual_repeat_1\venv\Scripts\python.exe -m pip install --no-index --no-deps artifacts/stage1_audit/wheels/pycryptodome-4.3.0-cp39-abi3-win_amd64.whl artifacts/sprint7/manual_repeat_1/wheels/cryptocore-0.3.0-py3-none-any.whl
+.\artifacts\sprint7\manual_repeat_1\venv\Scripts\python.exe -m pip check
+.\artifacts\sprint7\manual_repeat_1\venv\Scripts\cryptocore.exe derive --password passwd --salt 73616c74 --iterations 1 --length 64
+.\artifacts\sprint7\manual_repeat_1\venv\Scripts\python.exe -B tests/run_tests.py --report verification/sprint7_wheel_repeat_1.json
+```
+
+Фактически использованные команды и пути первоначальной отдельной установки сохранены в packaging JSON; они проверены на Windows. sys.path тестового runner добавляет корень tests, не src; API smoke проверяет расположение пакета в site-packages, совпадение metadata/__version__, и каждый из35 .py wheel сравнивается с исходником. Внешний OpenSSL находится через tests.support.openssl_path; version и kdf -help, все hexpass/hexsalt/iter/keylen/digest/-binary команды и результаты находятся в metrics.s7_openssl. Пароли в этих отчётах — только публичные тестовые фикстуры. Default provider + pkcs5:1 — локальный профиль коротких KAT, глобальные настройки не меняются.
+
+Производительность: [окончательная сводка](verification/sprint7_benchmark_final_20261130_summary.json), три отдельных JSON с фактическим временем/пиком памяти/параметрами/хешами KDF и hashlib-сравнением. 10k,100k,1M имеют dkLen32; дополнительный [замер длин16/33/64](verification/sprint7_benchmark_lengths.json) при10k показывает стоимость выходных блоков. [Оборудование](verification/sprint7_hardware.json). Старые результаты25 ноября сохранены отдельно. Без выдуманного SLA; диапазон c=1…1M/default100k — согласованное решение пользователя, 2M не вычисляется.
+
+Только при технической необходимости повторить измерения, последовательно, со свободным run-id:
+
+```powershell
+.\.venv\Scripts\python.exe -B tools/benchmark_kdf.py --pilot --run-id repeat_1
+.\.venv\Scripts\python.exe -B tools/benchmark_kdf.py --full --run-id repeat_1
+```
+
+Pilot содержит предварительную оценку, а полные JSON — фактические результаты, не экстраполяцию. Каждый процесс выполняет собственный PBKDF2/HMAC/SHA256; память измеряется Windows API, удержание от сна освобождается в finally. Нельзя менять код KDF во время опыта. Файл artifacts/sprint7/benchmark/repeat_1/STOP прерывает новый замер, сохраняя его как INTERRUPTED, а не PASSED. Уже завершённые результаты не перезаписываются. Память зависит от password/salt/dkLen; отсутствие истории U не означает постоянный расход при произвольном размере всех входов.
+
+Приёмка: `tools/audit_sprint7.py` проверяет конкретные реально прошедшие test IDs, wheel, актуальность source SHA и дополнительные замеры; оригинальные ID/приоритеты сохраняются. Точное соответствие каждого пункта и оговорки C19 представлены в SPRINT7_REPORT.md. Could S7-CLI-5 отложен. С8 не запускается.
+
+---
+
+# Историческая проверка — Спринт 6 (сохранено)
 
 Актуализировано 2026-11-25. С6: **27/27 Must, 1/1 Should PASSED по уточнениям пользователя**. По проекту **126/172 Must, 11/20 Should**. Новая финальная регрессия из отдельного wheel: **126 PASSED / 0 FAILED / 0 ERROR / 0 SKIPPED**, 197.816 с; все прежние104 test IDs прошли. С7–С8 не начаты.
 

@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cryptocore"
-version = "0.2.0"
-description = "Educational AES-128 modes and GCM, SHA-256/SHA3-256, HMAC-SHA256 CLI"
+version = "0.3.0"
+description = "Educational AES-GCM, SHA-256/SHA3-256, HMAC-SHA256, PBKDF2 and key hierarchy CLI"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = ["pycryptodome==4.3.0"]

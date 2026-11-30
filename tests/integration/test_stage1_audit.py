@@ -135,7 +135,5 @@ class SourceAuditTests(unittest.TestCase):
                         self.assertEqual(node.args[1].attr, "MODE_ECB")
                         calls.append(path.name)
         self.assertEqual(calls, ["aes.py"])
-        # S6 now authorizes own AEAD/GCM; future S7 remains out of scope.
-        # The AES single-block and OS RNG checks above are unchanged.
-        for future in ("kdf",):
-            self.assertFalse((ROOT / "src/cryptocore" / future).exists())
+        # S7 now authorizes own KDF; the substantive AES/OS RNG checks above
+        # remain unchanged. S8 adds final verification/docs, not an algorithm.

@@ -1,0 +1,432 @@
+{
+  "timestamp_utc": "2026-11-30T09:52:42.255376+00:00",
+  "scope": "Sprint7 only; original requirements unchanged",
+  "status": "PASSED",
+  "must": {
+    "PASSED": 22,
+    "FAILED": 0,
+    "BLOCKED": 0,
+    "NOT_VERIFIED": 0
+  },
+  "should": {
+    "PASSED": 3,
+    "FAILED": 0,
+    "BLOCKED": 0,
+    "NOT_VERIFIED": 0
+  },
+  "could": {
+    "PASSED": 0,
+    "NOT_VERIFIED": 1
+  },
+  "requirements": [
+    {
+      "id": "S7-STR-1",
+      "priority": "Must",
+      "implemented": "Previous 126 tests retained; protected algorithms, requirements and evidence preserved",
+      "status": "PASSED",
+      "evidence": [
+        {
+          "file": "verification/sprint7_wheel_tests.json",
+          "test_id": "tests.integration.test_s7_evidence.Sprint7EvidenceTests.test_all_previous_126_test_ids_remain"
+        },
+        {
+          "file": "verification/sprint7_wheel_tests.json",
+          "test_id": "tests.integration.test_s7_evidence.Sprint7EvidenceTests.test_previous_algorithms_requirements_and_60_results_preserved"
+        }
+      ]
+    },
+    {
+      "id": "S7-STR-2",
+      "priority": "Must",
+      "implemented": "Existing cryptocore namespace, kdf/pbkdf2.py and hierarchy.py",
+      "status": "PASSED",
+      "evidence": [
+        {
+          "file": "verification/sprint7_wheel_tests.json",
+          "test_id": "tests.integration.test_s7_evidence.Sprint7EvidenceTests.test_fixture_provenance_and_own_runtime_dependencies"
+        }
+      ]
+    },
+    {
+      "id": "S7-STR-3",
+      "priority": "Must",
+      "implemented": "README and KDF.md: CLI, stretching, salt, iterations, hierarchy and security",
+      "status": "PASSED",
+      "evidence": [
+        {
+          "file": "verification/sprint7_wheel_tests.json",
+          "test_id": "tests.integration.test_s7_derive.DeriveCLITests.test_unicode_special_password_and_strict_uppercase_salt"
+        },
+        {
+          "file": "verification/sprint7_wheel_tests.json",
+          "test_id": "tests.unit.test_s7_kdf.HierarchyTests.test_separate_keys_integrate_with_unchanged_etm"
+        }
+      ]
+    },
+    {
+      "id": "S7-STR-4",
+      "priority": "Must",
+      "implemented": "Wheel includes all source modules byte-for-byte, isolated installation",
+      "status": "PASSED",
+      "evidence": [
+        {
+          "file": "verification/sprint7_wheel_tests.json",
+          "test_id": "tests.unit.test_s7_kdf.HierarchyTests.test_reference_multiblock_counter_and_lengths"
+        }
+      ]
+    },
+    {
+      "id": "S7-CLI-1",
+      "priority": "Must",
+      "implemented": "Installed derive entry point",
+      "status": "PASSED",
+      "evidence": [
+        {
+          "file": "verification/sprint7_wheel_tests.json",
+          "test_id": "tests.integration.test_s7_derive.DeriveCLITests.test_binary_output_only_key_and_stdout_retained"
+        }
+      ]
+    },
+    {
+      "id": "S7-CLI-2",
+      "priority": "Must",
+      "implemented": "All specified options; pbkdf2/100000/32 defaults, strict salt, generated salt",
+      "status": "PASSED",
+      "evidence": [
+        {
+          "file": "verification/sprint7_wheel_tests.json",
+          "test_id": "tests.integration.test_s7_derive.DeriveCLITests.test_defaults_execute_100000_iterations_and_32_bytes"
+        },
+        {
+          "file": "verification/sprint7_wheel_tests.json",
+          "test_id": "tests.integration.test_s7_derive.DeriveCLITests.test_unicode_special_password_and_strict_uppercase_salt"
+        },
+        {
+          "file": "verification/sprint7_wheel_tests.json",
+          "test_id": "tests.integration.test_s7_derive.DeriveCLITests.test_invalid_arguments_and_no_password_echo"
+        },
+        {
+          "file": "verification/sprint7_wheel_tests.json",
+          "test_id": "tests.integration.test_s7_derive.DeriveCLITests.test_real_1000_random_salts_and_automatic_cli_integration"
+        }
+      ]
+    },
+    {
+      "id": "S7-CLI-3",
+      "priority": "Must",
+      "implemented": "Lowercase KEY_HEX, two spaces, SALT_HEX, LF even with output",
+      "status": "PASSED",
+      "evidence": [
+        {
+          "file": "verification/sprint7_wheel_tests.json",
+          "test_id": "tests.integration.test_s7_derive.DeriveCLITests.test_binary_output_only_key_and_stdout_retained"
+        },
+        {
+          "file": "verification/sprint7_wheel_tests.json",
+          "test_id": "tests.integration.test_s7_derive.DeriveCLITests.test_empty_password_and_explicit_empty_salt"
+        }
+      ]
+    },
+    {
+      "id": "S7-CLI-4",
+      "priority": "Should",
+      "implemented": "Optional output publishes exact binary DK",
+      "status": "PASSED",
+      "evidence": [
+        {
+          "file": "verification/sprint7_wheel_tests.json",
+          "test_id": "tests.integration.test_s7_derive.DeriveCLITests.test_binary_output_only_key_and_stdout_retained"
+        }
+      ]
+    },
+    {
+      "id": "S7-KDF-1",
+      "priority": "Must",
+      "implemented": "Own PBKDF2 with own HMAC/SHA256; actual 1M, no arbitrary time SLA",
+      "status": "PASSED",
+      "evidence": [
+        {
+          "file": "verification/sprint7_wheel_tests.json",
+          "test_id": "tests.integration.test_s7_evidence.Sprint7EvidenceTests.test_fixture_provenance_and_own_runtime_dependencies"
+        },
+        {
+          "file": "verification/sprint7_wheel_tests.json",
+          "test_id": "tests.integration.test_s7_evidence.Sprint7EvidenceTests.test_real_10k_100k_1m_measurements_match_current_kdf"
+        },
+        {
+          "file": "verification/sprint7_wheel_tests.json",
+          "test_id": "tests.unit.test_s7_kdf.PBKDF2Tests.test_rfc7914_both_complete_vectors"
+        }
+      ]
+    },
+    {
+      "id": "S7-KDF-2",
+      "priority": "Must",
+      "implemented": "INT32_BE counters, every U iteration, XOR, multi-block concatenation and truncation",
+      "status": "PASSED",
+      "evidence": [
+        {
+          "file": "verification/sprint7_wheel_tests.json",
+          "test_id": "tests.unit.test_s7_kdf.PBKDF2Tests.test_all_lengths_1_through_100_and_block_boundaries"
+        },
+        {
+          "file": "verification/sprint7_wheel_tests.json",
+          "test_id": "tests.unit.test_s7_kdf.PBKDF2Tests.test_determinism_and_full_iteration_xor"
+        },
+        {
+          "file": "verification/sprint7_wheel_tests.json",
+          "test_id": "tests.unit.test_s7_kdf.PBKDF2Tests.test_rfc7914_both_complete_vectors"
+        }
+      ]
+    },
+    {
+      "id": "S7-KDF-3",
+      "priority": "Must",
+      "implemented": "Bytes inputs: empty/binary/short/long passwords and salts",
+      "status": "PASSED",
+      "evidence": [
+        {
+          "file": "verification/sprint7_wheel_tests.json",
+          "test_id": "tests.unit.test_s7_kdf.PBKDF2Tests.test_empty_binary_short_long_passwords_and_salts"
+        }
+      ]
+    },
+    {
+      "id": "S7-KDF-4",
+      "priority": "Must",
+      "implemented": "Exact dkLen, 1..100 sweep and boundary/overflow validation",
+      "status": "PASSED",
+      "evidence": [
+        {
+          "file": "verification/sprint7_wheel_tests.json",
+          "test_id": "tests.unit.test_s7_kdf.PBKDF2Tests.test_all_lengths_1_through_100_and_block_boundaries"
+        },
+        {
+          "file": "verification/sprint7_wheel_tests.json",
+          "test_id": "tests.unit.test_s7_kdf.PBKDF2Tests.test_types_ranges_and_overflow_before_prf"
+        },
+        {
+          "file": "verification/sprint7_wheel_tests.json",
+          "test_id": "tests.unit.test_s7_kdf.PBKDF2Tests.test_maximum_normative_length_is_validated_without_real_allocation"
+        }
+      ]
+    },
+    {
+      "id": "S7-KDF-5",
+      "priority": "Must",
+      "implemented": "Course HMAC context/counter hierarchy, UTF8, nonempty purposes, counter bounds",
+      "status": "PASSED",
+      "evidence": [
+        {
+          "file": "verification/sprint7_wheel_tests.json",
+          "test_id": "tests.unit.test_s7_kdf.HierarchyTests.test_reference_multiblock_counter_and_lengths"
+        },
+        {
+          "file": "verification/sprint7_wheel_tests.json",
+          "test_id": "tests.unit.test_s7_kdf.HierarchyTests.test_hierarchy_validation_and_counter_limit"
+        },
+        {
+          "file": "verification/sprint7_wheel_tests.json",
+          "test_id": "tests.unit.test_s7_kdf.HierarchyTests.test_separate_keys_integrate_with_unchanged_etm"
+        }
+      ]
+    },
+    {
+      "id": "S7-IO-1",
+      "priority": "Must",
+      "implemented": "Password argument, UTF8 without normalization, diagnostics omit values",
+      "status": "PASSED",
+      "evidence": [
+        {
+          "file": "verification/sprint7_wheel_tests.json",
+          "test_id": "tests.integration.test_s7_derive.DeriveCLITests.test_unicode_special_password_and_strict_uppercase_salt"
+        },
+        {
+          "file": "verification/sprint7_wheel_tests.json",
+          "test_id": "tests.integration.test_s7_derive.DeriveCLITests.test_invalid_arguments_and_no_password_echo"
+        }
+      ]
+    },
+    {
+      "id": "S7-IO-2",
+      "priority": "Must",
+      "implemented": "Strict hex or existing CSPRNG 16-byte salt; explicit empty differs from omission",
+      "status": "PASSED",
+      "evidence": [
+        {
+          "file": "verification/sprint7_wheel_tests.json",
+          "test_id": "tests.integration.test_s7_derive.DeriveCLITests.test_empty_password_and_explicit_empty_salt"
+        },
+        {
+          "file": "verification/sprint7_wheel_tests.json",
+          "test_id": "tests.integration.test_s7_derive.DeriveCLITests.test_real_1000_random_salts_and_automatic_cli_integration"
+        },
+        {
+          "file": "verification/sprint7_wheel_tests.json",
+          "test_id": "tests.integration.test_s7_derive.DeriveCLITests.test_invalid_arguments_and_no_password_echo"
+        }
+      ]
+    },
+    {
+      "id": "S7-IO-3",
+      "priority": "Must",
+      "implemented": "Raw key only, no salt/header; failure preserves output",
+      "status": "PASSED",
+      "evidence": [
+        {
+          "file": "verification/sprint7_wheel_tests.json",
+          "test_id": "tests.integration.test_s7_derive.DeriveCLITests.test_binary_output_only_key_and_stdout_retained"
+        },
+        {
+          "file": "verification/sprint7_wheel_tests.json",
+          "test_id": "tests.integration.test_s7_derive.DeriveCLITests.test_filesystem_failures_preserve_existing_data_and_no_success_stdout"
+        },
+        {
+          "file": "verification/sprint7_wheel_tests.json",
+          "test_id": "tests.integration.test_s7_derive.DeriveCLITests.test_injected_write_sync_replace_failures_and_cleanup"
+        }
+      ]
+    },
+    {
+      "id": "S7-IO-4",
+      "priority": "Should",
+      "implemented": "Best-effort local-reference release and mutable-buffer wipe; Python limits documented",
+      "status": "PASSED",
+      "evidence": [
+        {
+          "file": "verification/sprint7_wheel_tests.json",
+          "test_id": "tests.unit.test_s7_kdf.PBKDF2Tests.test_mutable_work_buffer_wiped_on_success_and_failure"
+        },
+        {
+          "file": "verification/sprint7_wheel_tests.json",
+          "test_id": "tests.integration.test_s7_derive.DeriveCLITests.test_secret_reference_release_and_operational_failures"
+        }
+      ]
+    },
+    {
+      "id": "S7-TEST-1",
+      "priority": "Must",
+      "implemented": "Both complete RFC7914 section11 SHA256 vectors under approved C19, not RFC6070 SHA1",
+      "status": "PASSED",
+      "evidence": [
+        {
+          "file": "verification/sprint7_wheel_tests.json",
+          "test_id": "tests.unit.test_s7_kdf.PBKDF2Tests.test_rfc7914_both_complete_vectors"
+        }
+      ]
+    },
+    {
+      "id": "S7-TEST-2",
+      "priority": "Must",
+      "implemented": "Repeated equal inputs produce identical bytes and match independent oracle",
+      "status": "PASSED",
+      "evidence": [
+        {
+          "file": "verification/sprint7_wheel_tests.json",
+          "test_id": "tests.unit.test_s7_kdf.PBKDF2Tests.test_determinism_and_full_iteration_xor"
+        }
+      ]
+    },
+    {
+      "id": "S7-TEST-3",
+      "priority": "Must",
+      "implemented": "Every requested length from 1 through 100 independently checked",
+      "status": "PASSED",
+      "evidence": [
+        {
+          "file": "verification/sprint7_wheel_tests.json",
+          "test_id": "tests.unit.test_s7_kdf.PBKDF2Tests.test_all_lengths_1_through_100_and_block_boundaries"
+        }
+      ]
+    },
+    {
+      "id": "S7-TEST-4",
+      "priority": "Must",
+      "implemented": "Actual installed OpenSSL kdf SHA256, explicit hex inputs, byte comparison",
+      "status": "PASSED",
+      "evidence": [
+        {
+          "file": "verification/sprint7_wheel_tests.json",
+          "test_id": "tests.integration.test_s7_openssl.OpenSSLKDFTests.test_real_openssl_binary_pbkdf2_sha256"
+        }
+      ]
+    },
+    {
+      "id": "S7-TEST-5",
+      "priority": "Must",
+      "implemented": "Deterministic hierarchy and independent HMAC references",
+      "status": "PASSED",
+      "evidence": [
+        {
+          "file": "verification/sprint7_wheel_tests.json",
+          "test_id": "tests.unit.test_s7_kdf.HierarchyTests.test_reference_multiblock_counter_and_lengths"
+        }
+      ]
+    },
+    {
+      "id": "S7-TEST-6",
+      "priority": "Must",
+      "implemented": "Distinct fixed purpose/Unicode contexts; same-context prefix property explicit",
+      "status": "PASSED",
+      "evidence": [
+        {
+          "file": "verification/sprint7_wheel_tests.json",
+          "test_id": "tests.unit.test_s7_kdf.HierarchyTests.test_context_separation_and_same_context_prefix_property"
+        }
+      ]
+    },
+    {
+      "id": "S7-TEST-7",
+      "priority": "Must",
+      "implemented": "1000 real random 16-byte salts with no duplicates plus actual derive integration",
+      "status": "PASSED",
+      "evidence": [
+        {
+          "file": "verification/sprint7_wheel_tests.json",
+          "test_id": "tests.integration.test_s7_derive.DeriveCLITests.test_real_1000_random_salts_and_automatic_cli_integration"
+        }
+      ]
+    },
+    {
+      "id": "S7-TEST-8",
+      "priority": "Should",
+      "implemented": "Actual measured 10k/100k/1M, dkLen32, time/peak RAM/platform and independent comparison",
+      "status": "PASSED",
+      "evidence": [
+        {
+          "file": "verification/sprint7_wheel_tests.json",
+          "test_id": "tests.integration.test_s7_evidence.Sprint7EvidenceTests.test_real_10k_100k_1m_measurements_match_current_kdf"
+        }
+      ]
+    },
+    {
+      "id": "S7-CLI-5",
+      "priority": "Could",
+      "implemented": "Intentionally deferred by user; no password file/environment flags",
+      "status": "NOT_VERIFIED",
+      "evidence": [
+        {
+          "file": "SPRINT7_CONTRACTS.md"
+        }
+      ]
+    }
+  ],
+  "regression": {
+    "tests_run": 151,
+    "passed": 151,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "elapsed_seconds": 514.4574294000049
+  },
+  "supporting_files": [
+    "verification/sprint7_packaging.json",
+    "verification/sprint7_vectors.json",
+    "verification/sprint7_benchmark_final_20261130_summary.json"
+  ],
+  "acceptance_clarifications": [
+    "C19 approved SHA256 vectors replace incompatible SHA1 source; instructor acknowledgement and S8-TEST-2 follow-up",
+    "Iterations 1..1000000/default100000 per explicit 2026-11-30 user clarification",
+    "C09 mandatory key stdout even with raw output; best-effort C25 only"
+  ]
+}

@@ -1,0 +1,8 @@
+﻿{
+    "timestamp_utc":  "2026-11-30T09:41:49.6751978Z",
+    "cpu":  "AMD Ryzen 7 5800U with Radeon Graphics         ",
+    "cores":  8,
+    "logical_processors":  16,
+    "physical_ram_bytes":  16538013696,
+    "memory_metric":  "Benchmark reports include per-worker actual peak working set and private commit"
+}

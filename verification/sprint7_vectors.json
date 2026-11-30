@@ -1,0 +1,10 @@
+{
+  "timestamp_utc": "2026-11-25T15:33:38.283511+00:00",
+  "url": "https://www.rfc-editor.org/rfc/rfc7914.txt",
+  "section": 11,
+  "source_sha256": "df55932f8b6a5d271f36a634d91a25903724e189ba6c120bf7257cd47f10b197",
+  "fixture": "tests/vectors/rfc7914_pbkdf2_sha256.json",
+  "fixture_sha256": "94cdbde08678b4da67e18386a1744947651f75bfa882b451f8b47deb2fcef005",
+  "vectors": 2,
+  "C19": "Explicit user clarification: RFC7914 SHA256 replaces incompatible RFC6070 SHA1 expectations; original requirements unchanged; S8-TEST-2 must retain this note"
+}

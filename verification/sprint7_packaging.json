@@ -1,0 +1,167 @@
+{
+  "started_utc": "2026-11-30T09:42:41.759330+00:00",
+  "status": "PASSED",
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "wheel",
+        "--no-build-isolation",
+        "--no-deps",
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore",
+        "--wheel-dir",
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint7\\packaging\\wheels"
+      ],
+      "cwd": "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint7\\packaging",
+      "exit_code": 0,
+      "stdout": "Processing c:\\users\\sizov\\pycharmprojects\\cryptocore\r\n  Preparing metadata (pyproject.toml): started\r\n  Preparing metadata (pyproject.toml): finished with status 'done'\r\nBuilding wheels for collected packages: cryptocore\r\n  Building wheel for cryptocore (pyproject.toml): started\r\n  Building wheel for cryptocore (pyproject.toml): finished with status 'done'\r\n  Created wheel for cryptocore: filename=cryptocore-0.3.0-py3-none-any.whl size=42789 sha256=4553d267314a76fc0e08af8d81a21e306f2ae24763c29a2e2f77a512bd5a48d7\r\n  Stored in directory: C:\\Users\\sizov\\AppData\\Local\\Temp\\pip-ephem-wheel-cache-5mwsplgu\\wheels\\0f\\42\\2e\\744d6c190a70c8737f4f5f600824b7089669d9706cd4f58a7f\r\nSuccessfully built cryptocore\r\n",
+      "stderr": "\r\n[notice] A new release of pip is available: 25.1.1 -> 26.3\r\n[notice] To update, run: C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\.venv\\Scripts\\python.exe -m pip install --upgrade pip\r\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint7\\packaging\\venv\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "install",
+        "--no-index",
+        "--no-deps",
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage1_audit\\wheels\\pycryptodome-4.3.0-cp39-abi3-win_amd64.whl",
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint7\\packaging\\wheels\\cryptocore-0.3.0-py3-none-any.whl"
+      ],
+      "cwd": "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint7\\packaging",
+      "exit_code": 0,
+      "stdout": "Processing c:\\users\\sizov\\pycharmprojects\\cryptocore\\artifacts\\stage1_audit\\wheels\\pycryptodome-4.3.0-cp39-abi3-win_amd64.whl\r\nProcessing c:\\users\\sizov\\pycharmprojects\\cryptocore\\artifacts\\sprint7\\packaging\\wheels\\cryptocore-0.3.0-py3-none-any.whl\r\nInstalling collected packages: pycryptodome, cryptocore\r\n\r\nSuccessfully installed cryptocore-0.3.0 pycryptodome-4.3.0\r\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint7\\packaging\\venv\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "cwd": "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint7\\packaging",
+      "exit_code": 0,
+      "stdout": "No broken requirements found.\r\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint7\\packaging\\venv\\Scripts\\python.exe",
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint7\\packaging\\check_installed.py"
+      ],
+      "cwd": "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint7\\packaging",
+      "exit_code": 0,
+      "stdout": "{\"package\": \"C:\\\\Users\\\\sizov\\\\PycharmProjects\\\\CryptoCore\\\\artifacts\\\\sprint7\\\\packaging\\\\venv\\\\Lib\\\\site-packages\\\\cryptocore\\\\__init__.py\", \"prefix\": \"C:\\\\Users\\\\sizov\\\\PycharmProjects\\\\CryptoCore\\\\artifacts\\\\sprint7\\\\packaging\\\\venv\", \"kdf_and_hierarchy_cases\": 9, \"version\": \"0.3.0\"}\r\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint7\\packaging\\venv\\Scripts\\cryptocore.exe",
+        "derive",
+        "--password",
+        "public-installed",
+        "--salt",
+        "0001",
+        "--iterations",
+        "2",
+        "--length",
+        "33",
+        "--output",
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint7\\packaging\\derived.key"
+      ],
+      "cwd": "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint7\\packaging",
+      "exit_code": 0,
+      "stdout": "60c1f38ada0786a714efb66ec68162cd235b2ad73783b179d4d616ee1d9be7ed38  0001\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint7\\packaging\\venv\\Scripts\\cryptocore.exe",
+        "derive",
+        "--password",
+        "public-installed",
+        "--iterations",
+        "1000001",
+        "--output",
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint7\\packaging\\derived.key"
+      ],
+      "cwd": "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint7\\packaging",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "usage: cryptocore derive [-h] --password PASSWORD [--salt SALT]\r\n                         [--iterations ITERATIONS] [--length LENGTH]\r\n                         [--algorithm {pbkdf2}] [--output OUTPUT]\r\ncryptocore derive: error: --iterations requires an integer between 1 and 1000000\r\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint7\\packaging\\venv\\Scripts\\cryptocore.exe",
+        "derive",
+        "--password",
+        "passwd",
+        "--salt",
+        "73616c74",
+        "--iterations",
+        "1",
+        "--length",
+        "64"
+      ],
+      "cwd": "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint7\\packaging",
+      "exit_code": 0,
+      "stdout": "55ac046e56e3089fec1691c22544b605f94185216dde0465e68b9d57c20dacbc49ca9cccf179b645991664b39d77ef317c71b845b1e30bd509112041d3a19783  73616c74\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint7\\packaging\\venv\\Scripts\\cryptocore.exe",
+        "derive",
+        "--password",
+        "passwd",
+        "--salt",
+        "73616c74",
+        "--iterations",
+        "1",
+        "--length",
+        "64",
+        "--algorithm",
+        "pbkdf2",
+        "--output",
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint7\\packaging\\documented.key"
+      ],
+      "cwd": "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint7\\packaging",
+      "exit_code": 0,
+      "stdout": "55ac046e56e3089fec1691c22544b605f94185216dde0465e68b9d57c20dacbc49ca9cccf179b645991664b39d77ef317c71b845b1e30bd509112041d3a19783  73616c74\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint7\\packaging\\venv\\Scripts\\python.exe",
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\tests\\run_tests.py",
+        "--report",
+        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\verification\\sprint7_wheel_tests.json"
+      ],
+      "cwd": "C:\\Users\\sizov\\PycharmProjects\\CryptoCore",
+      "exit_code": 0,
+      "stdout": "See verification/sprint7_wheel_tests.log",
+      "stderr": "See verification/sprint7_wheel_tests.log"
+    }
+  ],
+  "sleep_guard_requested": 2147483648,
+  "metadata_sha256": "120962b02610981e6e682aa2ac920e21302461af716052603b037ec24c459f74",
+  "wheel": "artifacts\\sprint7\\packaging\\wheels\\cryptocore-0.3.0-py3-none-any.whl",
+  "wheel_sha256": "4553d267314a76fc0e08af8d81a21e306f2ae24763c29a2e2f77a512bd5a48d7",
+  "wheel_bytes": 42789,
+  "source_files_match": 35,
+  "api": {
+    "package": "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint7\\packaging\\venv\\Lib\\site-packages\\cryptocore\\__init__.py",
+    "prefix": "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint7\\packaging\\venv",
+    "kdf_and_hierarchy_cases": 9,
+    "version": "0.3.0"
+  },
+  "cli_binary_output_and_error_preservation": true,
+  "documented_rfc_example_commands_verified": 2,
+  "full_regression_tests": 151,
+  "previous_126_passed": true,
+  "finished_utc": "2026-11-30T09:51:47.376289+00:00",
+  "sleep_guard_released": 2147483649
+}

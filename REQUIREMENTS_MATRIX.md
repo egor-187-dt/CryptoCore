@@ -1,8 +1,8 @@
 # Матрица требований CryptoCore
 
-Дата обновления: 2026-11-25 (завершение С6 по уточнениям пользователя; времена результатов в UTC). Платформа проекта: Python 3.14 / Windows / PyCharm.
+Дата обновления: 2026-11-30 (завершение С7 по исходному ТЗ и явным уточнениям пользователя; времена в UTC). Платформа проекта: Python 3.14 / Windows / PyCharm.
 
-С6 завершён 2026-11-25: **27/27 Must, 1/1 Should PASSED** по исходному m6 и явно заданным уточнениям C05/C14/C16/C18. C18 расширяет исходную формулу; буквальная совместимость MAC(C||AAD) не заявляется. Новая регрессия установленного wheel: **126 PASSED, 0 FAILED/ERROR/SKIPPED**. По проекту **126/172 Must, 11/20 Should, 0/7 Could**; С7–С8 не начаты. [Отчёт](SPRINT6_REPORT.md), [реестр и конкретные test IDs](verification/sprint6_requirements.json), [контракты](SPRINT6_CONTRACTS.md).
+С7 завершён: **22/22 Must, 3/3 Should PASSED**, 0/1 Could (сознательно отложен, NOT_VERIFIED). Новая регрессия отдельного wheel: **151 PASSED, 0 FAILED/ERROR/SKIPPED**, все прежние126 тестов прошли. Накопленно **148/172 Must, 14/20 Should, 0/7 Could**; С8 не начат. Оба SHA256-вектора RFC7914 выполнены по согласованному C19 вместо несовместимых SHA1-векторов RFC6070; требуется явный учёт уточнения при преподавательской приёмке/S8-TEST-2. Диапазон c=1…1M/default100k явно подтверждён пользователем. [Отчёт](SPRINT7_REPORT.md), [реестр каждого требования](verification/sprint7_requirements.json), [фактический запуск](verification/sprint7_wheel_tests.json), [контракты](SPRINT7_CONTRACTS.md). С1–С6 сохранены; C18 С6 по-прежнему расширяет исходную формулу, буквальный MAC(C∥AAD) не заявляется.
 
 ## Источники и правила учёта
 
@@ -10,7 +10,7 @@
 
 В исходных таблицах **199 требований: 172 Must, 20 Should, 7 Could**. Это число строк с исходным ID, а не число атомарных проверок: каждый подпункт также входит в приёмку родительского требования. Повторяющиеся между документами ID получили префикс спринта: `S1-CLI-1` и `S2-CLI-1` — разные требования. Исходные ID и приоритеты сохранены. Содержимое всех строк-продолжений включено в ячейку родителя; нормализовано только оформление таблицы и маркеров кода, не сами исходные файлы. Строки C-варианта оставлены для полноты, но для этого проекта применим Python-вариант; это не причина пропускать Python Must.
 
-Повторная приёмка С1–С3: **57/57 Must — PASSED, блокирующих требований нет**. Все семь Should подтверждены; Could S1-CLI-5 не реализован. Официальный NIST STS 2.1.2 выполнен: 15/15 семейств, 188/188 подтестов, фиксированные 100 МБ. [Отчёт STS](NIST_STS_REPORT.md), [итоговый аудит](STAGE1_AUDIT.md), [реестр](verification/stage1_requirements_recheck.json). Регрессия при приёмке С1–С3: 62 PASSED, 0 FAILED/ERROR/SKIPPED. С4: 21/21 Must PASSED; С5: 21/21 Must PASSED. Историческая регрессия С1–С5 от 20 ноября: **104 PASSED, 0 FAILED/ERROR/SKIPPED** ([запуск](verification/sprint5_wheel_tests.json)); накопленно **99/99 Must**. С6: 27/27 Must и 1/1 Should PASSED по уточнениям пользователя; накопленно 126/172 Must и 11/20 Should. С7–С8 не начаты. Статусы меняются только по фактическим доказательствам; исходные ID, приоритеты и подпункты сохранены.
+Повторная приёмка С1–С3: **57/57 Must — PASSED, блокирующих требований нет**. Все семь Should подтверждены; Could S1-CLI-5 не реализован. Официальный NIST STS 2.1.2 выполнен: 15/15 семейств, 188/188 подтестов, фиксированные 100 МБ. [Отчёт STS](NIST_STS_REPORT.md), [итоговый аудит](STAGE1_AUDIT.md), [реестр](verification/stage1_requirements_recheck.json). Регрессия при приёмке С1–С3: 62 PASSED, 0 FAILED/ERROR/SKIPPED. С4: 21/21 Must PASSED; С5: 21/21 Must PASSED. Историческая регрессия С1–С5 от 20 ноября: **104 PASSED, 0 FAILED/ERROR/SKIPPED** ([запуск](verification/sprint5_wheel_tests.json)); накопленно **99/99 Must**. С6: 27/27 Must и 1/1 Should PASSED по уточнениям пользователя; накопленно 126/172 Must и 11/20 Should. Historical S1-S6 checkpoint; current S7 status is above; S8 not started. Статусы меняются только по фактическим доказательствам; исходные ID, приоритеты и подпункты сохранены.
 
 План выполнения: [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md). Архитектура: [ARCHITECTURE.md](ARCHITECTURE.md). Все противоречия и уточнения: [REQUIREMENTS_CONFLICTS.md](REQUIREMENTS_CONFLICTS.md), C01–C28; изменения интерфейса E01–E03. При наследовании используются полные ID, а не неоднозначное `STR-1`.
 
@@ -27,9 +27,9 @@
 | 4 | 21 | 2 | 2 | 25 | Реализовано и проверено; 21/21 Must PASSED |
 | 5 | 21 | 1 | 3 | 25 | Реализовано и проверено; 21/21 Must PASSED |
 | 6 | 27 | 1 | 0 | 28 | Реализовано и проверено: 27/27 Must, 1/1 Should PASSED по уточнениям C05/C14/C16/C18 |
-| 7 | 22 | 3 | 1 | 26 | Не реализовано / не проверено |
+| 7 | 22 | 3 | 1 | 26 | 22/22 Must, 3/3 Should PASSED по уточнениям; Could отложен |
 | 8 | 24 | 6 | 0 | 30 | Не реализовано / не проверено |
-| **Итого** | **172** | **20** | **7** | **199** | С1–С3 приняты: 57/57 Must PASSED; С4: 21/21 Must PASSED; С5: 21/21 Must PASSED; С6: 27/27 Must и 1/1 Should PASSED по уточнениям пользователя; накопленно 126/172 Must и 11/20 Should. С7–С8 не начаты |
+| **Итого** | **172** | **20** | **7** | **199** | С1–С7: 148/172 Must, 14/20 Should, 0/7 Could PASSED; С7:22/22 Must,3/3 Should по уточнениям пользователя. С8 не начат |
 
 ## Как читать колонку проверки
 
@@ -390,52 +390,52 @@
 
 | Полный ID | Исходный ID / строка | Приоритет | Полное требование и подпункты | Проверка | Статус | Доказательства |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
-| S7-STR-1 | STR-1 / 11 | Must | Все требования из предыдущих спринтов (STR-1 ... STR-4) **должны** по-прежнему выполняться. | V7/STR | Не проверено | — |
-| S7-STR-2 | STR-2 / 12 | Must | **Должны** быть созданы новые исходные файлы для получения ключей в логичной структуре каталогов.<br>- **Рекомендуемый путь:** `src/kdf/`, содержащий `pbkdf2.py`/`pbkdf2.c` и `hkdf.py`/`hkdf.c` | V7/STR | Не проверено | — |
-| S7-STR-3 | STR-3 / 14 | Must | Файл `README.md` **должен** быть обновлён и включать:<br>- Документацию по новой команде `derive` и её опциям.<br>- Объяснение концепций получения ключей (растяжение ключа, salt, число итераций).<br>- Примеры получения ключей из паролей и построения иерархий ключей.<br>- Замечания по безопасности (минимальные числа итераций, требования к salt). | V7/STR | Не проверено | — |
-| S7-STR-4 | STR-4 / 19 | Must | Система сборки **должна** быть обновлена так, чтобы включать любые новые исходные файлы реализаций KDF. | V7/STR | Не проверено | — |
+| S7-STR-1 | STR-1 / 11 | Must | Все требования из предыдущих спринтов (STR-1 ... STR-4) **должны** по-прежнему выполняться. | V7/STR | PASSED | [S7 audit](verification/sprint7_requirements.json), [passed test IDs](verification/sprint7_wheel_tests.json), [contracts](SPRINT7_CONTRACTS.md) |
+| S7-STR-2 | STR-2 / 12 | Must | **Должны** быть созданы новые исходные файлы для получения ключей в логичной структуре каталогов.<br>- **Рекомендуемый путь:** `src/kdf/`, содержащий `pbkdf2.py`/`pbkdf2.c` и `hkdf.py`/`hkdf.c` | V7/STR | PASSED | [S7 audit](verification/sprint7_requirements.json), [passed test IDs](verification/sprint7_wheel_tests.json), [contracts](SPRINT7_CONTRACTS.md) |
+| S7-STR-3 | STR-3 / 14 | Must | Файл `README.md` **должен** быть обновлён и включать:<br>- Документацию по новой команде `derive` и её опциям.<br>- Объяснение концепций получения ключей (растяжение ключа, salt, число итераций).<br>- Примеры получения ключей из паролей и построения иерархий ключей.<br>- Замечания по безопасности (минимальные числа итераций, требования к salt). | V7/STR | PASSED | [S7 audit](verification/sprint7_requirements.json), [passed test IDs](verification/sprint7_wheel_tests.json), [contracts](SPRINT7_CONTRACTS.md) |
+| S7-STR-4 | STR-4 / 19 | Must | Система сборки **должна** быть обновлена так, чтобы включать любые новые исходные файлы реализаций KDF. | V7/STR | PASSED | [S7 audit](verification/sprint7_requirements.json), [passed test IDs](verification/sprint7_wheel_tests.json), [contracts](SPRINT7_CONTRACTS.md) |
 
 #### 2. Парсер интерфейса командной строки (CLI)
 
 | Полный ID | Исходный ID / строка | Приоритет | Полное требование и подпункты | Проверка | Статус | Доказательства |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
-| S7-CLI-1 | CLI-1 / 27 | Must | Инструмент **должен** поддерживать новую подкоманду `derive` для получения ключей. | V7/CLI | Не проверено | — |
-| S7-CLI-2 | CLI-2 / 28 | Must | Подкоманда `derive` **должна** принимать следующие аргументы:<br>- `--password PASSWORD` : **должен** принимать строку пароля. Если в ней есть специальные символы, shell должен корректно экранировать её.<br>- `--salt SALT` : **должен** принимать salt как шестнадцатеричную строку. Если salt не указан, инструменту **следует** генерировать случайный 16-байтный salt.<br>- `--iterations COUNT` : **должен** принимать целое число итераций (по умолчанию: 100000).<br>- `--length LENGTH` : **должен** принимать желаемую длину ключа в байтах (по умолчанию: 32).<br>- `--algorithm ALGORITHM` : **должен** принимать алгоритм KDF (на первом этапе только `pbkdf2`). | V7/CLI | Не проверено | — |
-| S7-CLI-3 | CLI-3 / 34 | Must | Вывод **должен** печататься в `stdout` в виде `KEY_HEX  SALT_HEX` (оба значения — шестнадцатеричные строки). | V7/CLI | Не проверено | — |
-| S7-CLI-4 | CLI-4 / 35 | Should | Инструменту **следует** поддерживать необязательный флаг `--output FILE` для записи полученного ключа в файл. | V7/CLI | Не проверено | — |
-| S7-CLI-5 | CLI-5 / 36 | Could | Инструменту **следует** поддерживать чтение пароля из файла или переменной окружения в целях безопасности. | V7/CLI | Не проверено | — |
+| S7-CLI-1 | CLI-1 / 27 | Must | Инструмент **должен** поддерживать новую подкоманду `derive` для получения ключей. | V7/CLI | PASSED | [S7 audit](verification/sprint7_requirements.json), [passed test IDs](verification/sprint7_wheel_tests.json), [contracts](SPRINT7_CONTRACTS.md) |
+| S7-CLI-2 | CLI-2 / 28 | Must | Подкоманда `derive` **должна** принимать следующие аргументы:<br>- `--password PASSWORD` : **должен** принимать строку пароля. Если в ней есть специальные символы, shell должен корректно экранировать её.<br>- `--salt SALT` : **должен** принимать salt как шестнадцатеричную строку. Если salt не указан, инструменту **следует** генерировать случайный 16-байтный salt.<br>- `--iterations COUNT` : **должен** принимать целое число итераций (по умолчанию: 100000).<br>- `--length LENGTH` : **должен** принимать желаемую длину ключа в байтах (по умолчанию: 32).<br>- `--algorithm ALGORITHM` : **должен** принимать алгоритм KDF (на первом этапе только `pbkdf2`). | V7/CLI | PASSED | [S7 audit](verification/sprint7_requirements.json), [passed test IDs](verification/sprint7_wheel_tests.json), [contracts](SPRINT7_CONTRACTS.md) |
+| S7-CLI-3 | CLI-3 / 34 | Must | Вывод **должен** печататься в `stdout` в виде `KEY_HEX  SALT_HEX` (оба значения — шестнадцатеричные строки). | V7/CLI | PASSED | [S7 audit](verification/sprint7_requirements.json), [passed test IDs](verification/sprint7_wheel_tests.json), [contracts](SPRINT7_CONTRACTS.md) |
+| S7-CLI-4 | CLI-4 / 35 | Should | Инструменту **следует** поддерживать необязательный флаг `--output FILE` для записи полученного ключа в файл. | V7/CLI | PASSED | [S7 audit](verification/sprint7_requirements.json), [passed test IDs](verification/sprint7_wheel_tests.json), [contracts](SPRINT7_CONTRACTS.md) |
+| S7-CLI-5 | CLI-5 / 36 | Could | Инструменту **следует** поддерживать чтение пароля из файла или переменной окружения в целях безопасности. | V7/CLI | NOT_VERIFIED | Deferred by explicit user scope; [contracts](SPRINT7_CONTRACTS.md). No password file/environment flags. |
 
 #### 3. Реализация функций получения ключей
 
 | Полный ID | Исходный ID / строка | Приоритет | Полное требование и подпункты | Проверка | Статус | Доказательства |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
-| S7-KDF-1 | KDF-1 / 58 | Must | **PBKDF2-HMAC-SHA256** **должен** быть реализован студентом с нуля.<br>- Реализация **должна** следовать спецификации RFC 2898.<br>- Она **должна** использовать реализацию HMAC-SHA256 из Спринта 5.<br>- Она **должна** эффективно поддерживать число итераций как минимум до 1000000. | V7/KDF | Не проверено | — |
-| S7-KDF-2 | KDF-2 / 62 | Must | Реализация PBKDF2 **должна** корректно вычислять:<br>`DK = T1 ∥ T2 ∥ ... ∥ Tdklen`, где `Ti = F(P, S, c, i)`, а `F` — это PRF (HMAC-SHA256)<br>`F(P, S, c, i) = U1 ⊕ U2 ⊕ ... ⊕ Uc`, где `U1 = PRF(P, S ∥ INT_32_BE(i))`<br>`Uj = PRF(P, Uj-1)` | V7/KDF | Не проверено | — |
-| S7-KDF-3 | KDF-3 / 66 | Must | Реализация **должна** поддерживать пароли и salt произвольной длины. | V7/KDF | Не проверено | — |
-| S7-KDF-4 | KDF-4 / 67 | Must | Реализация **должна** выдавать результат строго той длины, которую запросил пользователь. | V7/KDF | Не проверено | — |
-| S7-KDF-5 | KDF-5 / 68 | Must | **Должна** быть реализована **функция иерархии ключей** для получения нескольких ключей из master key.<br>- Сигнатура функции: `derive_key(master_key: bytes, context: str, length: int) -> bytes`<br>- Реализация **должна** использовать HMAC детерминированным образом: `HMAC(master_key, context ∥ counter)`<br>- Она **должна** поддерживать получение ключей произвольной длины (генерируя достаточное число байтов и обрезая результат).<br>- Строка `context` **должна** быть уникальным идентификатором назначения ключа (например, `"encryption"`, `"authentication"`). | V7/KDF | Не проверено | — |
+| S7-KDF-1 | KDF-1 / 58 | Must | **PBKDF2-HMAC-SHA256** **должен** быть реализован студентом с нуля.<br>- Реализация **должна** следовать спецификации RFC 2898.<br>- Она **должна** использовать реализацию HMAC-SHA256 из Спринта 5.<br>- Она **должна** эффективно поддерживать число итераций как минимум до 1000000. | V7/KDF | PASSED | [S7 audit](verification/sprint7_requirements.json), [passed test IDs](verification/sprint7_wheel_tests.json), [contracts](SPRINT7_CONTRACTS.md) |
+| S7-KDF-2 | KDF-2 / 62 | Must | Реализация PBKDF2 **должна** корректно вычислять:<br>`DK = T1 ∥ T2 ∥ ... ∥ Tdklen`, где `Ti = F(P, S, c, i)`, а `F` — это PRF (HMAC-SHA256)<br>`F(P, S, c, i) = U1 ⊕ U2 ⊕ ... ⊕ Uc`, где `U1 = PRF(P, S ∥ INT_32_BE(i))`<br>`Uj = PRF(P, Uj-1)` | V7/KDF | PASSED | [S7 audit](verification/sprint7_requirements.json), [passed test IDs](verification/sprint7_wheel_tests.json), [contracts](SPRINT7_CONTRACTS.md) |
+| S7-KDF-3 | KDF-3 / 66 | Must | Реализация **должна** поддерживать пароли и salt произвольной длины. | V7/KDF | PASSED | [S7 audit](verification/sprint7_requirements.json), [passed test IDs](verification/sprint7_wheel_tests.json), [contracts](SPRINT7_CONTRACTS.md) |
+| S7-KDF-4 | KDF-4 / 67 | Must | Реализация **должна** выдавать результат строго той длины, которую запросил пользователь. | V7/KDF | PASSED | [S7 audit](verification/sprint7_requirements.json), [passed test IDs](verification/sprint7_wheel_tests.json), [contracts](SPRINT7_CONTRACTS.md) |
+| S7-KDF-5 | KDF-5 / 68 | Must | **Должна** быть реализована **функция иерархии ключей** для получения нескольких ключей из master key.<br>- Сигнатура функции: `derive_key(master_key: bytes, context: str, length: int) -> bytes`<br>- Реализация **должна** использовать HMAC детерминированным образом: `HMAC(master_key, context ∥ counter)`<br>- Она **должна** поддерживать получение ключей произвольной длины (генерируя достаточное число байтов и обрезая результат).<br>- Строка `context` **должна** быть уникальным идентификатором назначения ключа (например, `"encryption"`, `"authentication"`). | V7/KDF | PASSED | [S7 audit](verification/sprint7_requirements.json), [passed test IDs](verification/sprint7_wheel_tests.json), [contracts](SPRINT7_CONTRACTS.md) |
 
 #### 4. Файловый ввод-вывод для получения ключей
 
 | Полный ID | Исходный ID / строка | Приоритет | Полное требование и подпункты | Проверка | Статус | Доказательства |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
-| S7-IO-1 | IO-1 / 141 | Must | Пароль **должен** читаться из аргумента командной строки или, если это реализовано, из файла либо переменной окружения. | V7/IO | Не проверено | — |
-| S7-IO-2 | IO-2 / 142 | Must | Salt **должен** читаться как шестнадцатеричная строка или генерироваться случайно, если он не задан. | V7/IO | Не проверено | — |
-| S7-IO-3 | IO-3 / 143 | Must | Если указан `--output`, полученный ключ **должен** записываться в файл как сырые бинарные байты, а не как шестнадцатеричная строка.<br>- Salt **не следует** записывать в файл ключа, если это не запрошено явно. | V7/IO | Не проверено | — |
-| S7-IO-4 | IO-4 / 145 | Should | Инструменту **следует** очищать пароль из памяти как можно раньше после использования. | V7/IO | Не проверено | — |
+| S7-IO-1 | IO-1 / 141 | Must | Пароль **должен** читаться из аргумента командной строки или, если это реализовано, из файла либо переменной окружения. | V7/IO | PASSED | [S7 audit](verification/sprint7_requirements.json), [passed test IDs](verification/sprint7_wheel_tests.json), [contracts](SPRINT7_CONTRACTS.md) |
+| S7-IO-2 | IO-2 / 142 | Must | Salt **должен** читаться как шестнадцатеричная строка или генерироваться случайно, если он не задан. | V7/IO | PASSED | [S7 audit](verification/sprint7_requirements.json), [passed test IDs](verification/sprint7_wheel_tests.json), [contracts](SPRINT7_CONTRACTS.md) |
+| S7-IO-3 | IO-3 / 143 | Must | Если указан `--output`, полученный ключ **должен** записываться в файл как сырые бинарные байты, а не как шестнадцатеричная строка.<br>- Salt **не следует** записывать в файл ключа, если это не запрошено явно. | V7/IO | PASSED | [S7 audit](verification/sprint7_requirements.json), [passed test IDs](verification/sprint7_wheel_tests.json), [contracts](SPRINT7_CONTRACTS.md) |
+| S7-IO-4 | IO-4 / 145 | Should | Инструменту **следует** очищать пароль из памяти как можно раньше после использования. | V7/IO | PASSED | [S7 audit](verification/sprint7_requirements.json), [passed test IDs](verification/sprint7_wheel_tests.json), [contracts](SPRINT7_CONTRACTS.md) |
 
 #### 5. Тестирование и верификация
 
 | Полный ID | Исходный ID / строка | Приоритет | Полное требование и подпункты | Проверка | Статус | Доказательства |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
-| S7-TEST-1 | TEST-1 / 153 | Must | **Тесты с известным ответом:** реализация PBKDF2 **должна** проходить тестовые векторы из RFC 6070.<br>- В частности, тестовые векторы для PBKDF2 с HMAC-SHA256. | V7/TEST | Не проверено | — |
-| S7-TEST-2 | TEST-2 / 155 | Must | **Тест итераций:** реализация **должна** выдавать один и тот же результат при многократном запуске с одинаковыми параметрами. | V7/TEST | Не проверено | — |
-| S7-TEST-3 | TEST-3 / 156 | Must | **Тест длины:** реализация **должна** корректно получать ключи различной длины (1-100 байт). | V7/TEST | Не проверено | — |
-| S7-TEST-4 | TEST-4 / 157 | Must | **Тест совместимости:** вывод PBKDF2 **должен** совпадать с реализацией OpenSSL:<br>`openssl kdf -keylen 32 -kdfopt pass:PASSWORD -kdfopt salt:SALT -kdfopt iter:ITERATIONS PBKDF2` | V7/TEST | Не проверено | — |
-| S7-TEST-5 | TEST-5 / 159 | Must | **Тест иерархии ключей:** функция `derive_key` **должна** выдавать детерминированный результат для одинаковых входных данных. | V7/TEST | Не проверено | — |
-| S7-TEST-6 | TEST-6 / 160 | Must | **Тест разделения контекстов:** разные строки контекста **должны** порождать полностью разные ключи из одного и того же master key. | V7/TEST | Не проверено | — |
-| S7-TEST-7 | TEST-7 / 161 | Must | **Тест случайности salt:** если salt не передан, сгенерированные salt **должны** быть уникальными и случайными (1000 генераций без дубликатов). | V7/TEST | Не проверено | — |
-| S7-TEST-8 | TEST-8 / 162 | Should | **Тест производительности:** студенту **следует** измерить и задокументировать время работы для разных чисел итераций (10k, 100k, 1M). | V7/TEST | Не проверено | — |
+| S7-TEST-1 | TEST-1 / 153 | Must | **Тесты с известным ответом:** реализация PBKDF2 **должна** проходить тестовые векторы из RFC 6070.<br>- В частности, тестовые векторы для PBKDF2 с HMAC-SHA256. | V7/TEST | PASSED | [S7 audit](verification/sprint7_requirements.json), [passed test IDs](verification/sprint7_wheel_tests.json), [contracts](SPRINT7_CONTRACTS.md) |
+| S7-TEST-2 | TEST-2 / 155 | Must | **Тест итераций:** реализация **должна** выдавать один и тот же результат при многократном запуске с одинаковыми параметрами. | V7/TEST | PASSED | [S7 audit](verification/sprint7_requirements.json), [passed test IDs](verification/sprint7_wheel_tests.json), [contracts](SPRINT7_CONTRACTS.md) |
+| S7-TEST-3 | TEST-3 / 156 | Must | **Тест длины:** реализация **должна** корректно получать ключи различной длины (1-100 байт). | V7/TEST | PASSED | [S7 audit](verification/sprint7_requirements.json), [passed test IDs](verification/sprint7_wheel_tests.json), [contracts](SPRINT7_CONTRACTS.md) |
+| S7-TEST-4 | TEST-4 / 157 | Must | **Тест совместимости:** вывод PBKDF2 **должен** совпадать с реализацией OpenSSL:<br>`openssl kdf -keylen 32 -kdfopt pass:PASSWORD -kdfopt salt:SALT -kdfopt iter:ITERATIONS PBKDF2` | V7/TEST | PASSED | [S7 audit](verification/sprint7_requirements.json), [passed test IDs](verification/sprint7_wheel_tests.json), [contracts](SPRINT7_CONTRACTS.md) |
+| S7-TEST-5 | TEST-5 / 159 | Must | **Тест иерархии ключей:** функция `derive_key` **должна** выдавать детерминированный результат для одинаковых входных данных. | V7/TEST | PASSED | [S7 audit](verification/sprint7_requirements.json), [passed test IDs](verification/sprint7_wheel_tests.json), [contracts](SPRINT7_CONTRACTS.md) |
+| S7-TEST-6 | TEST-6 / 160 | Must | **Тест разделения контекстов:** разные строки контекста **должны** порождать полностью разные ключи из одного и того же master key. | V7/TEST | PASSED | [S7 audit](verification/sprint7_requirements.json), [passed test IDs](verification/sprint7_wheel_tests.json), [contracts](SPRINT7_CONTRACTS.md) |
+| S7-TEST-7 | TEST-7 / 161 | Must | **Тест случайности salt:** если salt не передан, сгенерированные salt **должны** быть уникальными и случайными (1000 генераций без дубликатов). | V7/TEST | PASSED | [S7 audit](verification/sprint7_requirements.json), [passed test IDs](verification/sprint7_wheel_tests.json), [contracts](SPRINT7_CONTRACTS.md) |
+| S7-TEST-8 | TEST-8 / 162 | Should | **Тест производительности:** студенту **следует** измерить и задокументировать время работы для разных чисел итераций (10k, 100k, 1M). | V7/TEST | PASSED | [S7 audit](verification/sprint7_requirements.json), [passed test IDs](verification/sprint7_wheel_tests.json), [contracts](SPRINT7_CONTRACTS.md) |
 
 ### Спринт 8
 
@@ -505,7 +505,7 @@
 | :-- | :-- | :-- | :-- | :-- |
 | S1-NOTE-LANG | m1, сводка обязательных технических решений | Язык C или Python; для Python — PyCryptodome, PKCS#7, ключ hex, ECB. | По заданию пользователя выбран Python 3.14; остальные условия уже учтены S1-CRY/CLI. | Не проверено |
 | S4-EX-STDIN | m4, примеры тестовых команд | `dgst --input -` получает бинарный stdin. | Поддержать в С4, проверить теми же KAT через CLI. | PASSED ([тест](verification/sprint4_final_wheel_tests.json)) |
-| S7-EX-DEFAULT | m7, примеры derive | В примерах derive опущен `--algorithm`. | Предложен default `pbkdf2`, проверить в С7; C12. | Не проверено |
+| S7-EX-DEFAULT | m7, примеры derive | В примерах derive опущен `--algorithm`. | Default pbkdf2 verified by actual CLI; verification/sprint7_wheel_tests.json, C12. | PASSED |
 | S8-GOAL-DEMO | m8, цель спринта | Законченная библиотека, устойчивость, полная документация и подготовка к демонстрации. | Приёмка и воспроизводимая демонстрация С8. | Не проверено |
 
 ## Силлабус: учебный контекст
@@ -586,4 +586,4 @@ SHA-256 сравнивался до и после Move-Item; все девять
 
 ## Состояние готовности
 
-С1–С3 приняты: 57/57 Must PASSED, незакрытых Must этапа нет. Реальный NIST STS 2.1.2 завершён на 100 МБ; все 15 семейств и 188 подтестов прошли. Регрессия: 62 PASSED, 0 FAILED, 0 ERROR, 0 SKIPPED. [Итоговый аудит](STAGE1_AUDIT.md). С4 и С5 завершены: по 21/21 Must PASSED; новая регрессия С1–С5 — 104 PASSED, без ошибок/пропусков. [Отчёт С5](SPRINT5_REPORT.md). С6: 27/27 Must и 1/1 Should PASSED по уточнениям пользователя; накопленно 126/172 Must и 11/20 Should. С7–С8 не начаты.
+С1–С3 приняты: 57/57 Must PASSED, незакрытых Must этапа нет. Реальный NIST STS 2.1.2 завершён на 100 МБ; все 15 семейств и 188 подтестов прошли. Регрессия: 62 PASSED, 0 FAILED, 0 ERROR, 0 SKIPPED. [Итоговый аудит](STAGE1_AUDIT.md). С4 и С5 завершены: по 21/21 Must PASSED; новая регрессия С1–С5 — 104 PASSED, без ошибок/пропусков. [Отчёт С5](SPRINT5_REPORT.md). С6: 27/27 Must и 1/1 Should PASSED по уточнениям пользователя; накопленно 126/172 Must и 11/20 Should. Historical S1-S6 checkpoint; current S7 status is above; S8 not started.

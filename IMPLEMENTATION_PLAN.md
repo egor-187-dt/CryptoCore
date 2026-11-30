@@ -1,6 +1,6 @@
 # План разработки CryptoCore: восемь спринтов
 
-Дата: 2026-11-06. Целевая среда: Python 3.14, Windows, PyCharm. Это базовый план восьми спринтов. С1–С3 реализованы по порядку; отчёты SPRINT1_REPORT.md–SPRINT3_REPORT.md фиксируют контрольные точки. S3-TEST-3 закрыт реальным NIST STS 2026-11-09; С1–С3 приняты (57/57 Must). С4–С5 завершены (42/42 Must); С6 завершён по уточнениям пользователя 2026-11-25; актуальные доказательства — в SPRINT6_REPORT.md. С7–С8 не начинались.
+Базовый план от 2026-11-06, актуализирован 2026-11-30. Целевая среда: Python 3.14, Windows, PyCharm. С1–С6 завершены; С7 реализован и проверен:22/22 Must,3/3 Should по явным уточнениям пользователя,151 PASSED из отдельного wheel. Накопленно148/172 Must,14/20 Should. Актуальные доказательства — SPRINT7_REPORT.md, контракты — SPRINT7_CONTRACTS.md. С8 не начат; следующие разделы сохраняют исходный план и датированные исторические состояния.
 
 Источники: [матрица](REQUIREMENTS_MATRIX.md), [реестр противоречий](REQUIREMENTS_CONFLICTS.md), [архитектура](ARCHITECTURE.md), [силлабус](requirements/syllabus_scientific_ru.md). Полные ID сохраняют привязку к спринтам; все перечисленные ниже группы означают **все** строки группы в соответствующем исходном документе, включая подпункты.
 
@@ -143,3 +143,7 @@
 ## Актуализация С6 — 2026-11-25
 
 С6 завершён по прямым уточнениям пользователя:27/27 Must,1/1 Should;полная регрессия установленного wheel126 PASSED. C05/C14/C16/C18 и C13/C15/C17/C23 отделены от оригинального ТЗ в SPRINT6_CONTRACTS.md; буквальная совместимость формулы EtM не заявляется. Старый раздел С6 выше сохраняет исходный план; фактическое выполнение — SPRINT6_REPORT.md. С7–С8 не начаты,C19 остаётся до будущего согласования.
+
+## Sprint 7 completed: 2026-11-30
+
+22/22 Must, 3/3 Should PASSED under explicit user clarifications (SPRINT7_CONTRACTS.md). Could S7-CLI-5 deferred. New isolated-wheel regression: 151 PASSED, 0 FAILED/ERROR/SKIPPED; previous 126 test IDs passed. Actual 10k/100k/1M, both RFC7914 vectors and OpenSSL confirmed. Total 148/172 Must, 14/20 Should. See SPRINT7_REPORT.md and verification/sprint7_requirements.json. S8 remains unstarted, no commit/push. Earlier dated checkpoint statements are historical.

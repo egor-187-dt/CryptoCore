@@ -26,7 +26,7 @@ def hex_bytes(value: str) -> bytes:
 def build_parser() -> argparse.ArgumentParser:
     """Construct the supported CLI; reject abbreviations and unknown flags."""
     parser = argparse.ArgumentParser(prog="cryptocore", allow_abbrev=False,
-                                     epilog="Hashing: cryptocore dgst --help")
+                                     epilog="Hashing: cryptocore dgst --help; key derivation: cryptocore derive --help")
     parser.add_argument("--algorithm", required=True, choices=("aes",))
     parser.add_argument("--mode", required=True, choices=MODE_NAMES + ("gcm",))
     operation = parser.add_mutually_exclusive_group(required=True)
@@ -46,6 +46,10 @@ def main(argv: list[str] | None = None) -> int:
     if argv and argv[0] == "dgst":
         from .dgst import main as digest_main
         return digest_main(argv[1:])
+    if argv and argv[0] == "derive":
+        from .derive import main as derive_main
+        del argv[0]  # This is our private copy, never sys.argv/caller's list.
+        return derive_main(argv)
     parser = build_parser()
     args = parser.parse_args(argv)
     if args.iv is not None and (args.encrypt or args.mode == "ecb"):

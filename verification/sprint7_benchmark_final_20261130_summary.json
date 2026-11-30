@@ -1,0 +1,35 @@
+{
+  "timestamp_utc": "2026-11-30T09:38:08.315558+00:00",
+  "status": "PASSED",
+  "dklen": 32,
+  "iterations": [
+    10000,
+    100000,
+    1000000
+  ],
+  "measurements": [
+    {
+      "iterations": 10000,
+      "seconds": 3.392501899972558,
+      "peak_working_set_bytes": 23257088,
+      "peak_pagefile_bytes": 15171584,
+      "matches_independent": true
+    },
+    {
+      "iterations": 100000,
+      "seconds": 37.100723000010476,
+      "peak_working_set_bytes": 23461888,
+      "peak_pagefile_bytes": 15491072,
+      "matches_independent": true
+    },
+    {
+      "iterations": 1000000,
+      "seconds": 353.1365955999936,
+      "peak_working_set_bytes": 23199744,
+      "peak_pagefile_bytes": 15007744,
+      "matches_independent": true
+    }
+  ],
+  "scope": "Actual complete own-PBKDF2 runs; no extrapolation replaces 1M",
+  "time_SLA": null
+}

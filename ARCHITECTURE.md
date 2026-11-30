@@ -1,6 +1,6 @@
 # Минимальная архитектура CryptoCore
 
-Дата: 2026-11-06. Учебная библиотека и файловая CLI-утилита на Python 3.14 с поддержкой Windows. Модули С1–С6 реализованы; KDF и итоговые материалы С7–С8 ниже остаются проектом. Фактические результаты этапа будут отражены в STAGE1_AUDIT.md. [План](IMPLEMENTATION_PLAN.md) определяет порядок создания, [матрица](REQUIREMENTS_MATRIX.md) — обязательства, [реестр](REQUIREMENTS_CONFLICTS.md) — открытые вопросы.
+Актуализировано 2026-11-30. Учебная библиотека и файловая CLI-утилита на Python 3.14 с поддержкой Windows. Модули С1–С7 реализованы; С8 не начат. Контракты KDF: SPRINT7_CONTRACTS.md, API/ограничения: KDF.md, доказательства: SPRINT7_REPORT.md. [План](IMPLEMENTATION_PLAN.md) определяет порядок создания, [матрица](REQUIREMENTS_MATRIX.md) — обязательства, [реестр](REQUIREMENTS_CONFLICTS.md) — вопросы исходного ТЗ.
 
 ## Границы приложения
 
@@ -8,9 +8,9 @@
 
 Обязательные возможности добавляются последовательно: AES-128 ECB → CBC/CFB-128/OFB/CTR → CSPRNG → SHA-256/SHA3-256 → HMAC-SHA256 → Encrypt-then-MAC/GCM → PBKDF2 и иерархия ключей → итоговая проверка. AES-256, BLAKE2b и CMAC в выбранный объём не входят; CMAC остаётся Could.
 
-## Будущая структура
+## Структура
 
-Схема включает реализованные модули С1–С6 и будущие С7–С8. Общие внутренние буферы режимов размещены в _padded.py, _stream.py и _common.py. Каталоги kdf/docs будущих спринтов не созданы.
+Схема включает реализованные модули С1–С7 и запланированные материалы С8. Общие внутренние буферы режимов размещены в _padded.py, _stream.py и _common.py. Пакет kdf создан; docs/ С8 не создаётся на данном этапе.
 
 ```text
 CryptoCore/
@@ -43,7 +43,10 @@ CryptoCore/
 │   │   └── sha3_256.py            # С4
 │   ├── mac/hmac.py                # С5
 │   ├── aead/encrypt_then_mac.py   # С6: композиция режима и HMAC
+│   ├── derive.py                  # С7: аргументы, UTF8, salt, результат
+│   ├── kdf_io.py                  # С7: сырые ключи, temp/fsync/replace
 │   └── kdf/
+│       ├── _common.py             # типы, предел счётчика, очистка буфера
 │       ├── pbkdf2.py              # С7
 │       └── hierarchy.py           # С7: derive_key, не полный HKDF
 ├── tests/
@@ -60,6 +63,8 @@ CryptoCore/
 ```
 
 `__init__.py` добавляются в подпакеты при их создании. Каталог `src/cryptocore/hash` соответствует рекомендованному `src/hash`, но находится внутри устанавливаемого пространства имён из S8-DOC-3. `hierarchy.py` намеренно назван по реализуемой конструкции: рекомендованное в С7 имя `hkdf.py` не превращает её в HKDF стандарта RFC 5869.
+
+С7: cli маршрутизирует derive в отдельный парсер без перестройки enc/dgst. kdf зависит только от собственного mac.HMAC → собственной SHA256. Подготовленные HMAC-состояния копируются; каждое U пересчитывается полностью, история U не хранится. Бинарные входы API не нормализуются, context кодируется UTF-8. Выходной bytearray обнуляется в finally; immutable-копии и состояние Python не считаются гарантированно уничтоженными. kdf_io использует ранее проверенную схему атомарной публикации, сохраняя digest_io и прежние измеренные модули неизменными. С7 не меняет форматы GCM/EtM и не добавляет парольного шифрования. В package metadata и __version__ согласована версия 0.3.0.
 
 ## Ответственность и зависимости
 
@@ -166,4 +171,4 @@ Runtime: Python 3.14 и `pycryptodome` для AES. CLI/IO/RNG/тестовый r
 
 ## Реализованные контракты С6 — 2026-11-25
 
-Фактические модули: modes/gcm.py (GCMEncryptor/GCMDecryptor/GCMAuthenticator,GF/inc32),aead/__init__.py (AuthenticationError),aead/file_io.py (ciphertext snapshot/authenticate/atomic publish),aead/encrypt_then_mac.py (Ke16/Km32,канонический MAC,tag32). CLI направляет GCM в отдельный AEAD workflow; прежние file_io/режимы сохранены. Decrypt.update не выдаёт plaintext,finalize проверяет tag,ограниченный read доступен только после успеха. Контракты С1–С6 реализованы; KDF и материалы С7–С8 остаются проектом. С6:27/27 Must,1/1 Should;126 PASSED из wheel. Сигнатуры/ограничения/C18: GCM.md,ENCRYPT_THEN_MAC.md,SPRINT6_CONTRACTS.md. Итоги: SPRINT6_REPORT.md.
+Фактические модули: modes/gcm.py (GCMEncryptor/GCMDecryptor/GCMAuthenticator,GF/inc32),aead/__init__.py (AuthenticationError),aead/file_io.py (ciphertext snapshot/authenticate/atomic publish),aead/encrypt_then_mac.py (Ke16/Km32,канонический MAC,tag32). CLI направляет GCM в отдельный AEAD workflow; прежние file_io/режимы сохранены. Decrypt.update не выдаёт plaintext,finalize проверяет tag,ограниченный read доступен только после успеха. Состояние на 25 ноября: С1–С6 реализованы, KDF ещё планировался; С6:27/27 Must,1/1 Should;126 PASSED из wheel. Сигнатуры/ограничения/C18: GCM.md,ENCRYPT_THEN_MAC.md,SPRINT6_CONTRACTS.md. Итоги: SPRINT6_REPORT.md. Текущее состояние С7 приведено выше.

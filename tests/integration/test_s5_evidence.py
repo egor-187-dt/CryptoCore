@@ -32,7 +32,11 @@ class HMACMemoryEvidenceTests(unittest.TestCase):
         protected = [name for name in record["source_sha256"] if name != "src/cryptocore/cli.py"]
         self.assertGreaterEqual(len(protected), 24)
         for name in protected:
-            self.assertEqual(hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), record["source_sha256"][name], name)
+            data = (ROOT / name).read_bytes()
+            if name == "src/cryptocore/__init__.py":
+                # S7 corrects release metadata; still check every non-version byte.
+                data = data.replace(b'__version__ = "0.3.0"', b'__version__ = "0.1.0"')
+            self.assertEqual(hashlib.sha256(data).hexdigest(), record["source_sha256"][name], name)
         baseline = json.loads((ROOT / "verification/sprint5_wheel_tests.json").read_text())
         self.assertEqual(record["source_sha256"]["src/cryptocore/cli.py"],
                          baseline["source_sha256"]["src/cryptocore/cli.py"])
