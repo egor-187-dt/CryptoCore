@@ -1,0 +1,79 @@
+{
+  "started_utc": "2026-11-30T10:54:21.087025+00:00",
+  "status": "FAILED",
+  "python": "3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "public_test_fixtures_only": true,
+  "sizes": [
+    4096,
+    65536,
+    1048576
+  ],
+  "aes": [
+    {
+      "mode": "ecb",
+      "bytes": 4096,
+      "encrypt_seconds": 0.002189700026065111,
+      "decrypt_seconds": 0.0007014999864622951,
+      "encrypt_bytes_per_second": 1870575.8557077374,
+      "decrypt_bytes_per_second": 5838916.719950865,
+      "independent_ciphertext_match": true,
+      "roundtrip": true
+    },
+    {
+      "mode": "cbc",
+      "bytes": 4096,
+      "encrypt_seconds": 0.001156599959358573,
+      "decrypt_seconds": 0.0012203999795019627,
+      "encrypt_bytes_per_second": 3541414.615189472,
+      "decrypt_bytes_per_second": 3356276.6869854843,
+      "independent_ciphertext_match": true,
+      "roundtrip": true
+    },
+    {
+      "mode": "cfb",
+      "bytes": 4096,
+      "encrypt_seconds": 0.0011916999937966466,
+      "decrypt_seconds": 0.001173499971628189,
+      "encrypt_bytes_per_second": 3437106.672251059,
+      "decrypt_bytes_per_second": 3490413.3779542805,
+      "independent_ciphertext_match": true,
+      "roundtrip": true
+    },
+    {
+      "mode": "ofb",
+      "bytes": 4096,
+      "encrypt_seconds": 0.0011637999559752643,
+      "decrypt_seconds": 0.0011975000379607081,
+      "encrypt_bytes_per_second": 3519505.2027369705,
+      "decrypt_bytes_per_second": 3420459.181759455,
+      "independent_ciphertext_match": true,
+      "roundtrip": true
+    },
+    {
+      "mode": "ctr",
+      "bytes": 4096,
+      "encrypt_seconds": 0.0012910999939776957,
+      "decrypt_seconds": 0.0020111000048927963,
+      "encrypt_bytes_per_second": 3172488.590431176,
+      "decrypt_bytes_per_second": 2036696.3303837997,
+      "independent_ciphertext_match": true,
+      "roundtrip": true
+    },
+    {
+      "mode": "gcm",
+      "bytes": 4096,
+      "encrypt_seconds": 0.002966300002299249,
+      "decrypt_seconds": 0.006629600015003234,
+      "encrypt_bytes_per_second": 1380844.822447188,
+      "decrypt_bytes_per_second": 617835.1621109078,
+      "independent_ciphertext_match": true,
+      "roundtrip": true
+    }
+  ],
+  "hashes": [],
+  "time_SLA": null,
+  "timing_scope": "Own operations in process; external hash timings include process startup. Memory is cumulative peak of this measurement process, not per-operation isolation.",
+  "finished_utc": "2026-11-30T10:54:21.326248+00:00"
+}

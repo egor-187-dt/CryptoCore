@@ -8,14 +8,14 @@
   "public_test_fixtures": true,
   "independent_hashlib_hex": "7d274995ce88c3a7ceef55f4eb9a930dc7c1652f3cfc23c41ef0bcc32adad81e",
   "command": [
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\.venv\\Scripts\\python.exe",
+    ".venv\\Scripts\\python.exe",
     "-B",
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\tools\\benchmark_kdf.py",
+    "tools\\benchmark_kdf.py",
     "--worker",
     "--iterations",
     "10000",
     "--result",
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint7\\benchmark\\final_20261130\\10000\\worker.json"
+    "artifacts\\sprint7\\benchmark\\final_20261130\\10000\\worker.json"
   ],
   "memory_scope": "Actual process peak working set/private commit; no invented acceptance limit",
   "sleep_guard_requested": 2147483648,

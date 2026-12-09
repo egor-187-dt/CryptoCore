@@ -1,0 +1,76 @@
+{
+  "timestamp_utc": "2026-11-30T11:58:23.150159+00:00",
+  "status": "PASSED_UNDER_APPROVED_CONTRACTS",
+  "version": "1.0.0",
+  "counts": {
+    "Must": {
+      "total": 172,
+      "passed": 172
+    },
+    "Should": {
+      "total": 20,
+      "passed": 20
+    },
+    "Could": {
+      "total": 7,
+      "passed": 1
+    }
+  },
+  "requirements": 199,
+  "runtime_modules": 35,
+  "regression": {
+    "tests_run": 168,
+    "passed": 168,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "elapsed_seconds": 762.3637760999845
+  },
+  "line_percent": 99.83857949959645,
+  "branch_percent": 99.43181818181819,
+  "coverage_totals": {
+    "covered_lines": 1237,
+    "num_statements": 1239,
+    "percent_covered": 99.74858579509743,
+    "percent_covered_display": "99.7486",
+    "missing_lines": 2,
+    "excluded_lines": 0,
+    "percent_statements_covered": 99.83857949959645,
+    "percent_statements_covered_display": "99.8386",
+    "num_branches": 352,
+    "num_partial_branches": 2,
+    "covered_branches": 350,
+    "missing_branches": 2,
+    "percent_branches_covered": 99.43181818181819,
+    "percent_branches_covered_display": "99.4318"
+  },
+  "wheel": "artifacts\\sprint8\\packaging\\release_v1\\wheels\\cryptocore-1.0.0-py3-none-any.whl",
+  "wheel_sha256": "f46df7f20f8d1587c2cf92fa63b8774f73e7479c8325f46e372213d5aeca1166",
+  "wheel_bytes": 43630,
+  "preserved_initial_files": 336,
+  "original_manifest_sha256": "26bdb7117eb4cf3edbf257215c381531560de56c1d673a10314b5b290a51dfb3",
+  "preserved_legacy_untracked": 68,
+  "requirements_documents_unchanged": {
+    "requirements/sprints/m1.md": "d7fd6663a8be00203e5fcb79499876e764fc298f43ba5e318fc6c4aac5bbe537",
+    "requirements/sprints/m2.md": "c2c53a8fbd8ce3ac52961030512b35110b100545711d25fffad9bb5620697a5e",
+    "requirements/sprints/m3.md": "8c3e3feb00144c7373079fa2984984ca71072318659db76f903824eff8591b1a",
+    "requirements/sprints/m4.md": "44489a8b2fabd063ec51d28d865a55ffd02e524d0bf75836bd44d402eb04a0e1",
+    "requirements/sprints/m5.md": "58461dc10b25baa8aeff05a62465b4f1cbc8b00d91d7bb8bff455b3c08f5b668",
+    "requirements/sprints/m6.md": "93d9c4dedc19c14f4b151134de156efbfc21c62d47932e30fa0ca1c32f078cab",
+    "requirements/sprints/m7.md": "b89caeeee5c64e5a3d9a9001c42540b1aeee8aefea397048060dc313dc450d79",
+    "requirements/sprints/m8.md": "bc1346fd1fd956cadc13dcfff246a9302dc3f523795b9a3a65ec09c53fef1f20",
+    "requirements/syllabus_scientific_ru.md": "3c77d7b2a8f03a60c7b92ac460a7e15f5212fea3a70f43d60143c7347acaafa1"
+  },
+  "anonymized_files": 37,
+  "only_version_literal_changed_since_accepted_s8": true,
+  "source_manifest_all_match": true,
+  "all_prior_166_test_ids_passed": true,
+  "historical_heavy_runs_repeated": false,
+  "contracts": [
+    "SPRINT6_CONTRACTS.md",
+    "SPRINT7_CONTRACTS.md",
+    "SPRINT8_CONTRACTS.md"
+  ],
+  "privacy_provenance": "verification/release_v1_publication_manifest.json",
+  "public_version_test": "tests.unit.test_release.ReleaseTests.test_package_and_build_versions_agree"
+}

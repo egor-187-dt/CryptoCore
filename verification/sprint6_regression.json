@@ -314,7 +314,7 @@
   "failed_details": [
     [
       "tests.integration.test_stage1_audit.SourceAuditTests.test_only_single_block_library_aes_and_os_rng",
-      "Traceback (most recent call last):\n  File \"C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\tests\\integration\\test_stage1_audit.py\", line 140, in test_only_single_block_library_aes_and_os_rng\n    self.assertFalse((ROOT / \"src/cryptocore\" / future).exists())\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n"
+      "Traceback (most recent call last):\n  File \"tests\\integration\\test_stage1_audit.py\", line 140, in test_only_single_block_library_aes_and_os_rng\n    self.assertFalse((ROOT / \"src/cryptocore\" / future).exists())\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n"
     ]
   ],
   "skipped_details": [],

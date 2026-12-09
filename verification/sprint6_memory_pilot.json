@@ -22,13 +22,13 @@
   "disk_free_before_bytes": 69229019136,
   "scope": "streaming API AAD, encrypt AND decrypt; not CLI hex argv; per-process commit limit",
   "command": [
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\.venv\\Scripts\\python.exe",
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\tools\\verify_gcm_memory.py",
+    ".venv\\Scripts\\python.exe",
+    "tools\\verify_gcm_memory.py",
     "--worker",
     "--data",
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint6\\memory\\pilot\\aad.bin",
+    "artifacts\\sprint6\\memory\\pilot\\aad.bin",
     "--result",
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint6\\memory\\pilot\\worker.json"
+    "artifacts\\sprint6\\memory\\pilot\\worker.json"
   ],
   "sleep_guard_requested": 2147483648,
   "exit_code": 0,

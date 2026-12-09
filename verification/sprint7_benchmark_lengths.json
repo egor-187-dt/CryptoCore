@@ -23,9 +23,9 @@
       "working_set_bytes": 27250688,
       "peak_pagefile_bytes": 15486976,
       "command": [
-        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\.venv\\Scripts\\python.exe",
+        ".venv\\Scripts\\python.exe",
         "-B",
-        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\tools\\benchmark_kdf_lengths.py",
+        "tools\\benchmark_kdf_lengths.py",
         "--worker",
         "16"
       ],
@@ -54,9 +54,9 @@
       "working_set_bytes": 26992640,
       "peak_pagefile_bytes": 15196160,
       "command": [
-        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\.venv\\Scripts\\python.exe",
+        ".venv\\Scripts\\python.exe",
         "-B",
-        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\tools\\benchmark_kdf_lengths.py",
+        "tools\\benchmark_kdf_lengths.py",
         "--worker",
         "33"
       ],
@@ -85,9 +85,9 @@
       "working_set_bytes": 27389952,
       "peak_pagefile_bytes": 15630336,
       "command": [
-        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\.venv\\Scripts\\python.exe",
+        ".venv\\Scripts\\python.exe",
         "-B",
-        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\tools\\benchmark_kdf_lengths.py",
+        "tools\\benchmark_kdf_lengths.py",
         "--worker",
         "64"
       ],

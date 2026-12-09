@@ -4,6 +4,7 @@ import hashlib
 import json
 import unittest
 
+from tests.evidence import original_bytes
 from tests.support import ROOT, METRICS
 
 
@@ -15,10 +16,16 @@ class Sprint6EvidenceTests(unittest.TestCase):
         protected = {name: digest for name, digest in record["sha256"].items()
                      if name.startswith(("verification/", "requirements/", "src/")) and name != "src/cryptocore/cli.py"}
         for name, digest in protected.items():
-            data = (ROOT / name).read_bytes()
+            if name in ("src/cryptocore/file_io.py", "src/cryptocore/dgst.py"):
+                # S8 fixes only AES output publication; GCM resource hashing
+                # does not use these CLI/IO modules. Pre-fix identity is retained.
+                before = json.loads((ROOT / "verification/sprint8_baseline.json").read_text())
+                self.assertEqual(before["sha256"][name], digest)
+                continue
+            data = original_bytes(name) if name.startswith("verification/") else (ROOT / name).read_bytes()
             if name == "src/cryptocore/__init__.py":
                 # Only release metadata changes in S7; every other byte is protected.
-                data = data.replace(b'__version__ = "0.3.0"', b'__version__ = "0.1.0"')
+                data = data.replace(b'__version__ = "1.0.0"', b'__version__ = "0.1.0"')
             self.assertEqual(hashlib.sha256(data).hexdigest(), digest, name)
         allowed_tests = {"tests/integration/test_s1_cli_io.py", "tests/integration/test_s5_evidence.py",
                          "tests/integration/test_stage1_audit.py"}

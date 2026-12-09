@@ -1,153 +1,153 @@
 {
   "command": [
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\.venv\\Scripts\\python.exe",
+    ".venv\\Scripts\\python.exe",
     "-m",
     "pip",
     "wheel",
     "--no-build-isolation",
     "--no-deps",
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore",
+    ".",
     "--wheel-dir",
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\wheels"
+    "artifacts\\stage2\\sprint4_final_packaging\\wheels"
   ],
-  "cwd": "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging",
+  "cwd": "artifacts\\stage2\\sprint4_final_packaging",
   "exit_code": 0,
-  "stdout": "Processing c:\\users\\sizov\\pycharmprojects\\cryptocore\r\n  Preparing metadata (pyproject.toml): started\r\n  Preparing metadata (pyproject.toml): finished with status 'done'\r\nBuilding wheels for collected packages: cryptocore\r\n  Building wheel for cryptocore (pyproject.toml): started\r\n  Building wheel for cryptocore (pyproject.toml): finished with status 'done'\r\n  Created wheel for cryptocore: filename=cryptocore-0.1.0-py3-none-any.whl size=24249 sha256=3f2e7f9362147c385a8d9cad202de307823f2ad2f88ce191ee75dabbdde99655\r\n  Stored in directory: C:\\Users\\sizov\\AppData\\Local\\Temp\\pip-ephem-wheel-cache-vpg3ej9j\\wheels\\0f\\42\\2e\\744d6c190a70c8737f4f5f600824b7089669d9706cd4f58a7f\r\nSuccessfully built cryptocore\r\n",
-  "stderr": "\r\n[notice] A new release of pip is available: 25.1.1 -> 26.3\r\n[notice] To update, run: C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\.venv\\Scripts\\python.exe -m pip install --upgrade pip\r\n"
+  "stdout": "Processing <USER_PROFILE>\\pycharmprojects\\cryptocore\r\n  Preparing metadata (pyproject.toml): started\r\n  Preparing metadata (pyproject.toml): finished with status 'done'\r\nBuilding wheels for collected packages: cryptocore\r\n  Building wheel for cryptocore (pyproject.toml): started\r\n  Building wheel for cryptocore (pyproject.toml): finished with status 'done'\r\n  Created wheel for cryptocore: filename=cryptocore-0.1.0-py3-none-any.whl size=24249 sha256=3f2e7f9362147c385a8d9cad202de307823f2ad2f88ce191ee75dabbdde99655\r\n  Stored in directory: <USER_PROFILE>\\AppData\\Local\\Temp\\pip-ephem-wheel-cache-vpg3ej9j\\wheels\\0f\\42\\2e\\744d6c190a70c8737f4f5f600824b7089669d9706cd4f58a7f\r\nSuccessfully built cryptocore\r\n",
+  "stderr": "\r\n[notice] A new release of pip is available: 25.1.1 -> 26.3\r\n[notice] To update, run: .venv\\Scripts\\python.exe -m pip install --upgrade pip\r\n"
 }
 {
   "command": [
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\venv\\Scripts\\python.exe",
+    "artifacts\\stage2\\sprint4_final_packaging\\venv\\Scripts\\python.exe",
     "-m",
     "pip",
     "install",
     "--no-index",
     "--no-deps",
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage1_audit\\wheels\\pycryptodome-4.3.0-cp39-abi3-win_amd64.whl",
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\wheels\\cryptocore-0.1.0-py3-none-any.whl"
+    "artifacts\\stage1_audit\\wheels\\pycryptodome-4.3.0-cp39-abi3-win_amd64.whl",
+    "artifacts\\stage2\\sprint4_final_packaging\\wheels\\cryptocore-0.1.0-py3-none-any.whl"
   ],
-  "cwd": "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging",
+  "cwd": "artifacts\\stage2\\sprint4_final_packaging",
   "exit_code": 0,
-  "stdout": "Processing c:\\users\\sizov\\pycharmprojects\\cryptocore\\artifacts\\stage1_audit\\wheels\\pycryptodome-4.3.0-cp39-abi3-win_amd64.whl\r\nProcessing c:\\users\\sizov\\pycharmprojects\\cryptocore\\artifacts\\stage2\\sprint4_final_packaging\\wheels\\cryptocore-0.1.0-py3-none-any.whl\r\nInstalling collected packages: pycryptodome, cryptocore\r\n\r\nSuccessfully installed cryptocore-0.1.0 pycryptodome-4.3.0\r\n",
+  "stdout": "Processing <USER_PROFILE>\\pycharmprojects\\cryptocore\\artifacts\\stage1_audit\\wheels\\pycryptodome-4.3.0-cp39-abi3-win_amd64.whl\r\nProcessing <USER_PROFILE>\\pycharmprojects\\cryptocore\\artifacts\\stage2\\sprint4_final_packaging\\wheels\\cryptocore-0.1.0-py3-none-any.whl\r\nInstalling collected packages: pycryptodome, cryptocore\r\n\r\nSuccessfully installed cryptocore-0.1.0 pycryptodome-4.3.0\r\n",
   "stderr": ""
 }
 {
   "command": [
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\venv\\Scripts\\python.exe",
+    "artifacts\\stage2\\sprint4_final_packaging\\venv\\Scripts\\python.exe",
     "-m",
     "pip",
     "check"
   ],
-  "cwd": "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging",
+  "cwd": "artifacts\\stage2\\sprint4_final_packaging",
   "exit_code": 0,
   "stdout": "No broken requirements found.\r\n",
   "stderr": ""
 }
 {
   "command": [
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\venv\\Scripts\\python.exe",
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\check_api.py"
+    "artifacts\\stage2\\sprint4_final_packaging\\venv\\Scripts\\python.exe",
+    "artifacts\\stage2\\sprint4_final_packaging\\check_api.py"
   ],
-  "cwd": "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging",
+  "cwd": "artifacts\\stage2\\sprint4_final_packaging",
   "exit_code": 0,
-  "stdout": "{\"package\": \"C:\\\\Users\\\\sizov\\\\PycharmProjects\\\\CryptoCore\\\\artifacts\\\\stage2\\\\sprint4_final_packaging\\\\venv\\\\Lib\\\\site-packages\\\\cryptocore\\\\__init__.py\", \"prefix\": \"C:\\\\Users\\\\sizov\\\\PycharmProjects\\\\CryptoCore\\\\artifacts\\\\stage2\\\\sprint4_final_packaging\\\\venv\", \"hash_api_cases\": 22}\r\n",
+  "stdout": "{\"package\": \"<USER_PROFILE>\\\\PycharmProjects\\\\CryptoCore\\\\artifacts\\\\stage2\\\\sprint4_final_packaging\\\\venv\\\\Lib\\\\site-packages\\\\cryptocore\\\\__init__.py\", \"prefix\": \"<USER_PROFILE>\\\\PycharmProjects\\\\CryptoCore\\\\artifacts\\\\stage2\\\\sprint4_final_packaging\\\\venv\", \"hash_api_cases\": 22}\r\n",
   "stderr": ""
 }
 {
   "command": [
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\venv\\Scripts\\cryptocore.exe",
+    "artifacts\\stage2\\sprint4_final_packaging\\venv\\Scripts\\cryptocore.exe",
     "dgst",
     "--algorithm",
     "sha256",
     "--input",
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\binary.bin"
+    "artifacts\\stage2\\sprint4_final_packaging\\binary.bin"
   ],
-  "cwd": "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging",
+  "cwd": "artifacts\\stage2\\sprint4_final_packaging",
   "exit_code": 0,
-  "stdout": "33851e1103c5929e315b9a576f6b44a50c41a4638f749580b97fdbde0bf9c414  C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\binary.bin\n",
+  "stdout": "33851e1103c5929e315b9a576f6b44a50c41a4638f749580b97fdbde0bf9c414  artifacts\\stage2\\sprint4_final_packaging\\binary.bin\n",
   "stderr": ""
 }
 {
   "command": [
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\venv\\Scripts\\cryptocore.exe",
+    "artifacts\\stage2\\sprint4_final_packaging\\venv\\Scripts\\cryptocore.exe",
     "dgst",
     "--algorithm",
     "sha256",
     "--input",
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\binary.bin",
+    "artifacts\\stage2\\sprint4_final_packaging\\binary.bin",
     "--output",
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\sha256.txt"
+    "artifacts\\stage2\\sprint4_final_packaging\\sha256.txt"
   ],
-  "cwd": "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging",
+  "cwd": "artifacts\\stage2\\sprint4_final_packaging",
   "exit_code": 0,
   "stdout": "",
   "stderr": ""
 }
 {
   "command": [
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\venv\\Scripts\\cryptocore.exe",
+    "artifacts\\stage2\\sprint4_final_packaging\\venv\\Scripts\\cryptocore.exe",
     "dgst",
     "--algorithm",
     "sha256",
     "--input",
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\missing",
+    "artifacts\\stage2\\sprint4_final_packaging\\missing",
     "--output",
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\sha256.txt"
+    "artifacts\\stage2\\sprint4_final_packaging\\sha256.txt"
   ],
-  "cwd": "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging",
+  "cwd": "artifacts\\stage2\\sprint4_final_packaging",
   "exit_code": 1,
   "stdout": "",
-  "stderr": "cryptocore: error: [WinError 2] �� ������� ����� ��������� ����: 'C:\\\\Users\\\\sizov\\\\PycharmProjects\\\\CryptoCore\\\\artifacts\\\\stage2\\\\sprint4_final_packaging\\\\missing'\r\n"
+  "stderr": "cryptocore: error: [WinError 2] �� ������� ����� ��������� ����: '<USER_PROFILE>\\\\PycharmProjects\\\\CryptoCore\\\\artifacts\\\\stage2\\\\sprint4_final_packaging\\\\missing'\r\n"
 }
 {
   "command": [
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\venv\\Scripts\\cryptocore.exe",
+    "artifacts\\stage2\\sprint4_final_packaging\\venv\\Scripts\\cryptocore.exe",
     "dgst",
     "--algorithm",
     "sha3-256",
     "--input",
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\binary.bin"
+    "artifacts\\stage2\\sprint4_final_packaging\\binary.bin"
   ],
-  "cwd": "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging",
+  "cwd": "artifacts\\stage2\\sprint4_final_packaging",
   "exit_code": 0,
-  "stdout": "7271bdcf72a11cd83412f3e9d1a0659fd89b6f5e7762e45e078f0d45c8debed9  C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\binary.bin\n",
+  "stdout": "7271bdcf72a11cd83412f3e9d1a0659fd89b6f5e7762e45e078f0d45c8debed9  artifacts\\stage2\\sprint4_final_packaging\\binary.bin\n",
   "stderr": ""
 }
 {
   "command": [
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\venv\\Scripts\\cryptocore.exe",
+    "artifacts\\stage2\\sprint4_final_packaging\\venv\\Scripts\\cryptocore.exe",
     "dgst",
     "--algorithm",
     "sha3-256",
     "--input",
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\binary.bin",
+    "artifacts\\stage2\\sprint4_final_packaging\\binary.bin",
     "--output",
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\sha3-256.txt"
+    "artifacts\\stage2\\sprint4_final_packaging\\sha3-256.txt"
   ],
-  "cwd": "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging",
+  "cwd": "artifacts\\stage2\\sprint4_final_packaging",
   "exit_code": 0,
   "stdout": "",
   "stderr": ""
 }
 {
   "command": [
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\venv\\Scripts\\cryptocore.exe",
+    "artifacts\\stage2\\sprint4_final_packaging\\venv\\Scripts\\cryptocore.exe",
     "dgst",
     "--algorithm",
     "sha3-256",
     "--input",
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\missing",
+    "artifacts\\stage2\\sprint4_final_packaging\\missing",
     "--output",
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\sha3-256.txt"
+    "artifacts\\stage2\\sprint4_final_packaging\\sha3-256.txt"
   ],
-  "cwd": "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging",
+  "cwd": "artifacts\\stage2\\sprint4_final_packaging",
   "exit_code": 1,
   "stdout": "",
-  "stderr": "cryptocore: error: [WinError 2] �� ������� ����� ��������� ����: 'C:\\\\Users\\\\sizov\\\\PycharmProjects\\\\CryptoCore\\\\artifacts\\\\stage2\\\\sprint4_final_packaging\\\\missing'\r\n"
+  "stderr": "cryptocore: error: [WinError 2] �� ������� ����� ��������� ����: '<USER_PROFILE>\\\\PycharmProjects\\\\CryptoCore\\\\artifacts\\\\stage2\\\\sprint4_final_packaging\\\\missing'\r\n"
 }
 {
   "command": [
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\venv\\Scripts\\cryptocore.exe",
+    "artifacts\\stage2\\sprint4_final_packaging\\venv\\Scripts\\cryptocore.exe",
     "--algorithm",
     "aes",
     "--mode",
@@ -156,18 +156,18 @@
     "--key",
     "2b7e151628aed2a6abf7158809cf4f3c",
     "--input",
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\binary.bin",
+    "artifacts\\stage2\\sprint4_final_packaging\\binary.bin",
     "--output",
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\ecb.enc"
+    "artifacts\\stage2\\sprint4_final_packaging\\ecb.enc"
   ],
-  "cwd": "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging",
+  "cwd": "artifacts\\stage2\\sprint4_final_packaging",
   "exit_code": 0,
   "stdout": "",
   "stderr": ""
 }
 {
   "command": [
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\venv\\Scripts\\cryptocore.exe",
+    "artifacts\\stage2\\sprint4_final_packaging\\venv\\Scripts\\cryptocore.exe",
     "--algorithm",
     "aes",
     "--mode",
@@ -176,18 +176,18 @@
     "--key",
     "2b7e151628aed2a6abf7158809cf4f3c",
     "--input",
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\ecb.enc",
+    "artifacts\\stage2\\sprint4_final_packaging\\ecb.enc",
     "--output",
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\ecb.restored"
+    "artifacts\\stage2\\sprint4_final_packaging\\ecb.restored"
   ],
-  "cwd": "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging",
+  "cwd": "artifacts\\stage2\\sprint4_final_packaging",
   "exit_code": 0,
   "stdout": "",
   "stderr": ""
 }
 {
   "command": [
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\venv\\Scripts\\cryptocore.exe",
+    "artifacts\\stage2\\sprint4_final_packaging\\venv\\Scripts\\cryptocore.exe",
     "--algorithm",
     "aes",
     "--mode",
@@ -196,18 +196,18 @@
     "--key",
     "2b7e151628aed2a6abf7158809cf4f3c",
     "--input",
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\binary.bin",
+    "artifacts\\stage2\\sprint4_final_packaging\\binary.bin",
     "--output",
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\cbc.enc"
+    "artifacts\\stage2\\sprint4_final_packaging\\cbc.enc"
   ],
-  "cwd": "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging",
+  "cwd": "artifacts\\stage2\\sprint4_final_packaging",
   "exit_code": 0,
   "stdout": "",
   "stderr": ""
 }
 {
   "command": [
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\venv\\Scripts\\cryptocore.exe",
+    "artifacts\\stage2\\sprint4_final_packaging\\venv\\Scripts\\cryptocore.exe",
     "--algorithm",
     "aes",
     "--mode",
@@ -216,18 +216,18 @@
     "--key",
     "2b7e151628aed2a6abf7158809cf4f3c",
     "--input",
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\cbc.enc",
+    "artifacts\\stage2\\sprint4_final_packaging\\cbc.enc",
     "--output",
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\cbc.restored"
+    "artifacts\\stage2\\sprint4_final_packaging\\cbc.restored"
   ],
-  "cwd": "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging",
+  "cwd": "artifacts\\stage2\\sprint4_final_packaging",
   "exit_code": 0,
   "stdout": "",
   "stderr": ""
 }
 {
   "command": [
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\venv\\Scripts\\cryptocore.exe",
+    "artifacts\\stage2\\sprint4_final_packaging\\venv\\Scripts\\cryptocore.exe",
     "--algorithm",
     "aes",
     "--mode",
@@ -236,18 +236,18 @@
     "--key",
     "2b7e151628aed2a6abf7158809cf4f3c",
     "--input",
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\binary.bin",
+    "artifacts\\stage2\\sprint4_final_packaging\\binary.bin",
     "--output",
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\cfb.enc"
+    "artifacts\\stage2\\sprint4_final_packaging\\cfb.enc"
   ],
-  "cwd": "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging",
+  "cwd": "artifacts\\stage2\\sprint4_final_packaging",
   "exit_code": 0,
   "stdout": "",
   "stderr": ""
 }
 {
   "command": [
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\venv\\Scripts\\cryptocore.exe",
+    "artifacts\\stage2\\sprint4_final_packaging\\venv\\Scripts\\cryptocore.exe",
     "--algorithm",
     "aes",
     "--mode",
@@ -256,18 +256,18 @@
     "--key",
     "2b7e151628aed2a6abf7158809cf4f3c",
     "--input",
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\cfb.enc",
+    "artifacts\\stage2\\sprint4_final_packaging\\cfb.enc",
     "--output",
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\cfb.restored"
+    "artifacts\\stage2\\sprint4_final_packaging\\cfb.restored"
   ],
-  "cwd": "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging",
+  "cwd": "artifacts\\stage2\\sprint4_final_packaging",
   "exit_code": 0,
   "stdout": "",
   "stderr": ""
 }
 {
   "command": [
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\venv\\Scripts\\cryptocore.exe",
+    "artifacts\\stage2\\sprint4_final_packaging\\venv\\Scripts\\cryptocore.exe",
     "--algorithm",
     "aes",
     "--mode",
@@ -276,18 +276,18 @@
     "--key",
     "2b7e151628aed2a6abf7158809cf4f3c",
     "--input",
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\binary.bin",
+    "artifacts\\stage2\\sprint4_final_packaging\\binary.bin",
     "--output",
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\ofb.enc"
+    "artifacts\\stage2\\sprint4_final_packaging\\ofb.enc"
   ],
-  "cwd": "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging",
+  "cwd": "artifacts\\stage2\\sprint4_final_packaging",
   "exit_code": 0,
   "stdout": "",
   "stderr": ""
 }
 {
   "command": [
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\venv\\Scripts\\cryptocore.exe",
+    "artifacts\\stage2\\sprint4_final_packaging\\venv\\Scripts\\cryptocore.exe",
     "--algorithm",
     "aes",
     "--mode",
@@ -296,18 +296,18 @@
     "--key",
     "2b7e151628aed2a6abf7158809cf4f3c",
     "--input",
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\ofb.enc",
+    "artifacts\\stage2\\sprint4_final_packaging\\ofb.enc",
     "--output",
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\ofb.restored"
+    "artifacts\\stage2\\sprint4_final_packaging\\ofb.restored"
   ],
-  "cwd": "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging",
+  "cwd": "artifacts\\stage2\\sprint4_final_packaging",
   "exit_code": 0,
   "stdout": "",
   "stderr": ""
 }
 {
   "command": [
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\venv\\Scripts\\cryptocore.exe",
+    "artifacts\\stage2\\sprint4_final_packaging\\venv\\Scripts\\cryptocore.exe",
     "--algorithm",
     "aes",
     "--mode",
@@ -316,18 +316,18 @@
     "--key",
     "2b7e151628aed2a6abf7158809cf4f3c",
     "--input",
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\binary.bin",
+    "artifacts\\stage2\\sprint4_final_packaging\\binary.bin",
     "--output",
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\ctr.enc"
+    "artifacts\\stage2\\sprint4_final_packaging\\ctr.enc"
   ],
-  "cwd": "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging",
+  "cwd": "artifacts\\stage2\\sprint4_final_packaging",
   "exit_code": 0,
   "stdout": "",
   "stderr": ""
 }
 {
   "command": [
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\venv\\Scripts\\cryptocore.exe",
+    "artifacts\\stage2\\sprint4_final_packaging\\venv\\Scripts\\cryptocore.exe",
     "--algorithm",
     "aes",
     "--mode",
@@ -336,23 +336,23 @@
     "--key",
     "2b7e151628aed2a6abf7158809cf4f3c",
     "--input",
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\ctr.enc",
+    "artifacts\\stage2\\sprint4_final_packaging\\ctr.enc",
     "--output",
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\ctr.restored"
+    "artifacts\\stage2\\sprint4_final_packaging\\ctr.restored"
   ],
-  "cwd": "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging",
+  "cwd": "artifacts\\stage2\\sprint4_final_packaging",
   "exit_code": 0,
   "stdout": "",
   "stderr": ""
 }
 {
   "command": [
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\stage2\\sprint4_final_packaging\\venv\\Scripts\\python.exe",
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\tests\\run_tests.py",
+    "artifacts\\stage2\\sprint4_final_packaging\\venv\\Scripts\\python.exe",
+    "tests\\run_tests.py",
     "--report",
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\verification\\sprint4_final_wheel_tests.json"
+    "verification\\sprint4_final_wheel_tests.json"
   ],
-  "cwd": "C:\\Users\\sizov\\PycharmProjects\\CryptoCore",
+  "cwd": ".",
   "exit_code": 0,
   "stdout": "test_bounded_memory (tests.integration.test_s1_cli_io.CLIIOTests.test_bounded_memory) ... ok\r\ntest_chunk_size_validation (tests.integration.test_s1_cli_io.CLIIOTests.test_chunk_size_validation) ... ok\r\ntest_entrypoint_and_roundtrip (tests.integration.test_s1_cli_io.CLIIOTests.test_entrypoint_and_roundtrip) ... ok\r\ntest_file_chunk_independence (tests.integration.test_s1_cli_io.CLIIOTests.test_file_chunk_independence) ... ok\r\ntest_file_errors_preserve_existing_output (tests.integration.test_s1_cli_io.CLIIOTests.test_file_errors_preserve_existing_output) ... ok\r\ntest_identical_paths_and_hardlinks_rejected (tests.integration.test_s1_cli_io.CLIIOTests.test_identical_paths_and_hardlinks_rejected) ... ok\r\ntest_invalid_values_and_future_features (tests.integration.test_s1_cli_io.CLIIOTests.test_invalid_values_and_future_features) ... ok\r\ntest_midstream_failure_preserves_output (tests.integration.test_s1_cli_io.CLIIOTests.test_midstream_failure_preserves_output) ... ok\r\ntest_missing_and_conflicting_arguments (tests.integration.test_s1_cli_io.CLIIOTests.test_missing_and_conflicting_arguments) ... ok\r\ntest_padding_failure_preserves_or_does_not_create_output (tests.integration.test_s1_cli_io.CLIIOTests.test_padding_failure_preserves_or_does_not_create_output) ... ok\r\ntest_read_and_write_failures (tests.integration.test_s1_cli_io.CLIIOTests.test_read_and_write_failures) ... ok\r\ntest_replace_and_sync_failures_preserve_output (tests.integration.test_s1_cli_io.CLIIOTests.test_replace_and_sync_failures_preserve_output) ... ok\r\ntest_ecb_both_directions (tests.integration.test_s1_cli_io.ECBOpenSSLTests.test_ecb_both_directions) ... ok\r\ntest_git_packaging_and_readme (tests.integration.test_s1_cli_io.PackagingTests.test_git_packaging_and_readme) ... ok\r\ntest_all_mode_cli_roundtrips_and_format (tests.integration.test_s2_io_openssl.IVFileTests.test_all_mode_cli_roundtrips_and_format) ... ok\r\ntest_file_chunks_all_modes (tests.integration.test_s2_io_openssl.IVFileTests.test_file_chunks_all_modes) ... ok\r\ntest_iv_argument_rules (tests.integration.test_s2_io_openssl.IVFileTests.test_iv_argument_rules) ... ok\r\ntest_iv_generation_source_and_prefix (tests.integration.test_s2_io_openssl.IVFileTests.test_iv_generation_source_and_prefix) ... ok\r\ntest_rng_failure_preserves_output (tests.integration.test_s2_io_openssl.IVFileTests.test_rng_failure_preserves_output) ... ok\r\ntest_short_iv_and_cbc_corruption_preserve_output (tests.integration.test_s2_io_openssl.IVFileTests.test_short_iv_and_cbc_corruption_preserve_output) ... ok\r\ntest_cbc_both_directions (tests.integration.test_s2_io_openssl.ModesOpenSSLTests.test_cbc_both_directions) ... ok\r\ntest_cfb128_both_directions (tests.integration.test_s2_io_openssl.ModesOpenSSLTests.test_cfb128_both_directions) ... ok\r\ntest_ctr_both_directions (tests.integration.test_s2_io_openssl.ModesOpenSSLTests.test_ctr_both_directions) ... ok\r\ntest_ofb_both_directions (tests.integration.test_s2_io_openssl.ModesOpenSSLTests.test_ofb_both_directions) ... ok\r\ntest_1000_ivs_from_shared_generator (tests.integration.test_s3_keys.GeneratedKeyTests.test_1000_ivs_from_shared_generator) ... ok\r\ntest_decryption_requires_key_all_modes (tests.integration.test_s3_keys.GeneratedKeyTests.test_decryption_requires_key_all_modes) ... ok\r\ntest_generated_key_roundtrip_all_modes (tests.integration.test_s3_keys.GeneratedKeyTests.test_generated_key_roundtrip_all_modes) ... ok\r\ntest_key_printed_immediately_once_and_never_serialized (tests.integration.test_s3_keys.GeneratedKeyTests.test_key_printed_immediately_once_and_never_serialized) ... ok\r\ntest_rng_failures_preserve_output_and_limit_key_output (tests.integration.test_s3_keys.GeneratedKeyTests.test_rng_failures_preserve_output_and_limit_key_output) ... ok\r\ntest_supplied_key_unchanged_and_weak_warning (tests.integration.test_s3_keys.GeneratedKeyTests.test_supplied_key_unchanged_and_weak_warning) ... ok\r\ntest_official_nist_sts_all_15 (tests.integration.test_s3_keys.NISTSTSAvailabilityTests.test_official_nist_sts_all_15) ... ok\r\ntest_actual_cli_stdout_output_binary_and_empty (tests.integration.test_s4_dgst.DigestCLITests.test_actual_cli_stdout_output_binary_and_empty) ... ok\r\ntest_invalid_cli_and_forbidden_encryption_flags (tests.integration.test_s4_dgst.DigestCLITests.test_invalid_cli_and_forbidden_encryption_flags) ... ok\r\ntest_output_failures_and_aliases_preserve_files (tests.integration.test_s4_dgst.DigestCLITests.test_output_failures_and_aliases_preserve_files) ... ok\r\ntest_read_errors_preserve_output_and_do_not_publish_digest (tests.integration.test_s4_dgst.DigestCLITests.test_read_errors_preserve_output_and_do_not_publish_digest) ... ok\r\ntest_stdin_both_algorithms (tests.integration.test_s4_dgst.DigestCLITests.test_stdin_both_algorithms) ... ok\r\ntest_stream_reads_are_bounded_and_partial_read_error (tests.integration.test_s4_dgst.DigestCLITests.test_stream_reads_are_bounded_and_partial_read_error) ... ok\r\ntest_windows_locked_digest_files (tests.integration.test_s4_dgst.DigestCLITests.test_windows_locked_digest_files) ... ok\r\ntest_real_openssl_sha3_256 (tests.integration.test_s4_dgst.HashSystemCompatibilityTests.test_real_openssl_sha3_256) ... ok\r\ntest_real_sha256sum (tests.integration.test_s4_dgst.HashSystemCompatibilityTests.test_real_sha256sum) ... ok\r\ntest_real_sha3sum (tests.integration.test_s4_dgst.HashSystemCompatibilityTests.test_real_sha3sum) ... ok\r\ntest_completed_large_hash_runs (tests.integration.test_s4_evidence.HashEvidenceTests.test_completed_large_hash_runs) ... ok\r\ntest_hash_implementation_has_no_library_hashes (tests.integration.test_s4_evidence.HashEvidenceTests.test_hash_implementation_has_no_library_hashes) ... ok\r\ntest_one_bit_avalanche (tests.integration.test_s4_evidence.HashEvidenceTests.test_one_bit_avalanche) ... ok\r\ntest_original_nist_fixture_hashes (tests.integration.test_s4_evidence.HashEvidenceTests.test_original_nist_fixture_hashes) ... ok\r\ntest_randomized_stream_partitions (tests.integration.test_s4_evidence.HashEvidenceTests.test_randomized_stream_partitions) ... ok\r\ntest_actual_windows_input_and_output_locks (tests.integration.test_stage1_audit.AtomicIOAuditTests.test_actual_windows_input_and_output_locks) ... ok\r\ntest_midstream_read_error_preserves_files (tests.integration.test_stage1_audit.AtomicIOAuditTests.test_midstream_read_error_preserves_files) ... ok\r\ntest_partial_write_error_preserves_files (tests.integration.test_stage1_audit.AtomicIOAuditTests.test_partial_write_error_preserves_files) ... ok\r\ntest_only_single_block_library_aes_and_os_rng (tests.integration.test_stage1_audit.SourceAuditTests.test_only_single_block_library_aes_and_os_rng) ... ok\r\ntest_original_requirement_bytes_preserved (tests.integration.test_stage1_audit.SourceAuditTests.test_original_requirement_bytes_preserved) ... ok\r\ntest_fips197_known_answer (tests.unit.test_s1_core.AESBlockTests.test_fips197_known_answer) ... ok\r\ntest_reject_invalid_blocks (tests.unit.test_s1_core.AESBlockTests.test_reject_invalid_blocks) ... ok\r\ntest_reject_invalid_keys (tests.unit.test_s1_core.AESBlockTests.test_reject_invalid_keys) ... ok\r\ntest_sp800_38a_all_ecb_blocks (tests.unit.test_s1_core.AESBlockTests.test_sp800_38a_all_ecb_blocks) ... ok\r\ntest_all_lengths_and_chunk_boundaries (tests.unit.test_s1_core.ECBTests.test_all_lengths_and_chunk_boundaries) ... ok\r\ntest_invalid_ciphertext_lengths (tests.unit.test_s1_core.ECBTests.test_invalid_ciphertext_lengths) ... ok\r\ntest_lifecycle_and_types (tests.unit.test_s1_core.ECBTests.test_lifecycle_and_types) ... ok\r\ntest_nist_file_prefix_and_decryption (tests.unit.test_s1_core.ECBTests.test_nist_file_prefix_and_decryption) ... ok\r\ntest_every_padding_length (tests.unit.test_s1_core.PaddingTests.test_every_padding_length) ... ok\r\ntest_invalid_padding (tests.unit.test_s1_core.PaddingTests.test_invalid_padding) ... ok\r\ntest_size_and_type_validation (tests.unit.test_s1_core.PaddingTests.test_size_and_type_validation) ... ok\r\ntest_counter_carry_and_exhaustion (tests.unit.test_s2_modes.ModeBoundaryTests.test_counter_carry_and_exhaustion) ... ok\r\ntest_independent_oracle_and_chunks (tests.unit.test_s2_modes.ModeBoundaryTests.test_independent_oracle_and_chunks) ... ok\r\ntest_invalid_iv_and_mode (tests.unit.test_s2_modes.ModeBoundaryTests.test_invalid_iv_and_mode) ... ok\r\ntest_new_modes_bounded_state_memory (tests.unit.test_s2_modes.ModeBoundaryTests.test_new_modes_bounded_state_memory) ... ok\r\ntest_stream_lifecycle (tests.unit.test_s2_modes.ModeBoundaryTests.test_stream_lifecycle) ... ok\r\ntest_cbc_nist (tests.unit.test_s2_modes.ModeKATTests.test_cbc_nist) ... ok\r\ntest_cfb128_nist (tests.unit.test_s2_modes.ModeKATTests.test_cfb128_nist) ... ok\r\ntest_ctr_nist (tests.unit.test_s2_modes.ModeKATTests.test_ctr_nist) ... ok\r\ntest_ofb_nist (tests.unit.test_s2_modes.ModeKATTests.test_ofb_nist) ... ok\r\ntest_1000_unique_keys (tests.unit.test_s3_csprng.CSPRNGTests.test_1000_unique_keys) ... ok\r\ntest_basic_hamming_distribution (tests.unit.test_s3_csprng.CSPRNGTests.test_basic_hamming_distribution) ... ok\r\ntest_invalid_counts (tests.unit.test_s3_csprng.CSPRNGTests.test_invalid_counts) ... ok\r\ntest_os_failures_and_malformed_results (tests.unit.test_s3_csprng.CSPRNGTests.test_os_failures_and_malformed_results) ... ok\r\ntest_signature_and_lengths (tests.unit.test_s3_csprng.CSPRNGTests.test_signature_and_lengths) ... ok\r\ntest_uses_os_urandom (tests.unit.test_s3_csprng.CSPRNGTests.test_uses_os_urandom) ... ok\r\ntest_boundaries_chunks_copy_and_repeat_digest (tests.unit.test_s4_sha256.SHA256Tests.test_boundaries_chunks_copy_and_repeat_digest) ... ok\r\ntest_nist_all_short_and_long_messages (tests.unit.test_s4_sha256.SHA256Tests.test_nist_all_short_and_long_messages) ... ok\r\ntest_nist_monte_carlo (tests.unit.test_s4_sha256.SHA256Tests.test_nist_monte_carlo) ... ok\r\ntest_types_length_limit_and_bounded_tail (tests.unit.test_s4_sha256.SHA256Tests.test_types_length_limit_and_bounded_tail) ... ok\r\ntest_nist_all_short_and_long_messages (tests.unit.test_s4_sha3.SHA3Tests.test_nist_all_short_and_long_messages) ... ok\r\ntest_nist_monte_carlo (tests.unit.test_s4_sha3.SHA3Tests.test_nist_monte_carlo) ... ok\r\ntest_rate_boundaries_and_digest_snapshots (tests.unit.test_s4_sha3.SHA3Tests.test_rate_boundaries_and_digest_snapshots) ... ok\r\ntest_types_state_and_domain_separation (tests.unit.test_s4_sha3.SHA3Tests.test_types_state_and_domain_separation) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 85 tests in 135.290s\r\n\r\nOK\r\n",
   "stderr": ""

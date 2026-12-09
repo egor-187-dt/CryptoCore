@@ -129,7 +129,7 @@ test_stream_partitions_against_independent_implementations (tests.unit.test_s6_g
 FAIL: test_only_single_block_library_aes_and_os_rng (tests.integration.test_stage1_audit.SourceAuditTests.test_only_single_block_library_aes_and_os_rng)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\sizov\PycharmProjects\CryptoCore\tests\integration\test_stage1_audit.py", line 140, in test_only_single_block_library_aes_and_os_rng
+  File "tests\integration\test_stage1_audit.py", line 140, in test_only_single_block_library_aes_and_os_rng
     self.assertFalse((ROOT / "src/cryptocore" / future).exists())
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: True is not false

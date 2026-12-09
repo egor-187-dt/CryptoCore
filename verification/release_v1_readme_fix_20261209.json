@@ -1,0 +1,15 @@
+{
+  "status": "TARGETED_PASSED_FULL_REGRESSION_PENDING",
+  "cause": "Historical verification/README.md was rewritten after the November measurement; protected hash must be preserved",
+  "before_sha256": "a4170c5b4554853860699cf06e4091659288ce8338aec2df7d0964b62f9fa6c2",
+  "restored_sha256": "b498abb1d57318169c8d7463fefbf392ada445aca907c321420057e4265ad44f",
+  "expected_original_sha256": "b498abb1d57318169c8d7463fefbf392ada445aca907c321420057e4265ad44f",
+  "current_guide_preserved_as": "verification/RELEASE_V1_GUIDE.md",
+  "before_returncode": 1,
+  "after_returncode": 0,
+  "test_ids": [
+    "tests.integration.test_s7_evidence.Sprint7EvidenceTests.test_previous_algorithms_requirements_and_60_results_preserved",
+    "tests.integration.test_s8_documentation.FinalDocumentationTests.test_original_requirements_prior_151_ids_and_68_results_preserved"
+  ],
+  "crypto_code_changed": false
+}

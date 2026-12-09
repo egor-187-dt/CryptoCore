@@ -1,0 +1,346 @@
+{
+  "started_utc": "2026-11-30T10:55:07.112127+00:00",
+  "status": "PASSED",
+  "python": "3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "public_test_fixtures_only": true,
+  "sizes": [
+    4096,
+    65536,
+    1048576
+  ],
+  "aes": [
+    {
+      "mode": "ecb",
+      "bytes": 4096,
+      "encrypt_seconds": 0.003912499989382923,
+      "decrypt_seconds": 0.000707699975464493,
+      "encrypt_bytes_per_second": 1046900.9613073556,
+      "decrypt_bytes_per_second": 5787763.377145272,
+      "independent_ciphertext_match": true,
+      "roundtrip": true
+    },
+    {
+      "mode": "cbc",
+      "bytes": 4096,
+      "encrypt_seconds": 0.0011244999477639794,
+      "decrypt_seconds": 0.0011182999587617815,
+      "encrypt_bytes_per_second": 3642507.9504403025,
+      "decrypt_bytes_per_second": 3662702.451080501,
+      "independent_ciphertext_match": true,
+      "roundtrip": true
+    },
+    {
+      "mode": "cfb",
+      "bytes": 4096,
+      "encrypt_seconds": 0.0011938000097870827,
+      "decrypt_seconds": 0.0012458999990485609,
+      "encrypt_bytes_per_second": 3431060.4510135096,
+      "decrypt_bytes_per_second": 3287583.2756464686,
+      "independent_ciphertext_match": true,
+      "roundtrip": true
+    },
+    {
+      "mode": "ofb",
+      "bytes": 4096,
+      "encrypt_seconds": 0.0011764999944716692,
+      "decrypt_seconds": 0.002244999981485307,
+      "encrypt_bytes_per_second": 3481512.9785354487,
+      "decrypt_bytes_per_second": 1824498.9014610408,
+      "independent_ciphertext_match": true,
+      "roundtrip": true
+    },
+    {
+      "mode": "ctr",
+      "bytes": 4096,
+      "encrypt_seconds": 0.0013211999903433025,
+      "decrypt_seconds": 0.0012520999880507588,
+      "encrypt_bytes_per_second": 3100211.951209362,
+      "decrypt_bytes_per_second": 3271304.2401482337,
+      "independent_ciphertext_match": true,
+      "roundtrip": true
+    },
+    {
+      "mode": "gcm",
+      "bytes": 4096,
+      "encrypt_seconds": 0.0023743999772705138,
+      "decrypt_seconds": 0.005395200045313686,
+      "encrypt_bytes_per_second": 1725067.4019583457,
+      "decrypt_bytes_per_second": 759193.350681745,
+      "independent_ciphertext_match": true,
+      "roundtrip": true
+    },
+    {
+      "mode": "ecb",
+      "bytes": 65536,
+      "encrypt_seconds": 0.010739599994849414,
+      "decrypt_seconds": 0.01047340000513941,
+      "encrypt_bytes_per_second": 6102275.692896411,
+      "decrypt_bytes_per_second": 6257375.825218246,
+      "independent_ciphertext_match": true,
+      "roundtrip": true
+    },
+    {
+      "mode": "cbc",
+      "bytes": 65536,
+      "encrypt_seconds": 0.017099999997299165,
+      "decrypt_seconds": 0.017252899997401983,
+      "encrypt_bytes_per_second": 3832514.620488362,
+      "decrypt_bytes_per_second": 3798549.809589617,
+      "independent_ciphertext_match": true,
+      "roundtrip": true
+    },
+    {
+      "mode": "cfb",
+      "bytes": 65536,
+      "encrypt_seconds": 0.01863710000179708,
+      "decrypt_seconds": 0.018931099970359355,
+      "encrypt_bytes_per_second": 3516426.91157319,
+      "decrypt_bytes_per_second": 3461816.804232743,
+      "independent_ciphertext_match": true,
+      "roundtrip": true
+    },
+    {
+      "mode": "ofb",
+      "bytes": 65536,
+      "encrypt_seconds": 0.018283800047356635,
+      "decrypt_seconds": 0.018701200024224818,
+      "encrypt_bytes_per_second": 3584375.2299990184,
+      "decrypt_bytes_per_second": 3504374.046323614,
+      "independent_ciphertext_match": true,
+      "roundtrip": true
+    },
+    {
+      "mode": "ctr",
+      "bytes": 65536,
+      "encrypt_seconds": 0.020721300039440393,
+      "decrypt_seconds": 0.019518099958077073,
+      "encrypt_bytes_per_second": 3162735.9227104695,
+      "decrypt_bytes_per_second": 3357703.8820768814,
+      "independent_ciphertext_match": true,
+      "roundtrip": true
+    },
+    {
+      "mode": "gcm",
+      "bytes": 65536,
+      "encrypt_seconds": 0.033720599953085184,
+      "decrypt_seconds": 0.028344099991954863,
+      "encrypt_bytes_per_second": 1943500.4149148879,
+      "decrypt_bytes_per_second": 2312156.6752375844,
+      "independent_ciphertext_match": true,
+      "roundtrip": true
+    },
+    {
+      "mode": "ecb",
+      "bytes": 1048576,
+      "encrypt_seconds": 0.16730540001299232,
+      "decrypt_seconds": 0.16732250002678484,
+      "encrypt_bytes_per_second": 6267436.675197402,
+      "decrypt_bytes_per_second": 6266796.156118543,
+      "independent_ciphertext_match": true,
+      "roundtrip": true
+    },
+    {
+      "mode": "cbc",
+      "bytes": 1048576,
+      "encrypt_seconds": 0.4080845999997109,
+      "decrypt_seconds": 0.316282499989029,
+      "encrypt_bytes_per_second": 2569506.4209743342,
+      "decrypt_bytes_per_second": 3315314.6318129273,
+      "independent_ciphertext_match": true,
+      "roundtrip": true
+    },
+    {
+      "mode": "cfb",
+      "bytes": 1048576,
+      "encrypt_seconds": 0.30193139996845275,
+      "decrypt_seconds": 0.2931953999795951,
+      "encrypt_bytes_per_second": 3472894.836739605,
+      "decrypt_bytes_per_second": 3576372.6172817703,
+      "independent_ciphertext_match": true,
+      "roundtrip": true
+    },
+    {
+      "mode": "ofb",
+      "bytes": 1048576,
+      "encrypt_seconds": 0.2897544000297785,
+      "decrypt_seconds": 0.2870870999759063,
+      "encrypt_bytes_per_second": 3618844.0965598323,
+      "decrypt_bytes_per_second": 3652466.4469006145,
+      "independent_ciphertext_match": true,
+      "roundtrip": true
+    },
+    {
+      "mode": "ctr",
+      "bytes": 1048576,
+      "encrypt_seconds": 0.3084680999745615,
+      "decrypt_seconds": 0.30818459996953607,
+      "encrypt_bytes_per_second": 3399301.2570391335,
+      "decrypt_bytes_per_second": 3402428.285201958,
+      "independent_ciphertext_match": true,
+      "roundtrip": true
+    },
+    {
+      "mode": "gcm",
+      "bytes": 1048576,
+      "encrypt_seconds": 0.43622099998174235,
+      "decrypt_seconds": 0.4334785000537522,
+      "encrypt_bytes_per_second": 2403772.399870449,
+      "decrypt_bytes_per_second": 2418980.410493195,
+      "independent_ciphertext_match": true,
+      "roundtrip": true
+    }
+  ],
+  "hashes": [
+    {
+      "algorithm": "sha256",
+      "bytes": 4096,
+      "own_seconds": 0.008977900026366115,
+      "own_bytes_per_second": 456231.4113513127,
+      "external_seconds_including_startup": 0.029485700011719018,
+      "command": [
+        "C:\\Program Files\\Git\\usr\\bin\\sha256sum.exe",
+        "--binary",
+        "artifacts\\sprint8\\benchmark\\final\\input_4096.bin"
+      ],
+      "exit_code": 0,
+      "digest": "c8f5d0341d54d951a71b136e6e2afcb14d11ed8489a7ae126a8fee0df6ecf193",
+      "all_match": true,
+      "external_stdout": "\\c8f5d0341d54d951a71b136e6e2afcb14d11ed8489a7ae126a8fee0df6ecf193 *artifacts\\\\sprint8\\\\benchmark\\\\final\\\\input_4096.bin\n",
+      "external_stderr": "",
+      "escaped_filename_marker_normalized": true
+    },
+    {
+      "algorithm": "sha3-256",
+      "bytes": 4096,
+      "own_seconds": 0.008462099998723716,
+      "own_bytes_per_second": 484040.60465106455,
+      "external_seconds_including_startup": 0.06516840000404045,
+      "command": [
+        "artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\perl.exe",
+        "artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\sha3sum",
+        "-a",
+        "256",
+        "--binary",
+        "artifacts\\sprint8\\benchmark\\final\\input_4096.bin"
+      ],
+      "exit_code": 0,
+      "digest": "eeb3b4cee65cffa2a31365e3e7c38701109cbbf44ec146e098431e87ca70ec83",
+      "all_match": true,
+      "external_stdout": "\\eeb3b4cee65cffa2a31365e3e7c38701109cbbf44ec146e098431e87ca70ec83 *artifacts\\\\sprint8\\\\benchmark\\\\final\\\\input_4096.bin\r\n",
+      "external_stderr": "",
+      "escaped_filename_marker_normalized": true
+    },
+    {
+      "algorithm": "sha256",
+      "bytes": 65536,
+      "own_seconds": 0.13167949998751283,
+      "own_bytes_per_second": 497693.26285575796,
+      "external_seconds_including_startup": 0.03054299997165799,
+      "command": [
+        "C:\\Program Files\\Git\\usr\\bin\\sha256sum.exe",
+        "--binary",
+        "artifacts\\sprint8\\benchmark\\final\\input_65536.bin"
+      ],
+      "exit_code": 0,
+      "digest": "7daca2095d0438260fa849183dfc67faa459fdf4936e1bc91eec6b281b27e4c2",
+      "all_match": true,
+      "external_stdout": "\\7daca2095d0438260fa849183dfc67faa459fdf4936e1bc91eec6b281b27e4c2 *artifacts\\\\sprint8\\\\benchmark\\\\final\\\\input_65536.bin\n",
+      "external_stderr": "",
+      "escaped_filename_marker_normalized": true
+    },
+    {
+      "algorithm": "sha3-256",
+      "bytes": 65536,
+      "own_seconds": 0.10317779995966703,
+      "own_bytes_per_second": 635175.396506017,
+      "external_seconds_including_startup": 0.060241199971642345,
+      "command": [
+        "artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\perl.exe",
+        "artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\sha3sum",
+        "-a",
+        "256",
+        "--binary",
+        "artifacts\\sprint8\\benchmark\\final\\input_65536.bin"
+      ],
+      "exit_code": 0,
+      "digest": "bbf9ee3fe69e96f0399d3aeafbb073de5b3ad525c8b3a85b29a36ae5f9829e91",
+      "all_match": true,
+      "external_stdout": "\\bbf9ee3fe69e96f0399d3aeafbb073de5b3ad525c8b3a85b29a36ae5f9829e91 *artifacts\\\\sprint8\\\\benchmark\\\\final\\\\input_65536.bin\r\n",
+      "external_stderr": "",
+      "escaped_filename_marker_normalized": true
+    },
+    {
+      "algorithm": "sha256",
+      "bytes": 1048576,
+      "own_seconds": 2.025075800018385,
+      "own_bytes_per_second": 517795.92644901504,
+      "external_seconds_including_startup": 0.032324900035746396,
+      "command": [
+        "C:\\Program Files\\Git\\usr\\bin\\sha256sum.exe",
+        "--binary",
+        "artifacts\\sprint8\\benchmark\\final\\input_1048576.bin"
+      ],
+      "exit_code": 0,
+      "digest": "fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83",
+      "all_match": true,
+      "external_stdout": "\\fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83 *artifacts\\\\sprint8\\\\benchmark\\\\final\\\\input_1048576.bin\n",
+      "external_stderr": "",
+      "escaped_filename_marker_normalized": true
+    },
+    {
+      "algorithm": "sha3-256",
+      "bytes": 1048576,
+      "own_seconds": 1.656606999982614,
+      "own_bytes_per_second": 632966.0565306103,
+      "external_seconds_including_startup": 0.06229550001444295,
+      "command": [
+        "artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\perl.exe",
+        "artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\sha3sum",
+        "-a",
+        "256",
+        "--binary",
+        "artifacts\\sprint8\\benchmark\\final\\input_1048576.bin"
+      ],
+      "exit_code": 0,
+      "digest": "d968751128cfec8780ddfe859f11bdcd8b84e1f2175a1093fa9e776ad7fac6b1",
+      "all_match": true,
+      "external_stdout": "\\d968751128cfec8780ddfe859f11bdcd8b84e1f2175a1093fa9e776ad7fac6b1 *artifacts\\\\sprint8\\\\benchmark\\\\final\\\\input_1048576.bin\r\n",
+      "external_stderr": "",
+      "escaped_filename_marker_normalized": true
+    }
+  ],
+  "time_SLA": null,
+  "timing_scope": "Own operations in process; external hash timings include process startup. Memory is cumulative peak of this measurement process, not per-operation isolation.",
+  "pbkdf2_retained": [
+    {
+      "file": "verification\\sprint7_benchmark_final_20261130_10000.json",
+      "iterations": 10000,
+      "dklen": 32,
+      "seconds": 3.392501899972558,
+      "peak_working_set_bytes": 23257088,
+      "scope": "Actual preserved S7 run; not rerun or extrapolated in S8"
+    },
+    {
+      "file": "verification\\sprint7_benchmark_final_20261130_100000.json",
+      "iterations": 100000,
+      "dklen": 32,
+      "seconds": 37.100723000010476,
+      "peak_working_set_bytes": 23461888,
+      "scope": "Actual preserved S7 run; not rerun or extrapolated in S8"
+    },
+    {
+      "file": "verification\\sprint7_benchmark_final_20261130_1000000.json",
+      "iterations": 1000000,
+      "dklen": 32,
+      "seconds": 353.1365955999936,
+      "peak_working_set_bytes": 23199744,
+      "scope": "Actual preserved S7 run; not rerun or extrapolated in S8"
+    }
+  ],
+  "peak_working_set_bytes": 36171776,
+  "working_set_bytes": 35188736,
+  "peak_pagefile_bytes": 24604672,
+  "finished_utc": "2026-11-30T10:55:15.416188+00:00"
+}

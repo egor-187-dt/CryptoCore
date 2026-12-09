@@ -1,9 +1,15 @@
 # Preserve original requirements byte-for-byte, including their existing endings.
 requirements/** -text
+# Evidence/document fingerprints refer to exact publication bytes, not checkout filters.
+verification/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+*.md -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/.coveragerc -text
 *.py text eol=lf
 *.toml text eol=lf
 # Preserve authoritative NIST response-file checksums.
 *.rsp -text
+# Keep authoritative JSON/vector fingerprints identical in index and checkout.
+tests/vectors/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 # Preserve the exact generated kernels used by the recorded large-file runs.
 src/cryptocore/hash/_keccak.py -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 src/cryptocore/hash/_sha256.py -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

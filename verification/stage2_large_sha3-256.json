@@ -15,7 +15,7 @@
   "over_limit_allocation_bytes": 201326592,
   "over_limit_allocation_denied": true,
   "process_memory_limit_bytes": 100663296,
-  "input_path": "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\large\\large_input.bin",
+  "input_path": "artifacts\\sprint4_completion_20261112\\large\\large_input.bin",
   "input_bytes": 1000000001,
   "size_definition": "GB = 1000000000 bytes; m4 requires strictly more than 1 GB",
   "peak_working_set_bytes": 23805952,
@@ -35,18 +35,18 @@
     "flags": 8448
   },
   "command": [
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\.venv\\Scripts\\python.exe",
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\tools\\verify_large_files.py",
+    ".venv\\Scripts\\python.exe",
+    "tools\\verify_large_files.py",
     "--worker",
     "sha3-256",
     "--memory-limit",
     "100663296",
     "--result",
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\large\\large_sha3-256_worker.json",
+    "artifacts\\sprint4_completion_20261112\\large\\large_sha3-256_worker.json",
     "--work-dir",
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\large",
+    "artifacts\\sprint4_completion_20261112\\large",
     "--metadata",
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\verification\\sprint4_minimal_input.json"
+    "verification\\sprint4_minimal_input.json"
   ],
   "exit_code": 0
 }

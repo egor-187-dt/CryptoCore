@@ -13,6 +13,12 @@ class CipherContext(Protocol):
     def finalize(self) -> bytes: ...
 
 
+def _write(stream, data: bytes) -> None:
+    """Reject a short write before publishing an incomplete cipher file."""
+    if stream.write(data) != len(data):
+        raise OSError("Incomplete cipher output write")
+
+
 def transform_file(
     input_path: str | Path,
     output_path: str | Path,
@@ -49,10 +55,10 @@ def transform_file(
                 suffix=".tmp", delete=False,
             ) as outgoing:
                 temporary = Path(outgoing.name)
-                outgoing.write(output_prefix)
+                _write(outgoing, output_prefix)
                 while chunk := incoming.read(chunk_size):
-                    outgoing.write(context.update(chunk))
-                outgoing.write(context.finalize())
+                    _write(outgoing, context.update(chunk))
+                _write(outgoing, context.finalize())
                 outgoing.flush()
                 os.fsync(outgoing.fileno())
         os.replace(temporary, destination)

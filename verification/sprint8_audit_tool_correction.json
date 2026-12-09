@@ -1,0 +1,11 @@
+{
+  "status": "PASSED",
+  "manifest_changes": {
+    "tools/audit_final.py": {
+      "recorded": "9839940215ef1a51b0697e4e1526b7b8791aeb61c00b52d0f2d64992c362e637",
+      "current": "4cbc01901609e173afe9b018fcf17a9b0b4cdf150644b32787578803cee323da"
+    }
+  },
+  "runtime_and_test_sources_unchanged": true,
+  "reason": "Correct AST absolute/relative import classification; final regression report unchanged. Reporting tool not invoked by the regression. Current tools manifest records this sole correction."
+}

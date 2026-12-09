@@ -1,0 +1,71 @@
+{
+  "started_utc": "2026-12-09T08:38:28.763172+00:00",
+  "status": "FAILED",
+  "commands": [
+    {
+      "command": [
+        "git",
+        "-c",
+        "core.autocrlf=false",
+        "checkout-index",
+        "--all",
+        "--prefix=artifacts/release_v1/resume_20261209/export_a/"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        ".venv\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "wheel",
+        "--no-index",
+        "--no-build-isolation",
+        "--no-deps",
+        "artifacts\\release_v1\\resume_20261209\\export_a",
+        "--wheel-dir",
+        "artifacts\\release_v1\\resume_20261209\\wheels_a"
+      ],
+      "cwd": "artifacts\\release_v1\\resume_20261209",
+      "exit_code": 0,
+      "stdout": "Processing <USER_PROFILE>\\pycharmprojects\\cryptocore\\artifacts\\release_v1\\resume_20261209\\export_a\r\n  Preparing metadata (pyproject.toml): started\r\n  Preparing metadata (pyproject.toml): finished with status 'done'\r\nBuilding wheels for collected packages: cryptocore\r\n  Building wheel for cryptocore (pyproject.toml): started\r\n  Building wheel for cryptocore (pyproject.toml): finished with status 'done'\r\n  Created wheel for cryptocore: filename=cryptocore-1.0.0-py3-none-any.whl size=43630 sha256=7bcadec1021ce80db4f90a0ad6fe746d7e4b482252aad02f7f63630d5fd2fc23\r\n  Stored in directory: <USER_PROFILE>\\AppData\\Local\\Temp\\pip-ephem-wheel-cache-btedrmd6\\wheels\\65\\04\\13\\1b821a0b1266f3cb0f21b2571fce2308834d77bc44efed8cc1\r\nSuccessfully built cryptocore\r\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "-c",
+        "core.autocrlf=false",
+        "checkout-index",
+        "--all",
+        "--prefix=artifacts/release_v1/resume_20261209/export_b/"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        ".venv\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "wheel",
+        "--no-index",
+        "--no-build-isolation",
+        "--no-deps",
+        "artifacts\\release_v1\\resume_20261209\\export_b",
+        "--wheel-dir",
+        "artifacts\\release_v1\\resume_20261209\\wheels_b"
+      ],
+      "cwd": "artifacts\\release_v1\\resume_20261209",
+      "exit_code": 0,
+      "stdout": "Processing <USER_PROFILE>\\pycharmprojects\\cryptocore\\artifacts\\release_v1\\resume_20261209\\export_b\r\n  Preparing metadata (pyproject.toml): started\r\n  Preparing metadata (pyproject.toml): finished with status 'done'\r\nBuilding wheels for collected packages: cryptocore\r\n  Building wheel for cryptocore (pyproject.toml): started\r\n  Building wheel for cryptocore (pyproject.toml): finished with status 'done'\r\n  Created wheel for cryptocore: filename=cryptocore-1.0.0-py3-none-any.whl size=43630 sha256=7bcadec1021ce80db4f90a0ad6fe746d7e4b482252aad02f7f63630d5fd2fc23\r\n  Stored in directory: <USER_PROFILE>\\AppData\\Local\\Temp\\pip-ephem-wheel-cache-_sluve07\\wheels\\1b\\c5\\d7\\cb66d592485eae9a0b1309f838fe5bb69c80bdf3e44438b0be\r\nSuccessfully built cryptocore\r\n",
+      "stderr": ""
+    }
+  ],
+  "finished_utc": "2026-12-09T08:38:35.420586+00:00"
+}

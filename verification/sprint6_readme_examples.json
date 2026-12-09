@@ -4,7 +4,7 @@
   "commands": [
     {
       "command": [
-        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\.venv\\Scripts\\cryptocore.exe",
+        ".venv\\Scripts\\cryptocore.exe",
         "--algorithm",
         "aes",
         "--mode",
@@ -25,7 +25,7 @@
     },
     {
       "command": [
-        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\.venv\\Scripts\\cryptocore.exe",
+        ".venv\\Scripts\\cryptocore.exe",
         "--algorithm",
         "aes",
         "--mode",
@@ -46,7 +46,7 @@
     },
     {
       "command": [
-        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\.venv\\Scripts\\cryptocore.exe",
+        ".venv\\Scripts\\cryptocore.exe",
         "--algorithm",
         "aes",
         "--mode",
@@ -68,5 +68,5 @@
       "stderr": "cryptocore: error: Authentication failed\r\n"
     }
   ],
-  "cwd": "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint6\\readme_examples"
+  "cwd": "artifacts\\sprint6\\readme_examples"
 }

@@ -1,0 +1,401 @@
+{
+  "timestamp_utc": "2026-11-30T11:19:15.840113+00:00",
+  "status": "PASSED_WITH_DOCUMENTED_LIMITATIONS",
+  "findings": [
+    {
+      "id": "S8-IO-01",
+      "state": "FIXED",
+      "before": "verification/sprint8_short_write_before.json",
+      "after": "verification/sprint8_io_fix.json",
+      "description": "Ignored short writes could publish a truncated AES output. Header/body/final writes now checked before atomic publication.",
+      "final_test": "tests.integration.test_s8_security.FinalIOTests.test_short_header_body_and_final_writes_preserve_output"
+    },
+    {
+      "id": "S8-CLI-01",
+      "state": "FIXED",
+      "before": "verification/sprint8_parser_before.json",
+      "after": "verification/sprint8_parser_fix.json",
+      "description": "Argument parser could echo a secret supplied as an invalid/unknown argument. Diagnostic sanitization retains argument names but removes values.",
+      "final_test": "tests.integration.test_s8_security.FinalIOTests.test_invalid_parser_arguments_do_not_echo_secret_key_values"
+    }
+  ],
+  "runtime_imports": [
+    {
+      "file": "src/cryptocore/aead/encrypt_then_mac.py",
+      "module": "mac"
+    },
+    {
+      "file": "src/cryptocore/aead/encrypt_then_mac.py",
+      "module": "modes"
+    },
+    {
+      "file": "src/cryptocore/aead/encrypt_then_mac.py",
+      "module": ""
+    },
+    {
+      "file": "src/cryptocore/aead/file_io.py",
+      "module": "os"
+    },
+    {
+      "file": "src/cryptocore/aead/file_io.py",
+      "module": "pathlib"
+    },
+    {
+      "file": "src/cryptocore/aead/file_io.py",
+      "module": "tempfile"
+    },
+    {
+      "file": "src/cryptocore/aead/file_io.py",
+      "module": ""
+    },
+    {
+      "file": "src/cryptocore/aead/file_io.py",
+      "module": "modes.gcm"
+    },
+    {
+      "file": "src/cryptocore/aes.py",
+      "module": "Crypto.Cipher"
+    },
+    {
+      "file": "src/cryptocore/cli.py",
+      "module": "argparse"
+    },
+    {
+      "file": "src/cryptocore/cli.py",
+      "module": "re"
+    },
+    {
+      "file": "src/cryptocore/cli.py",
+      "module": "sys"
+    },
+    {
+      "file": "src/cryptocore/cli.py",
+      "module": "file_io"
+    },
+    {
+      "file": "src/cryptocore/cli.py",
+      "module": "modes"
+    },
+    {
+      "file": "src/cryptocore/cli.py",
+      "module": ""
+    },
+    {
+      "file": "src/cryptocore/cli.py",
+      "module": "dgst"
+    },
+    {
+      "file": "src/cryptocore/cli.py",
+      "module": "derive"
+    },
+    {
+      "file": "src/cryptocore/cli.py",
+      "module": "aead.file_io"
+    },
+    {
+      "file": "src/cryptocore/csprng.py",
+      "module": "os"
+    },
+    {
+      "file": "src/cryptocore/derive.py",
+      "module": "argparse"
+    },
+    {
+      "file": "src/cryptocore/derive.py",
+      "module": "sys"
+    },
+    {
+      "file": "src/cryptocore/derive.py",
+      "module": ""
+    },
+    {
+      "file": "src/cryptocore/derive.py",
+      "module": "cli"
+    },
+    {
+      "file": "src/cryptocore/derive.py",
+      "module": "digest_io"
+    },
+    {
+      "file": "src/cryptocore/derive.py",
+      "module": "kdf"
+    },
+    {
+      "file": "src/cryptocore/derive.py",
+      "module": "kdf._common"
+    },
+    {
+      "file": "src/cryptocore/derive.py",
+      "module": "kdf_io"
+    },
+    {
+      "file": "src/cryptocore/dgst.py",
+      "module": "argparse"
+    },
+    {
+      "file": "src/cryptocore/dgst.py",
+      "module": "re"
+    },
+    {
+      "file": "src/cryptocore/dgst.py",
+      "module": "sys"
+    },
+    {
+      "file": "src/cryptocore/dgst.py",
+      "module": "digest_io"
+    },
+    {
+      "file": "src/cryptocore/dgst.py",
+      "module": "hash.sha256"
+    },
+    {
+      "file": "src/cryptocore/dgst.py",
+      "module": "hash.sha3_256"
+    },
+    {
+      "file": "src/cryptocore/dgst.py",
+      "module": "mac"
+    },
+    {
+      "file": "src/cryptocore/dgst.py",
+      "module": "mac_io"
+    },
+    {
+      "file": "src/cryptocore/dgst.py",
+      "module": "cli"
+    },
+    {
+      "file": "src/cryptocore/digest_io.py",
+      "module": "contextlib"
+    },
+    {
+      "file": "src/cryptocore/digest_io.py",
+      "module": "os"
+    },
+    {
+      "file": "src/cryptocore/digest_io.py",
+      "module": "pathlib"
+    },
+    {
+      "file": "src/cryptocore/digest_io.py",
+      "module": "sys"
+    },
+    {
+      "file": "src/cryptocore/digest_io.py",
+      "module": "tempfile"
+    },
+    {
+      "file": "src/cryptocore/file_io.py",
+      "module": "os"
+    },
+    {
+      "file": "src/cryptocore/file_io.py",
+      "module": "pathlib"
+    },
+    {
+      "file": "src/cryptocore/file_io.py",
+      "module": "tempfile"
+    },
+    {
+      "file": "src/cryptocore/file_io.py",
+      "module": "typing"
+    },
+    {
+      "file": "src/cryptocore/hash/__init__.py",
+      "module": "sha256"
+    },
+    {
+      "file": "src/cryptocore/hash/__init__.py",
+      "module": "sha3_256"
+    },
+    {
+      "file": "src/cryptocore/hash/sha256.py",
+      "module": "struct"
+    },
+    {
+      "file": "src/cryptocore/hash/sha256.py",
+      "module": "_sha256"
+    },
+    {
+      "file": "src/cryptocore/hash/sha3_256.py",
+      "module": "struct"
+    },
+    {
+      "file": "src/cryptocore/hash/sha3_256.py",
+      "module": "_keccak"
+    },
+    {
+      "file": "src/cryptocore/kdf/__init__.py",
+      "module": "pbkdf2"
+    },
+    {
+      "file": "src/cryptocore/kdf/__init__.py",
+      "module": "hierarchy"
+    },
+    {
+      "file": "src/cryptocore/kdf/hierarchy.py",
+      "module": "mac"
+    },
+    {
+      "file": "src/cryptocore/kdf/hierarchy.py",
+      "module": "_common"
+    },
+    {
+      "file": "src/cryptocore/kdf/pbkdf2.py",
+      "module": "mac"
+    },
+    {
+      "file": "src/cryptocore/kdf/pbkdf2.py",
+      "module": "_common"
+    },
+    {
+      "file": "src/cryptocore/kdf_io.py",
+      "module": "os"
+    },
+    {
+      "file": "src/cryptocore/kdf_io.py",
+      "module": "pathlib"
+    },
+    {
+      "file": "src/cryptocore/kdf_io.py",
+      "module": "tempfile"
+    },
+    {
+      "file": "src/cryptocore/mac/__init__.py",
+      "module": "hmac"
+    },
+    {
+      "file": "src/cryptocore/mac/hmac.py",
+      "module": "hmac"
+    },
+    {
+      "file": "src/cryptocore/mac/hmac.py",
+      "module": "hash.sha256"
+    },
+    {
+      "file": "src/cryptocore/mac_io.py",
+      "module": "pathlib"
+    },
+    {
+      "file": "src/cryptocore/mac_io.py",
+      "module": "re"
+    },
+    {
+      "file": "src/cryptocore/modes/__init__.py",
+      "module": "ecb"
+    },
+    {
+      "file": "src/cryptocore/modes/__init__.py",
+      "module": "cbc"
+    },
+    {
+      "file": "src/cryptocore/modes/__init__.py",
+      "module": "cfb"
+    },
+    {
+      "file": "src/cryptocore/modes/__init__.py",
+      "module": "ofb"
+    },
+    {
+      "file": "src/cryptocore/modes/__init__.py",
+      "module": "ctr"
+    },
+    {
+      "file": "src/cryptocore/modes/_padded.py",
+      "module": "aes"
+    },
+    {
+      "file": "src/cryptocore/modes/_padded.py",
+      "module": "padding"
+    },
+    {
+      "file": "src/cryptocore/modes/_stream.py",
+      "module": "aes"
+    },
+    {
+      "file": "src/cryptocore/modes/_stream.py",
+      "module": "_common"
+    },
+    {
+      "file": "src/cryptocore/modes/cbc.py",
+      "module": "_common"
+    },
+    {
+      "file": "src/cryptocore/modes/cbc.py",
+      "module": "_padded"
+    },
+    {
+      "file": "src/cryptocore/modes/cfb.py",
+      "module": "_stream"
+    },
+    {
+      "file": "src/cryptocore/modes/ctr.py",
+      "module": "_stream"
+    },
+    {
+      "file": "src/cryptocore/modes/ecb.py",
+      "module": "_padded"
+    },
+    {
+      "file": "src/cryptocore/modes/gcm.py",
+      "module": "hmac"
+    },
+    {
+      "file": "src/cryptocore/modes/gcm.py",
+      "module": "tempfile"
+    },
+    {
+      "file": "src/cryptocore/modes/gcm.py",
+      "module": "aes"
+    },
+    {
+      "file": "src/cryptocore/modes/gcm.py",
+      "module": "aead"
+    },
+    {
+      "file": "src/cryptocore/modes/ofb.py",
+      "module": "_stream"
+    }
+  ],
+  "forbidden_ready_crypto_imports": [],
+  "reviewed": [
+    "key and IV/nonce sizes; GCM inc32/block limits; PKCS#7; compare_digest in HMAC/GCM/EtM; authentication before plaintext; immutable ciphertext snapshot; atomic file publication; failure cleanup; counter guards; UTF8/strict hex; no hard-coded runtime secret; no fallback RNG"
+  ],
+  "retained_heavy_evidence": [
+    {
+      "file": "verification/nist_sts_results.json",
+      "sha256": "91861502540ac3bb8831012e75f083e658a239188a6d6d2196d06e70826db58b",
+      "scope": "Historical real run, evidence and unchanged computation dependencies revalidated; not rerun in Sprint 8"
+    },
+    {
+      "file": "verification/stage2_large_sha256.json",
+      "sha256": "f7d24f227cd396dab56a9d5eb61e04f71c73a7fed998c59c18b1c60aa6ea2f61",
+      "scope": "Historical real run, evidence and unchanged computation dependencies revalidated; not rerun in Sprint 8"
+    },
+    {
+      "file": "verification/stage2_large_sha3-256.json",
+      "sha256": "baa90064c89eb8841c45972795903a5c918d98af71591c5957aa3321371e69cf",
+      "scope": "Historical real run, evidence and unchanged computation dependencies revalidated; not rerun in Sprint 8"
+    },
+    {
+      "file": "verification/sprint5_memory.json",
+      "sha256": "e681c07f1cbb691f6af5130378055cf3992688026f24691709ef7b0d2f7130e5",
+      "scope": "Historical real run, evidence and unchanged computation dependencies revalidated; not rerun in Sprint 8"
+    },
+    {
+      "file": "verification/sprint6_memory_full.json",
+      "sha256": "bcf58b1fbec7e13f56d570a9d3d2f0d8d3b0ac9e153fb903a2521ef7bb3c9e5f",
+      "scope": "Historical real run, evidence and unchanged computation dependencies revalidated; not rerun in Sprint 8"
+    }
+  ],
+  "limitations": [
+    "Educational internal review, not certification or independent professional audit",
+    "No proof of whole-Python constant time or guaranteed immutable secret erasure",
+    "CLI argv/history and mandated key stdout expose secrets",
+    "GCM random nonce collisions are possible; no persistent nonce ledger or replay protection",
+    "EtM with valid Km but wrong Ke is not key committing; accepted C18 differs from literal C||AAD",
+    "One-shot convenience APIs retain complete data; streaming APIs required for bounded input memory",
+    "Privileged OS actors, crash/power-loss guarantees, disk erasure and cross-platform execution not established",
+    "RFC7914 replaces incompatible RFC6070 under accepted C19; C25 is line/branch rather than all paths"
+  ]
+}

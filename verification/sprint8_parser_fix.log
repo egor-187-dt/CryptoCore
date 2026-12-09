@@ -1,0 +1,20 @@
+test_api_fenced_python_examples_actually_execute (tests.integration.test_s8_documentation.FinalDocumentationTests.test_api_fenced_python_examples_actually_execute) ... ok
+test_documented_demo_uses_real_installed_cli (tests.integration.test_s8_documentation.FinalDocumentationTests.test_documented_demo_uses_real_installed_cli) ... ok
+test_original_requirements_prior_151_ids_and_68_results_preserved (tests.integration.test_s8_documentation.FinalDocumentationTests.test_original_requirements_prior_151_ids_and_68_results_preserved) ... ok
+test_required_documents_and_actual_public_inventory (tests.integration.test_s8_documentation.FinalDocumentationTests.test_required_documents_and_actual_public_inventory) ... ok
+test_file_metadata_is_validated_before_source_open (tests.integration.test_s8_security.FinalIOTests.test_file_metadata_is_validated_before_source_open) ... ok
+test_invalid_parser_arguments_do_not_echo_secret_key_values (tests.integration.test_s8_security.FinalIOTests.test_invalid_parser_arguments_do_not_echo_secret_key_values) ... ok
+test_short_header_body_and_final_writes_preserve_output (tests.integration.test_s8_security.FinalIOTests.test_short_header_body_and_final_writes_preserve_output) ... ok
+test_derived_keys_with_etm_and_wrong_authentication_context (tests.integration.test_s8_security.FinalIntegrationTests.test_derived_keys_with_etm_and_wrong_authentication_context) ... ok
+test_password_hierarchy_all_modes_hashes_hmac_and_tamper (tests.integration.test_s8_security.FinalIntegrationTests.test_password_hierarchy_all_modes_hashes_hmac_and_tamper) ... ok
+test_authenticated_malformed_ecb_returns_authentication_error (tests.unit.test_s8_boundaries.FinalBoundaryTests.test_authenticated_malformed_ecb_returns_authentication_error) ... ok
+test_derive_unencodable_password_has_no_secret_diagnostic (tests.unit.test_s8_boundaries.FinalBoundaryTests.test_derive_unencodable_password_has_no_secret_diagnostic) ... ok
+test_etm_invalid_types_modes_and_length_bounds (tests.unit.test_s8_boundaries.FinalBoundaryTests.test_etm_invalid_types_modes_and_length_bounds) ... ok
+test_gcm_aad_error_closes_snapshot_and_counter_guard_fails_closed (tests.unit.test_s8_boundaries.FinalBoundaryTests.test_gcm_aad_error_closes_snapshot_and_counter_guard_fails_closed) ... ok
+test_gcm_file_nonce_validation_precedes_io (tests.unit.test_s8_boundaries.FinalBoundaryTests.test_gcm_file_nonce_validation_precedes_io) ... ok
+test_invalid_field_elements_and_unequal_xor_operands (tests.unit.test_s8_boundaries.FinalBoundaryTests.test_invalid_field_elements_and_unequal_xor_operands) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 12.721s
+
+OK

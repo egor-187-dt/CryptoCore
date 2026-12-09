@@ -1,0 +1,1251 @@
+{
+  "timestamp_utc": "2026-12-09T09:07:01.597412+00:00",
+  "status": "READY_LOCAL_PUBLICATION_REQUIRES_PERMISSION_AND_REMOTE_CHECK",
+  "requirements": {
+    "Must": {
+      "total": 172,
+      "passed": 172
+    },
+    "Should": {
+      "total": 20,
+      "passed": 20
+    },
+    "Could": {
+      "total": 7,
+      "passed": 1
+    }
+  },
+  "regression": {
+    "tests_run": 168,
+    "passed": 168,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "elapsed_seconds": 419.1460631999653
+  },
+  "coverage": {
+    "covered_lines": 1237,
+    "num_statements": 1239,
+    "percent_covered": 99.74858579509743,
+    "percent_covered_display": "99.7486",
+    "missing_lines": 2,
+    "excluded_lines": 0,
+    "percent_statements_covered": 99.83857949959645,
+    "percent_statements_covered_display": "99.8386",
+    "num_branches": 352,
+    "num_partial_branches": 2,
+    "covered_branches": 350,
+    "missing_branches": 2,
+    "percent_branches_covered": 99.43181818181819,
+    "percent_branches_covered_display": "99.4318"
+  },
+  "runtime_modules": 35,
+  "code_source_manifest_all_match": true,
+  "prior_68_sha256_unchanged": true,
+  "originals_336_preserved": true,
+  "staged_diff_review": [
+    {
+      "path": ".coveragerc",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": ".gitattributes",
+      "review": "reviewed code/config/document update"
+    },
+    {
+      "path": ".gitignore",
+      "review": "unchanged"
+    },
+    {
+      "path": "ARCHITECTURE.md",
+      "review": "reviewed code/config/document update"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "DEMO_GUIDE.md",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "ENCRYPT_THEN_MAC.md",
+      "review": "unchanged"
+    },
+    {
+      "path": "FINAL_ACCEPTANCE_REPORT.md",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "FINAL_TEST_REPORT.md",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "GCM.md",
+      "review": "unchanged"
+    },
+    {
+      "path": "IMPLEMENTATION_PLAN.md",
+      "review": "reviewed code/config/document update"
+    },
+    {
+      "path": "KDF.md",
+      "review": "unchanged"
+    },
+    {
+      "path": "NIST_STS_REPORT.md",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "PRIVACY_PROVENANCE.md",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "PROGRESS_CHECKPOINT.md",
+      "review": "reviewed code/config/document update"
+    },
+    {
+      "path": "README.md",
+      "review": "reviewed code/config/document update"
+    },
+    {
+      "path": "RELEASE_NOTES_v1.0.0.md",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "RELEASE_PREPARATION.md",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "RELEASE_V1_FILES.md",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "RELEASE_V1_REPORT.md",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "REQUIREMENTS_CONFLICTS.md",
+      "review": "reviewed code/config/document update"
+    },
+    {
+      "path": "REQUIREMENTS_MATRIX.md",
+      "review": "reviewed code/config/document update"
+    },
+    {
+      "path": "SECURITY.md",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "SPRINT1_REPORT.md",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "SPRINT2_REPORT.md",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "SPRINT3_REPORT.md",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "SPRINT4_REPORT.md",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "SPRINT5_REPORT.md",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "SPRINT6_CONTRACTS.md",
+      "review": "unchanged"
+    },
+    {
+      "path": "SPRINT6_REPORT.md",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "SPRINT7_CONTRACTS.md",
+      "review": "unchanged"
+    },
+    {
+      "path": "SPRINT7_REPORT.md",
+      "review": "unchanged"
+    },
+    {
+      "path": "SPRINT8_CONTRACTS.md",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "SPRINT8_PLAN.md",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "SPRINT8_REPORT.md",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "STAGE1_AUDIT.md",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "STAGE2_PROGRESS.md",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "STAGE3_PROGRESS.md",
+      "review": "reviewed code/config/document update"
+    },
+    {
+      "path": "TESTING.md",
+      "review": "reviewed code/config/document update"
+    },
+    {
+      "path": "docs/API.md",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "docs/DEVELOPMENT.md",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "docs/USERGUIDE.md",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "docs/examples/demo.py",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "pyproject.toml",
+      "review": "reviewed code/config/document update"
+    },
+    {
+      "path": "requirements-dev.txt",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "requirements/sprints/m1.md",
+      "review": "unchanged"
+    },
+    {
+      "path": "requirements/sprints/m2.md",
+      "review": "unchanged"
+    },
+    {
+      "path": "requirements/sprints/m3.md",
+      "review": "unchanged"
+    },
+    {
+      "path": "requirements/sprints/m4.md",
+      "review": "unchanged"
+    },
+    {
+      "path": "requirements/sprints/m5.md",
+      "review": "unchanged"
+    },
+    {
+      "path": "requirements/sprints/m6.md",
+      "review": "unchanged"
+    },
+    {
+      "path": "requirements/sprints/m7.md",
+      "review": "unchanged"
+    },
+    {
+      "path": "requirements/sprints/m8.md",
+      "review": "unchanged"
+    },
+    {
+      "path": "requirements/syllabus_scientific_ru.md",
+      "review": "unchanged"
+    },
+    {
+      "path": "src/cryptocore/__init__.py",
+      "review": "reviewed code/config/document update"
+    },
+    {
+      "path": "src/cryptocore/aead/__init__.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "src/cryptocore/aead/encrypt_then_mac.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "src/cryptocore/aead/file_io.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "src/cryptocore/aes.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "src/cryptocore/cli.py",
+      "review": "reviewed code/config/document update"
+    },
+    {
+      "path": "src/cryptocore/csprng.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "src/cryptocore/derive.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "src/cryptocore/dgst.py",
+      "review": "reviewed code/config/document update"
+    },
+    {
+      "path": "src/cryptocore/digest_io.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "src/cryptocore/file_io.py",
+      "review": "reviewed code/config/document update"
+    },
+    {
+      "path": "src/cryptocore/hash/__init__.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "src/cryptocore/hash/_keccak.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "src/cryptocore/hash/_sha256.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "src/cryptocore/hash/sha256.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "src/cryptocore/hash/sha3_256.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "src/cryptocore/kdf/__init__.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "src/cryptocore/kdf/_common.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "src/cryptocore/kdf/hierarchy.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "src/cryptocore/kdf/pbkdf2.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "src/cryptocore/kdf_io.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "src/cryptocore/mac/__init__.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "src/cryptocore/mac/hmac.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "src/cryptocore/mac_io.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "src/cryptocore/modes/__init__.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "src/cryptocore/modes/_common.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "src/cryptocore/modes/_padded.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "src/cryptocore/modes/_stream.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "src/cryptocore/modes/cbc.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "src/cryptocore/modes/cfb.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "src/cryptocore/modes/ctr.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "src/cryptocore/modes/ecb.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "src/cryptocore/modes/gcm.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "src/cryptocore/modes/ofb.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "src/cryptocore/padding.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "tests/__init__.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "tests/evidence.py",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "tests/integration/__init__.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "tests/integration/test_s1_cli_io.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "tests/integration/test_s2_io_openssl.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "tests/integration/test_s3_keys.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "tests/integration/test_s4_dgst.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "tests/integration/test_s4_evidence.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "tests/integration/test_s5_evidence.py",
+      "review": "reviewed code/config/document update"
+    },
+    {
+      "path": "tests/integration/test_s5_hmac_cli.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "tests/integration/test_s6_cli_io.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "tests/integration/test_s6_evidence.py",
+      "review": "reviewed code/config/document update"
+    },
+    {
+      "path": "tests/integration/test_s7_derive.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "tests/integration/test_s7_evidence.py",
+      "review": "reviewed code/config/document update"
+    },
+    {
+      "path": "tests/integration/test_s7_openssl.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "tests/integration/test_s8_documentation.py",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "tests/integration/test_s8_security.py",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "tests/integration/test_stage1_audit.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "tests/openssl_evp.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "tests/run_tests.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "tests/support.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "tests/unit/__init__.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_release.py",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "tests/unit/test_s1_core.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_s2_modes.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_s3_csprng.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_s4_sha256.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_s4_sha3.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_s5_hmac.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_s6_etm.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_s6_gcm.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_s7_kdf.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_s8_boundaries.py",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "tests/vectors/nist/SHA256LongMsg.rsp",
+      "review": "unchanged"
+    },
+    {
+      "path": "tests/vectors/nist/SHA256Monte.rsp",
+      "review": "unchanged"
+    },
+    {
+      "path": "tests/vectors/nist/SHA256ShortMsg.rsp",
+      "review": "unchanged"
+    },
+    {
+      "path": "tests/vectors/nist/SHA3_256LongMsg.rsp",
+      "review": "unchanged"
+    },
+    {
+      "path": "tests/vectors/nist/SHA3_256Monte.rsp",
+      "review": "unchanged"
+    },
+    {
+      "path": "tests/vectors/nist/SHA3_256ShortMsg.rsp",
+      "review": "unchanged"
+    },
+    {
+      "path": "tests/vectors/nist/SOURCES.json",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "tests/vectors/nist_gcm.json",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "tests/vectors/nist_gcm_sources.json",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "tests/vectors/rfc4231_hmac_sha256.json",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "tests/vectors/rfc7914_pbkdf2_sha256.json",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "tests/vectors/sp800_38a_aes128.json",
+      "review": "unchanged"
+    },
+    {
+      "path": "tools/audit_final.py",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "tools/audit_release.py",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "tools/audit_sprint4.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "tools/audit_sprint5.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "tools/audit_sprint6.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "tools/audit_sprint7.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "tools/audit_stage1_environment.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "tools/benchmark_final.py",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "tools/benchmark_gcm.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "tools/benchmark_hashes.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "tools/benchmark_kdf.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "tools/benchmark_kdf_lengths.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "tools/bootstrap_sha3sum.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "tools/generate_hash_kernels.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "tools/prepare_gcm_vectors.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "tools/prepare_hmac_vectors.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "tools/prepare_kdf_vectors.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "tools/prepare_nist_data.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "tools/publish_evidence.py",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "tools/run_coverage_sprint8.py",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "tools/verify_gcm_memory.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "tools/verify_hash_commands.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "tools/verify_hmac_memory.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "tools/verify_large_files.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "tools/verify_release_index.py",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "tools/verify_sprint6_wheel.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "tools/verify_sprint7_wheel.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "tools/verify_sprint8_wheel.py",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "tools/verify_stage2_wheel.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "tools/windows_limits.py",
+      "review": "unchanged"
+    },
+    {
+      "path": "verification/README.md",
+      "review": "unchanged"
+    },
+    {
+      "path": "verification/RELEASE_V1_GUIDE.md",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/nist_data.json",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "verification/nist_sts_protocol.json",
+      "review": "unchanged"
+    },
+    {
+      "path": "verification/release_v1_acceptance.json",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/release_v1_coverage_detail.json",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/release_v1_coverage_resume_20261209.json",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/release_v1_index_before_20261209.json",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/release_v1_index_resume_20261209.json",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/release_v1_publication_manifest.json",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/release_v1_publish_audit.json",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/release_v1_readme_fix_20261209.json",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/release_v1_repro_20261209.json",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/release_v1_repro_20261209b.json",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/release_v1_requirements.json",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/release_v1_requirements_resume_20261209.json",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/release_v1_resume_acceptance_20261209.json",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/sprint1.json",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "verification/sprint4_completion_protocol.json",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "verification/sprint4_final_packaging.json",
+      "review": "historical JSON: only path strings changed"
+    },
+    {
+      "path": "verification/sprint4_final_packaging.log",
+      "review": "reviewed code/config/document update"
+    },
+    {
+      "path": "verification/sprint4_final_wheel_tests.json",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "verification/sprint4_final_wheel_tests.log",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "verification/sprint4_minimal_input.json",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "verification/sprint4_requirements.json",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "verification/sprint4_resume_20261116.json",
+      "review": "historical JSON: only path strings changed"
+    },
+    {
+      "path": "verification/sprint4_resume_sha256_20mib.json",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "verification/sprint4_resume_sha3_20mib.json",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "verification/sprint4_sha256_large_execution_resume2.json",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "verification/sprint4_sha3_large_execution.json",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "verification/sprint4_sha3sum_toolchain.json",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "verification/sprint4_system_compatibility_final.json",
+      "review": "historical JSON: only path strings changed"
+    },
+    {
+      "path": "verification/sprint5_final_review.json",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "verification/sprint5_functional.json",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "verification/sprint5_functional.log",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "verification/sprint5_memory.json",
+      "review": "historical JSON: only path strings changed"
+    },
+    {
+      "path": "verification/sprint5_memory_pilot.json",
+      "review": "historical JSON: only path strings changed"
+    },
+    {
+      "path": "verification/sprint5_memory_protocol.json",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "verification/sprint5_packaging.json",
+      "review": "historical JSON: only path strings changed"
+    },
+    {
+      "path": "verification/sprint5_packaging.log",
+      "review": "reviewed code/config/document update"
+    },
+    {
+      "path": "verification/sprint5_preservation.json",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "verification/sprint5_readme_examples.json",
+      "review": "unchanged"
+    },
+    {
+      "path": "verification/sprint5_requirements.json",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "verification/sprint5_wheel_tests.json",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "verification/sprint5_wheel_tests.log",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "verification/sprint6_baseline.json",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "verification/sprint6_benchmark.json",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "verification/sprint6_final_review.json",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "verification/sprint6_functional.json",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "verification/sprint6_functional.log",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "verification/sprint6_functional_initial.json",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "verification/sprint6_functional_initial.log",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "verification/sprint6_memory_full.json",
+      "review": "historical JSON: only path strings changed"
+    },
+    {
+      "path": "verification/sprint6_memory_pilot.json",
+      "review": "historical JSON: only path strings changed"
+    },
+    {
+      "path": "verification/sprint6_memory_protocol.json",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "verification/sprint6_packaging.json",
+      "review": "historical JSON: only path strings changed"
+    },
+    {
+      "path": "verification/sprint6_readme_examples.json",
+      "review": "historical JSON: only path strings changed"
+    },
+    {
+      "path": "verification/sprint6_regression.json",
+      "review": "historical JSON: only path strings changed"
+    },
+    {
+      "path": "verification/sprint6_regression.log",
+      "review": "reviewed code/config/document update"
+    },
+    {
+      "path": "verification/sprint6_requirements.json",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "verification/sprint6_wheel_tests.json",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "verification/sprint6_wheel_tests.log",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "verification/sprint7_baseline.json",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "verification/sprint7_benchmark_final_20261130_1000.json",
+      "review": "historical JSON: only path strings changed"
+    },
+    {
+      "path": "verification/sprint7_benchmark_final_20261130_10000.json",
+      "review": "historical JSON: only path strings changed"
+    },
+    {
+      "path": "verification/sprint7_benchmark_final_20261130_100000.json",
+      "review": "historical JSON: only path strings changed"
+    },
+    {
+      "path": "verification/sprint7_benchmark_final_20261130_1000000.json",
+      "review": "historical JSON: only path strings changed"
+    },
+    {
+      "path": "verification/sprint7_benchmark_final_20261130_protocol.json",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "verification/sprint7_benchmark_final_20261130_summary.json",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "verification/sprint7_benchmark_lengths.json",
+      "review": "historical JSON: only path strings changed"
+    },
+    {
+      "path": "verification/sprint7_final_review.json",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "verification/sprint7_functional.json",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "verification/sprint7_hardware.json",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "verification/sprint7_packaging.json",
+      "review": "historical JSON: only path strings changed"
+    },
+    {
+      "path": "verification/sprint7_requirements.json",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "verification/sprint7_vectors.json",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "verification/sprint7_wheel_tests.json",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "verification/sprint7_wheel_tests.log",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "verification/sprint8_all_requirements.json",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/sprint8_api_inventory.json",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/sprint8_audit_tool_before.json",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/sprint8_audit_tool_correction.json",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/sprint8_baseline.json",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/sprint8_benchmark.json",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/sprint8_benchmark_final.json",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/sprint8_coverage_final.json",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/sprint8_coverage_initial.json",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/sprint8_coverage_release_v1.json",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/sprint8_coverage_resume_20261209.json",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/sprint8_coverage_resume_20261209_final.json",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/sprint8_coverage_toolchain.json",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/sprint8_demo_final2.json",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/sprint8_demo_release_v1.json",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/sprint8_documentation.json",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/sprint8_final_review.json",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/sprint8_git_state.json",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/sprint8_io_fix.json",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/sprint8_io_fix.log",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/sprint8_packaging.json",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/sprint8_packaging_release_v1.json",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/sprint8_parser_before.json",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/sprint8_parser_fix.json",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/sprint8_parser_fix.log",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/sprint8_plan.json",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/sprint8_preservation.json",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/sprint8_requirements.json",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/sprint8_security_audit.json",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/sprint8_short_write_before.json",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/sprint8_tests_final.json",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/sprint8_tests_final.log",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/sprint8_tests_initial.json",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/sprint8_tests_initial.log",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/sprint8_tests_release_v1.json",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/sprint8_tests_release_v1.log",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/sprint8_tests_resume_20261209.json",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/sprint8_tests_resume_20261209.log",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/sprint8_tests_resume_20261209_final.json",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/sprint8_tests_resume_20261209_final.log",
+      "review": "new reviewed source/test/document/evidence"
+    },
+    {
+      "path": "verification/stage2_baseline.json",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "verification/stage2_large_sha256.json",
+      "review": "historical JSON: only path strings changed"
+    },
+    {
+      "path": "verification/stage2_large_sha3-256.json",
+      "review": "historical JSON: only path strings changed"
+    },
+    {
+      "path": "verification/stage2_memory_limit_preflight.json",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "verification/stage2_sha256_after.json",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "verification/stage2_sha256_before.json",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "verification/stage2_sha256_initial_profile.json",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "verification/stage2_sha3_after.json",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "verification/stage2_sha3_before.json",
+      "review": "endings only; original working bytes preserved"
+    },
+    {
+      "path": "verification/stage2_sha3_profile.json",
+      "review": "endings only; original working bytes preserved"
+    }
+  ],
+  "local_links_checked": 1725,
+  "missing_links": [],
+  "wheel_sha256": "7bcadec1021ce80db4f90a0ad6fe746d7e4b482252aad02f7f63630d5fd2fc23",
+  "wheel_bytes": 43630,
+  "reproducible_builds_verified": 2,
+  "additional_documented_rebuild_same_sha256": true,
+  "initial_index_mismatches": 63,
+  "initial_regression_failures": 3,
+  "historical_readme_restored_sha256": "b498abb1d57318169c8d7463fefbf392ada445aca907c321420057e4265ad44f",
+  "public_asset_checksums": {
+    "cryptocore-1.0.0-py3-none-any.whl": "7bcadec1021ce80db4f90a0ad6fe746d7e4b482252aad02f7f63630d5fd2fc23",
+    "SHA256SUMS": "35bce05ccc1e83c931c2df21341a3cd1d9ba4b9b3e9c6a02df22d7081b28e572"
+  },
+  "private_bundle": {
+    "path": "artifacts/release_v1/resume_20261209/PRIVATE_RESEARCH_EVIDENCE.zip",
+    "sha256": "306e4e9428ce8104b3973eb1fd290e3911e89519082bb677676ae573016ce50a",
+    "bytes": 20470583,
+    "files": 465,
+    "NEVER_UPLOAD": true
+  },
+  "head": "a0f3223baef286e43720199fcb0d00fdf81154ac",
+  "local_origin_master": "a0f3223baef286e43720199fcb0d00fdf81154ac",
+  "local_v1_tag_exists": false,
+  "remote_check": "Connection reset/timeout; not confirmed",
+  "github_cli_available": false,
+  "commit_created": false,
+  "tag_created": false,
+  "push_performed": false,
+  "github_release_created": false,
+  "notes": "RELEASE_NOTES_v1.0.0.md",
+  "proposal": "RELEASE_PREPARATION.md"
+}

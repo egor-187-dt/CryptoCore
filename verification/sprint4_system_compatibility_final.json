@@ -2,7 +2,7 @@
   "timestamp_utc": "2026-11-12T20:24:31.587044+00:00",
   "tools": {
     "sha256sum": "C:\\Program Files\\Git\\usr\\bin\\sha256sum.exe",
-    "sha3sum": "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\sha3sum",
+    "sha3sum": "artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\sha3sum",
     "openssl": "C:\\Program Files\\Git\\usr\\bin\\openssl.exe"
   },
   "commands": [
@@ -26,8 +26,8 @@
     },
     {
       "command": [
-        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\perl.exe",
-        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\sha3sum",
+        "artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\perl.exe",
+        "artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\sha3sum",
         "--version"
       ],
       "exit_code": 0,
@@ -36,7 +36,7 @@
     },
     {
       "command": [
-        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\perl.exe",
+        "artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\perl.exe",
         "-v"
       ],
       "exit_code": 0,
@@ -45,7 +45,7 @@
     },
     {
       "command": [
-        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\.venv\\Scripts\\cryptocore.exe",
+        ".venv\\Scripts\\cryptocore.exe",
         "dgst",
         "--algorithm",
         "sha256",
@@ -77,7 +77,7 @@
     },
     {
       "command": [
-        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\.venv\\Scripts\\cryptocore.exe",
+        ".venv\\Scripts\\cryptocore.exe",
         "dgst",
         "--algorithm",
         "sha3-256",
@@ -101,8 +101,8 @@
     },
     {
       "command": [
-        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\perl.exe",
-        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\sha3sum",
+        "artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\perl.exe",
+        "artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\sha3sum",
         "-a",
         "256",
         "-b",
@@ -114,8 +114,8 @@
     },
     {
       "command": [
-        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\perl.exe",
-        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\sha3sum",
+        "artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\perl.exe",
+        "artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\sha3sum",
         "-a",
         "256",
         "artifacts/sprint4_completion_20261112/system_compatibility/case0.bin"
@@ -126,8 +126,8 @@
     },
     {
       "command": [
-        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\perl.exe",
-        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\sha3sum",
+        "artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\perl.exe",
+        "artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\sha3sum",
         "-a",
         "256",
         "-t",
@@ -139,7 +139,7 @@
     },
     {
       "command": [
-        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\.venv\\Scripts\\cryptocore.exe",
+        ".venv\\Scripts\\cryptocore.exe",
         "dgst",
         "--algorithm",
         "sha256",
@@ -171,7 +171,7 @@
     },
     {
       "command": [
-        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\.venv\\Scripts\\cryptocore.exe",
+        ".venv\\Scripts\\cryptocore.exe",
         "dgst",
         "--algorithm",
         "sha3-256",
@@ -195,8 +195,8 @@
     },
     {
       "command": [
-        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\perl.exe",
-        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\sha3sum",
+        "artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\perl.exe",
+        "artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\sha3sum",
         "-a",
         "256",
         "-b",
@@ -208,8 +208,8 @@
     },
     {
       "command": [
-        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\perl.exe",
-        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\sha3sum",
+        "artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\perl.exe",
+        "artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\sha3sum",
         "-a",
         "256",
         "artifacts/sprint4_completion_20261112/system_compatibility/case1.bin"
@@ -220,8 +220,8 @@
     },
     {
       "command": [
-        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\perl.exe",
-        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\sha3sum",
+        "artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\perl.exe",
+        "artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\sha3sum",
         "-a",
         "256",
         "-t",
@@ -233,7 +233,7 @@
     },
     {
       "command": [
-        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\.venv\\Scripts\\cryptocore.exe",
+        ".venv\\Scripts\\cryptocore.exe",
         "dgst",
         "--algorithm",
         "sha256",
@@ -265,7 +265,7 @@
     },
     {
       "command": [
-        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\.venv\\Scripts\\cryptocore.exe",
+        ".venv\\Scripts\\cryptocore.exe",
         "dgst",
         "--algorithm",
         "sha3-256",
@@ -289,8 +289,8 @@
     },
     {
       "command": [
-        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\perl.exe",
-        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\sha3sum",
+        "artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\perl.exe",
+        "artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\sha3sum",
         "-a",
         "256",
         "-b",
@@ -302,8 +302,8 @@
     },
     {
       "command": [
-        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\perl.exe",
-        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\sha3sum",
+        "artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\perl.exe",
+        "artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\sha3sum",
         "-a",
         "256",
         "artifacts/sprint4_completion_20261112/system_compatibility/case2.bin"
@@ -314,8 +314,8 @@
     },
     {
       "command": [
-        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\perl.exe",
-        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\sha3sum",
+        "artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\perl.exe",
+        "artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\sha3sum",
         "-a",
         "256",
         "-t",
@@ -327,7 +327,7 @@
     },
     {
       "command": [
-        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\.venv\\Scripts\\cryptocore.exe",
+        ".venv\\Scripts\\cryptocore.exe",
         "dgst",
         "--algorithm",
         "sha256",
@@ -349,7 +349,7 @@
     },
     {
       "command": [
-        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\.venv\\Scripts\\cryptocore.exe",
+        ".venv\\Scripts\\cryptocore.exe",
         "dgst",
         "--algorithm",
         "sha3-256",
@@ -373,8 +373,8 @@
     },
     {
       "command": [
-        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\perl.exe",
-        "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\sha3sum",
+        "artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\perl.exe",
+        "artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\sha3sum",
         "-a",
         "256",
         "-b",
@@ -452,8 +452,8 @@
     }
   ],
   "sha3sum_command": [
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\perl.exe",
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\sha3sum"
+    "artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\perl.exe",
+    "artifacts\\sprint4_completion_20261112\\sha3sum\\perl\\bin\\sha3sum"
   ],
   "literal_sha3sum_status": "PASSED",
   "status": "PASSED"

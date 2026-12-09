@@ -10,15 +10,15 @@
   "generator": "bytes(range(256)) repeated; streaming 1 MiB writes",
   "disk_free_before_bytes": 68403703808,
   "command": [
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\.venv\\Scripts\\python.exe",
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\tools\\verify_hmac_memory.py",
+    ".venv\\Scripts\\python.exe",
+    "tools\\verify_hmac_memory.py",
     "--worker",
     "--data",
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint5_20261120\\memory\\pilot\\input.bin",
+    "artifacts\\sprint5_20261120\\memory\\pilot\\input.bin",
     "--output",
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint5_20261120\\memory\\pilot\\result.mac",
+    "artifacts\\sprint5_20261120\\memory\\pilot\\result.mac",
     "--result",
-    "C:\\Users\\sizov\\PycharmProjects\\CryptoCore\\artifacts\\sprint5_20261120\\memory\\pilot\\worker.json"
+    "artifacts\\sprint5_20261120\\memory\\pilot\\worker.json"
   ],
   "report_scope": "full HMAC computation under per-process memory limit, not machine physical RAM",
   "sleep_guard_requested": 2147483648,

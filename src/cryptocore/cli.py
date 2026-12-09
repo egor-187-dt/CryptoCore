@@ -9,6 +9,17 @@ from .modes import MODE_NAMES, create_context
 from . import csprng
 
 
+class _ArgumentParser(argparse.ArgumentParser):
+    """Do not echo arbitrary argument values, which may contain secret keys."""
+
+    def error(self, message):
+        if message.startswith("unrecognized arguments:"):
+            message = "Unrecognized arguments; see --help"
+        elif message.startswith("argument ") and any(marker in message for marker in (": invalid choice:", ": ignored explicit argument")):
+            message = message.split(":", 1)[0] + ": unsupported argument value; see --help"
+        super().error(message)
+
+
 def hex16(value: str) -> bytes:
     """Parse exactly 16 bytes of hex, without whitespace or text fallback."""
     if re.fullmatch(r"[0-9a-fA-F]{32}", value) is None:
@@ -25,7 +36,7 @@ def hex_bytes(value: str) -> bytes:
 
 def build_parser() -> argparse.ArgumentParser:
     """Construct the supported CLI; reject abbreviations and unknown flags."""
-    parser = argparse.ArgumentParser(prog="cryptocore", allow_abbrev=False,
+    parser = _ArgumentParser(prog="cryptocore", allow_abbrev=False,
                                      epilog="Hashing: cryptocore dgst --help; key derivation: cryptocore derive --help")
     parser.add_argument("--algorithm", required=True, choices=("aes",))
     parser.add_argument("--mode", required=True, choices=MODE_NAMES + ("gcm",))

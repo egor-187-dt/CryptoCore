@@ -1,0 +1,16 @@
+{
+  "timestamp_utc": "2026-11-30T10:35:02.223664+00:00",
+  "status": "DEFECT_REPRODUCED",
+  "command": [
+    ".venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "unittest",
+    "tests.integration.test_s8_security.FinalIOTests.test_short_header_body_and_final_writes_preserve_output"
+  ],
+  "exit_code": 1,
+  "source_sha256": "f27791dce14df9231ab4204f0cb388c136b13bc6482bb283ed7b41174b02a1fc",
+  "stdout": "",
+  "stderr": "FFF\r\n======================================================================\r\nFAIL: test_short_header_body_and_final_writes_preserve_output (tests.integration.test_s8_security.FinalIOTests.test_short_header_body_and_final_writes_preserve_output) (write_call=1)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"tests\\integration\\test_s8_security.py\", line 37, in test_short_header_body_and_final_writes_preserve_output\r\n    with self.assertRaises(OSError):\r\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^\r\nAssertionError: OSError not raised\r\n\r\n======================================================================\r\nFAIL: test_short_header_body_and_final_writes_preserve_output (tests.integration.test_s8_security.FinalIOTests.test_short_header_body_and_final_writes_preserve_output) (write_call=2)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"tests\\integration\\test_s8_security.py\", line 37, in test_short_header_body_and_final_writes_preserve_output\r\n    with self.assertRaises(OSError):\r\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^\r\nAssertionError: OSError not raised\r\n\r\n======================================================================\r\nFAIL: test_short_header_body_and_final_writes_preserve_output (tests.integration.test_s8_security.FinalIOTests.test_short_header_body_and_final_writes_preserve_output) (write_call=3)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"tests\\integration\\test_s8_security.py\", line 37, in test_short_header_body_and_final_writes_preserve_output\r\n    with self.assertRaises(OSError):\r\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^\r\nAssertionError: OSError not raised\r\n\r\n----------------------------------------------------------------------\r\nRan 1 test in 0.053s\r\n\r\nFAILED (failures=3)\r\n",
+  "interpretation": "Injected writer physically writes fewer bytes and returns that count; all three publication phases incorrectly succeeded before fix. This is not a successful regression."
+}

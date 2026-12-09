@@ -1,0 +1,19 @@
+[run]
+branch = true
+source = cryptocore
+parallel = true
+patch = subprocess
+core = sysmon
+data_file = ${CRYPTOCORE_COVERAGE_DATA?}
+
+[paths]
+cryptocore =
+    src/cryptocore
+    */site-packages/cryptocore
+
+[report]
+precision = 4
+exclude_lines =
+partial_branches =
+skip_empty = false
+skip_covered = false

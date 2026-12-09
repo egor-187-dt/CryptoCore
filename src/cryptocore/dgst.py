@@ -8,10 +8,11 @@ from .hash.sha256 import SHA256
 from .hash.sha3_256 import SHA3_256
 from .mac import HMAC
 from .mac_io import read_expected_mac
+from .cli import _ArgumentParser
 
 
 def build_parser():
-    parser = argparse.ArgumentParser(prog="cryptocore dgst", allow_abbrev=False)
+    parser = _ArgumentParser(prog="cryptocore dgst", allow_abbrev=False)
     parser.add_argument("--algorithm", choices=("sha256", "sha3-256"),
                         help="Required for hashing; defaults to sha256 with --hmac")
     parser.add_argument("--input", required=True, help="Binary file, or - for binary stdin")

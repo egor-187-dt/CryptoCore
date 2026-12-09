@@ -1,0 +1,9 @@
+test_file_metadata_is_validated_before_source_open (tests.integration.test_s8_security.FinalIOTests.test_file_metadata_is_validated_before_source_open) ... ok
+test_short_header_body_and_final_writes_preserve_output (tests.integration.test_s8_security.FinalIOTests.test_short_header_body_and_final_writes_preserve_output) ... ok
+test_derived_keys_with_etm_and_wrong_authentication_context (tests.integration.test_s8_security.FinalIntegrationTests.test_derived_keys_with_etm_and_wrong_authentication_context) ... ok
+test_password_hierarchy_all_modes_hashes_hmac_and_tamper (tests.integration.test_s8_security.FinalIntegrationTests.test_password_hierarchy_all_modes_hashes_hmac_and_tamper) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 4.342s
+
+OK

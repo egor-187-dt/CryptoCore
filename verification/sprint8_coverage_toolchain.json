@@ -1,0 +1,10 @@
+{
+  "version": "7.18.0",
+  "source": "https://pypi.org/pypi/coverage/json",
+  "filename": "coverage-7.18.0-cp314-cp314-win_amd64.whl",
+  "url": "https://files.pythonhosted.org/packages/79/7f/f4ed29e125566b3e3d1d1c962f88194071c1622420a79b178520ed61a562/coverage-7.18.0-cp314-cp314-win_amd64.whl",
+  "sha256": "a989777145597f07f5db8c2e8768e3638f3a8049bcfeeb56f61fd70ccfdd8655",
+  "verified": true,
+  "wheel_bytes": 233779,
+  "install_scope": ".venv only; no global installation"
+}

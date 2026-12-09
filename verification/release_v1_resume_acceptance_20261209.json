@@ -1,0 +1,73 @@
+{
+  "timestamp_utc": "2026-12-09T09:00:01.103336+00:00",
+  "status": "PASSED_UNDER_APPROVED_CONTRACTS_PUBLICATION_PENDING",
+  "counts": {
+    "Must": {
+      "total": 172,
+      "passed": 172
+    },
+    "Should": {
+      "total": 20,
+      "passed": 20
+    },
+    "Could": {
+      "total": 7,
+      "passed": 1
+    }
+  },
+  "regression": {
+    "tests_run": 168,
+    "passed": 168,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "elapsed_seconds": 419.1460631999653
+  },
+  "totals": {
+    "covered_lines": 1237,
+    "num_statements": 1239,
+    "percent_covered": 99.74858579509743,
+    "percent_covered_display": "99.7486",
+    "missing_lines": 2,
+    "excluded_lines": 0,
+    "percent_statements_covered": 99.83857949959645,
+    "percent_statements_covered_display": "99.8386",
+    "num_branches": 352,
+    "num_partial_branches": 2,
+    "covered_branches": 350,
+    "missing_branches": 2,
+    "percent_branches_covered": 99.43181818181819,
+    "percent_branches_covered_display": "99.4318"
+  },
+  "runtime_modules": 35,
+  "wheel_sha256": "7bcadec1021ce80db4f90a0ad6fe746d7e4b482252aad02f7f63630d5fd2fc23",
+  "wheel_bytes": 43630,
+  "reproducible_builds": 2,
+  "historical_wheel_members_identical": true,
+  "first_run": {
+    "file": "verification/sprint8_tests_resume_20261209.json",
+    "passed": 165,
+    "failures": 3,
+    "cause": "Historical README fingerprint",
+    "fixed_by": {
+      "status": "TARGETED_PASSED_FULL_REGRESSION_PENDING",
+      "cause": "Historical verification/README.md was rewritten after the November measurement; protected hash must be preserved",
+      "before_sha256": "a4170c5b4554853860699cf06e4091659288ce8338aec2df7d0964b62f9fa6c2",
+      "restored_sha256": "b498abb1d57318169c8d7463fefbf392ada445aca907c321420057e4265ad44f",
+      "expected_original_sha256": "b498abb1d57318169c8d7463fefbf392ada445aca907c321420057e4265ad44f",
+      "current_guide_preserved_as": "verification/RELEASE_V1_GUIDE.md",
+      "before_returncode": 1,
+      "after_returncode": 0,
+      "test_ids": [
+        "tests.integration.test_s7_evidence.Sprint7EvidenceTests.test_previous_algorithms_requirements_and_60_results_preserved",
+        "tests.integration.test_s8_documentation.FinalDocumentationTests.test_original_requirements_prior_151_ids_and_68_results_preserved"
+      ],
+      "crypto_code_changed": false
+    }
+  },
+  "initial_crlf_mismatches": 63,
+  "crypto_code_changed": false,
+  "publication_executed": false,
+  "remote_status": "Connection reset/timeout; not confirmed",
+  "source_manifest_all_match": true
+}

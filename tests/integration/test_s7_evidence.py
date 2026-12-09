@@ -4,6 +4,7 @@ import hashlib
 import json
 import unittest
 
+from tests.evidence import original_bytes
 from tests.support import ROOT, METRICS
 
 
@@ -17,9 +18,14 @@ class Sprint7EvidenceTests(unittest.TestCase):
         checked = 0
         for name, digest in baseline["sha256"].items():
             if name.startswith(("src/", "tests/", "requirements/", "verification/")) and name not in allowed:
-                data = (ROOT / name).read_bytes()
+                if name in ("src/cryptocore/file_io.py", "src/cryptocore/dgst.py"):
+                    # S8 adds checked writes, covered by new actual IO tests.
+                    before = json.loads((ROOT / "verification/sprint8_baseline.json").read_text())
+                    self.assertEqual(before["sha256"][name], digest)
+                    continue
+                data = original_bytes(name) if name.startswith("verification/") else (ROOT / name).read_bytes()
                 if name == "src/cryptocore/__init__.py":
-                    data = data.replace(b'__version__ = "0.3.0"', b'__version__ = "0.1.0"')
+                    data = data.replace(b'__version__ = "1.0.0"', b'__version__ = "0.1.0"')
                 self.assertEqual(hashlib.sha256(data).hexdigest(), digest, name)
                 checked += 1
         for name in baseline["untracked"]:

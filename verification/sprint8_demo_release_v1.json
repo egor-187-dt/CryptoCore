@@ -1,0 +1,400 @@
+{
+  "timestamp_utc": "2026-11-30T11:42:50.962116+00:00",
+  "status": "PASSED",
+  "public_test_fixtures_only": true,
+  "modes": [
+    "ecb",
+    "cbc",
+    "cfb",
+    "ofb",
+    "ctr",
+    "gcm"
+  ],
+  "hashes_independently_checked": 2,
+  "hmac_tamper_rejected": true,
+  "gcm_tamper_preserved_output": true,
+  "pbkdf2_rfc7914_example": true,
+  "raw_key_no_salt": true,
+  "hierarchy_separate_contexts": true,
+  "etm": true,
+  "commands": [
+    {
+      "command": [
+        "artifacts\\sprint8\\packaging\\release_v1\\venv\\Scripts\\cryptocore.exe",
+        "--algorithm",
+        "aes",
+        "--mode",
+        "ecb",
+        "--key",
+        "2b7e151628aed2a6abf7158809cf4f3c",
+        "--encrypt",
+        "--input",
+        "message.bin",
+        "--output",
+        "ecb.enc"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "artifacts\\sprint8\\packaging\\release_v1\\venv\\Scripts\\cryptocore.exe",
+        "--algorithm",
+        "aes",
+        "--mode",
+        "ecb",
+        "--key",
+        "2b7e151628aed2a6abf7158809cf4f3c",
+        "--decrypt",
+        "--input",
+        "ecb.enc",
+        "--output",
+        "ecb.out"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "artifacts\\sprint8\\packaging\\release_v1\\venv\\Scripts\\cryptocore.exe",
+        "--algorithm",
+        "aes",
+        "--mode",
+        "cbc",
+        "--key",
+        "2b7e151628aed2a6abf7158809cf4f3c",
+        "--encrypt",
+        "--input",
+        "message.bin",
+        "--output",
+        "cbc.enc"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "artifacts\\sprint8\\packaging\\release_v1\\venv\\Scripts\\cryptocore.exe",
+        "--algorithm",
+        "aes",
+        "--mode",
+        "cbc",
+        "--key",
+        "2b7e151628aed2a6abf7158809cf4f3c",
+        "--decrypt",
+        "--input",
+        "cbc.enc",
+        "--output",
+        "cbc.out"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "artifacts\\sprint8\\packaging\\release_v1\\venv\\Scripts\\cryptocore.exe",
+        "--algorithm",
+        "aes",
+        "--mode",
+        "cfb",
+        "--key",
+        "2b7e151628aed2a6abf7158809cf4f3c",
+        "--encrypt",
+        "--input",
+        "message.bin",
+        "--output",
+        "cfb.enc"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "artifacts\\sprint8\\packaging\\release_v1\\venv\\Scripts\\cryptocore.exe",
+        "--algorithm",
+        "aes",
+        "--mode",
+        "cfb",
+        "--key",
+        "2b7e151628aed2a6abf7158809cf4f3c",
+        "--decrypt",
+        "--input",
+        "cfb.enc",
+        "--output",
+        "cfb.out"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "artifacts\\sprint8\\packaging\\release_v1\\venv\\Scripts\\cryptocore.exe",
+        "--algorithm",
+        "aes",
+        "--mode",
+        "ofb",
+        "--key",
+        "2b7e151628aed2a6abf7158809cf4f3c",
+        "--encrypt",
+        "--input",
+        "message.bin",
+        "--output",
+        "ofb.enc"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "artifacts\\sprint8\\packaging\\release_v1\\venv\\Scripts\\cryptocore.exe",
+        "--algorithm",
+        "aes",
+        "--mode",
+        "ofb",
+        "--key",
+        "2b7e151628aed2a6abf7158809cf4f3c",
+        "--decrypt",
+        "--input",
+        "ofb.enc",
+        "--output",
+        "ofb.out"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "artifacts\\sprint8\\packaging\\release_v1\\venv\\Scripts\\cryptocore.exe",
+        "--algorithm",
+        "aes",
+        "--mode",
+        "ctr",
+        "--key",
+        "2b7e151628aed2a6abf7158809cf4f3c",
+        "--encrypt",
+        "--input",
+        "message.bin",
+        "--output",
+        "ctr.enc"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "artifacts\\sprint8\\packaging\\release_v1\\venv\\Scripts\\cryptocore.exe",
+        "--algorithm",
+        "aes",
+        "--mode",
+        "ctr",
+        "--key",
+        "2b7e151628aed2a6abf7158809cf4f3c",
+        "--decrypt",
+        "--input",
+        "ctr.enc",
+        "--output",
+        "ctr.out"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "artifacts\\sprint8\\packaging\\release_v1\\venv\\Scripts\\cryptocore.exe",
+        "--algorithm",
+        "aes",
+        "--mode",
+        "gcm",
+        "--key",
+        "2b7e151628aed2a6abf7158809cf4f3c",
+        "--aad",
+        "aabbcc",
+        "--encrypt",
+        "--input",
+        "message.bin",
+        "--output",
+        "gcm.enc"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "artifacts\\sprint8\\packaging\\release_v1\\venv\\Scripts\\cryptocore.exe",
+        "--algorithm",
+        "aes",
+        "--mode",
+        "gcm",
+        "--key",
+        "2b7e151628aed2a6abf7158809cf4f3c",
+        "--aad",
+        "aabbcc",
+        "--decrypt",
+        "--input",
+        "gcm.enc",
+        "--output",
+        "gcm.out"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "artifacts\\sprint8\\packaging\\release_v1\\venv\\Scripts\\cryptocore.exe",
+        "dgst",
+        "--algorithm",
+        "sha256",
+        "--input",
+        "message.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "5db806ab74fd8078fa54475b881caab2e44af6163ef03de8aea6181b7fd5bb9c  message.bin\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "artifacts\\sprint8\\packaging\\release_v1\\venv\\Scripts\\cryptocore.exe",
+        "dgst",
+        "--algorithm",
+        "sha256",
+        "--input",
+        "message.bin",
+        "--output",
+        "sha256.sum"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "artifacts\\sprint8\\packaging\\release_v1\\venv\\Scripts\\cryptocore.exe",
+        "dgst",
+        "--algorithm",
+        "sha3-256",
+        "--input",
+        "message.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "64d0de11817a7fbf670af65db6ed715f11f41ebbf1432fe253b70904a62c9073  message.bin\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "artifacts\\sprint8\\packaging\\release_v1\\venv\\Scripts\\cryptocore.exe",
+        "dgst",
+        "--algorithm",
+        "sha3-256",
+        "--input",
+        "message.bin",
+        "--output",
+        "sha3-256.sum"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "artifacts\\sprint8\\packaging\\release_v1\\venv\\Scripts\\cryptocore.exe",
+        "dgst",
+        "--hmac",
+        "--key",
+        "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+        "--input",
+        "message.bin",
+        "--output",
+        "message.mac"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "artifacts\\sprint8\\packaging\\release_v1\\venv\\Scripts\\cryptocore.exe",
+        "dgst",
+        "--hmac",
+        "--key",
+        "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+        "--input",
+        "message.bin",
+        "--verify",
+        "message.mac"
+      ],
+      "exit_code": 0,
+      "stdout": "[OK] HMAC verification successful\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "artifacts\\sprint8\\packaging\\release_v1\\venv\\Scripts\\cryptocore.exe",
+        "dgst",
+        "--hmac",
+        "--key",
+        "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+        "--input",
+        "message.bin",
+        "--verify",
+        "message.mac"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "[ERROR] HMAC verification failed\r\n"
+    },
+    {
+      "command": [
+        "artifacts\\sprint8\\packaging\\release_v1\\venv\\Scripts\\cryptocore.exe",
+        "--algorithm",
+        "aes",
+        "--mode",
+        "gcm",
+        "--key",
+        "2b7e151628aed2a6abf7158809cf4f3c",
+        "--aad",
+        "aabbcc",
+        "--decrypt",
+        "--input",
+        "tampered.gcm",
+        "--output",
+        "protected.out"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "cryptocore: error: Authentication failed\r\n"
+    },
+    {
+      "command": [
+        "artifacts\\sprint8\\packaging\\release_v1\\venv\\Scripts\\cryptocore.exe",
+        "derive",
+        "--algorithm",
+        "pbkdf2",
+        "--password",
+        "passwd",
+        "--salt",
+        "73616c74",
+        "--iterations",
+        "1",
+        "--length",
+        "64",
+        "--output",
+        "derived.key"
+      ],
+      "exit_code": 0,
+      "stdout": "55ac046e56e3089fec1691c22544b605f94185216dde0465e68b9d57c20dacbc49ca9cccf179b645991664b39d77ef317c71b845b1e30bd509112041d3a19783  73616c74\n",
+      "stderr": ""
+    }
+  ]
+}

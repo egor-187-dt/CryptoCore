@@ -1,6 +1,10 @@
 # CryptoCore
 
-Спринт 7 добавляет собственный PBKDF2-HMAC-SHA256 и заданную учебную иерархию ключей. Версия пакета — 0.3.0. Спринт 8 не начат. Текущие параметры и ограничения: [KDF](KDF.md), [уточнения С7](SPRINT7_CONTRACTS.md), [отчёт С7](SPRINT7_REPORT.md). Предыдущие возможности сохранены: [GCM](GCM.md), [EtM](ENCRYPT_THEN_MAC.md), [уточнения С6](SPRINT6_CONTRACTS.md), [отчёт С6](SPRINT6_REPORT.md).
+Release 1.0.0: [RELEASE_V1_REPORT.md](RELEASE_V1_REPORT.md). [Evidence privacy and original SHA](PRIVACY_PROVENANCE.md). Earlier S8 results below refer to version 0.3.0; a new isolated-wheel regression is required for 1.0.0.
+
+Финальная документация Спринта8: [API всех модулей](docs/API.md), [установка и CLI](docs/USERGUIDE.md), [разработка и воспроизводимость](docs/DEVELOPMENT.md), [демонстрация](DEMO_GUIDE.md), [изменения](CHANGELOG.md), [правила участия](CONTRIBUTING.md), [безопасность](SECURITY.md). Фактическая итоговая приёмка — [FINAL_ACCEPTANCE_REPORT.md](FINAL_ACCEPTANCE_REPORT.md), результаты тестов/покрытия — [FINAL_TEST_REPORT.md](FINAL_TEST_REPORT.md). Согласованный C25 измеряет отдельно>90% строк и>90% ветвей всех runtime-модулей, не все возможные пути. Старые числа в разделах спринтов — датированные исторические результаты.
+
+Спринт7 добавил собственный PBKDF2-HMAC-SHA256 и заданную учебную иерархию ключей. Версия API/пакета —1.0.0; Спринт8 завершает интеграцию, аудит и документацию без смены криптографических форматов. Текущие параметры и ограничения: [KDF](KDF.md), [уточнения С7](SPRINT7_CONTRACTS.md), [отчёт С7](SPRINT7_REPORT.md), [уточнения С8](SPRINT8_CONTRACTS.md). Предыдущие возможности сохранены: [GCM](GCM.md), [EtM](ENCRYPT_THEN_MAC.md), [уточнения С6](SPRINT6_CONTRACTS.md), [отчёт С6](SPRINT6_REPORT.md).
 
 Учебная потоковая CLI-утилита шифрования файлов AES-128, хеширования SHA-256/SHA3-256 и аутентификации HMAC-SHA256. Режимы AES и хеш-функции реализованы в проекте; библиотека предоставляет только AES-блок.
 
@@ -94,7 +98,7 @@ cryptocore --algorithm aes --mode cbc --encrypt --key 2b7e151628aed2a6abf7158809
 cryptocore --algorithm aes --mode cbc --decrypt --key 2b7e151628aed2a6abf7158809cf4f3c --input cbc.bin --output restored.bin
 ```
 
-Те же вызовы с `--mode cfb`, `--mode ofb`, `--mode ctr` используют соответствующий режим. Неверная длина IV, усечённый заголовок и неверный CBC padding — ошибки; повреждение потокового C не обнаруживается без аутентификации (она появится в следующих этапах).
+Те же вызовы с `--mode cfb`, `--mode ofb`, `--mode ctr` используют соответствующий режим. Неверная длина IV, усечённый заголовок и неверный CBC padding — ошибки; повреждение потокового C не обнаруживается без аутентификации (see the implemented GCM/EtM contracts).
 
 ### Воспроизводимая совместимость с OpenSSL для всех четырёх режимов
 
@@ -128,7 +132,7 @@ cryptocore --algorithm aes --mode cbc --decrypt --key 2b7e151628aed2a6abf7158809
 
 Формат: 64 строчных hex-символа, **два пробела**, исходный путь, перевод строки. `--output` записывает те же UTF-8/LF байты вместо stdout. `--input -` читает бинарный stdin; аргументы шифрования у `dgst` запрещены. Файлы читаются по 65536 байт; результат публикуется атомарно, при ошибке прежний output сохраняется. Для библиотечного API доступны `cryptocore.hash.SHA256` и `SHA3_256`: `update(bytes) -> None`, `digest() -> bytes`, `hexdigest() -> str`, независимый `copy()`. Повторный digest не меняет состояние, после него можно продолжать update.
 
-Оригинальные byte-oriented NIST KAT (ShortMsg, LongMsg и Monte Carlo) находятся в `tests/vectors/nist/`, происхождение и SHA-256 файлов — в `SOURCES.json`. Спринт 4 завершён: **21/21 Must PASSED**, полный файл 1 000 000 001 байт проверен обоими алгоритмами. Новая регрессия установленного wheel: **85 PASSED, 0 FAILED/ERROR/SKIPPED**. [Отчёт и доказательства](SPRINT4_REPORT.md), [состояние Этапа 2](STAGE2_PROGRESS.md). Спринт 5 завершён: **21/21 Must PASSED**, новая регрессия С1–С5 из wheel — **104 PASSED**, без ошибок и пропусков. [Отчёт С5](SPRINT5_REPORT.md). Спринт 6 реализован; фактическая приёмка — в SPRINT6_REPORT.md. Спринты 7–8 не начаты.
+Оригинальные byte-oriented NIST KAT (ShortMsg, LongMsg и Monte Carlo) находятся в `tests/vectors/nist/`, происхождение и SHA-256 файлов — в `SOURCES.json`. Спринт 4 завершён: **21/21 Must PASSED**, полный файл 1 000 000 001 байт проверен обоими алгоритмами. Новая регрессия установленного wheel: **85 PASSED, 0 FAILED/ERROR/SKIPPED**. [Отчёт и доказательства](SPRINT4_REPORT.md), [состояние Этапа 2](STAGE2_PROGRESS.md). Спринт 5 завершён: **21/21 Must PASSED**, новая регрессия С1–С5 из wheel — **104 PASSED**, без ошибок и пропусков. [Отчёт С5](SPRINT5_REPORT.md). Спринт 6 реализован; фактическая приёмка — в SPRINT6_REPORT.md. This is the historical S6 checkpoint; current final results are linked above.
 
 ### Спринт 5: HMAC-SHA256
 

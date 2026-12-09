@@ -1,0 +1,730 @@
+{
+  "modules": [
+    {
+      "module": "cryptocore",
+      "file": "src/cryptocore/__init__.py",
+      "module_docstring": true,
+      "internal_module": false,
+      "symbols": []
+    },
+    {
+      "module": "cryptocore.aead",
+      "file": "src/cryptocore/aead/__init__.py",
+      "module_docstring": true,
+      "internal_module": false,
+      "symbols": [
+        {
+          "name": "AuthenticationError",
+          "kind": "class",
+          "signature": "()",
+          "methods": []
+        }
+      ]
+    },
+    {
+      "module": "cryptocore.aead.encrypt_then_mac",
+      "file": "src/cryptocore/aead/encrypt_then_mac.py",
+      "module_docstring": true,
+      "internal_module": false,
+      "symbols": [
+        {
+          "name": "canonical_parts",
+          "kind": "function",
+          "signature": "(mode: str, iv: bytes, ciphertext: bytes, aad: bytes)",
+          "methods": []
+        },
+        {
+          "name": "EncryptThenMAC",
+          "kind": "class",
+          "signature": "(encryption_key: bytes, mac_key: bytes, mode: str = 'ctr')",
+          "methods": [
+            {
+              "name": "encrypt",
+              "signature": "(self, plaintext: bytes, iv: bytes, aad: bytes = b'') -> bytes"
+            },
+            {
+              "name": "decrypt",
+              "signature": "(self, data: bytes, iv: bytes, aad: bytes = b'') -> bytes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "module": "cryptocore.aead.file_io",
+      "file": "src/cryptocore/aead/file_io.py",
+      "module_docstring": true,
+      "internal_module": false,
+      "symbols": [
+        {
+          "name": "transform_gcm_file",
+          "kind": "function",
+          "signature": "(input_path, output_path, key: bytes, encrypt: bool, nonce: bytes | None, aad: bytes = b'', *, chunk_size: int = 65536)",
+          "methods": []
+        }
+      ]
+    },
+    {
+      "module": "cryptocore.aes",
+      "file": "src/cryptocore/aes.py",
+      "module_docstring": true,
+      "internal_module": false,
+      "symbols": [
+        {
+          "name": "AES128",
+          "kind": "class",
+          "signature": "(key: bytes)",
+          "methods": [
+            {
+              "name": "encrypt_block",
+              "signature": "(self, block: bytes) -> bytes"
+            },
+            {
+              "name": "decrypt_block",
+              "signature": "(self, block: bytes) -> bytes"
+            }
+          ]
+        },
+        {
+          "name": "encrypt_block",
+          "kind": "function",
+          "signature": "(key: bytes, block: bytes) -> bytes",
+          "methods": []
+        },
+        {
+          "name": "decrypt_block",
+          "kind": "function",
+          "signature": "(key: bytes, block: bytes) -> bytes",
+          "methods": []
+        }
+      ]
+    },
+    {
+      "module": "cryptocore.cli",
+      "file": "src/cryptocore/cli.py",
+      "module_docstring": true,
+      "internal_module": false,
+      "symbols": [
+        {
+          "name": "hex16",
+          "kind": "function",
+          "signature": "(value: str) -> bytes",
+          "methods": []
+        },
+        {
+          "name": "hex_bytes",
+          "kind": "function",
+          "signature": "(value: str) -> bytes",
+          "methods": []
+        },
+        {
+          "name": "build_parser",
+          "kind": "function",
+          "signature": "() -> argparse.ArgumentParser",
+          "methods": []
+        },
+        {
+          "name": "main",
+          "kind": "function",
+          "signature": "(argv: list[str] | None = None) -> int",
+          "methods": []
+        }
+      ]
+    },
+    {
+      "module": "cryptocore.csprng",
+      "file": "src/cryptocore/csprng.py",
+      "module_docstring": true,
+      "internal_module": false,
+      "symbols": [
+        {
+          "name": "generate_random_bytes",
+          "kind": "function",
+          "signature": "(num_bytes: int) -> bytes",
+          "methods": []
+        }
+      ]
+    },
+    {
+      "module": "cryptocore.derive",
+      "file": "src/cryptocore/derive.py",
+      "module_docstring": true,
+      "internal_module": false,
+      "symbols": [
+        {
+          "name": "build_parser",
+          "kind": "function",
+          "signature": "()",
+          "methods": []
+        },
+        {
+          "name": "main",
+          "kind": "function",
+          "signature": "(argv)",
+          "methods": []
+        }
+      ]
+    },
+    {
+      "module": "cryptocore.dgst",
+      "file": "src/cryptocore/dgst.py",
+      "module_docstring": true,
+      "internal_module": false,
+      "symbols": [
+        {
+          "name": "build_parser",
+          "kind": "function",
+          "signature": "()",
+          "methods": []
+        },
+        {
+          "name": "main",
+          "kind": "function",
+          "signature": "(argv)",
+          "methods": []
+        }
+      ]
+    },
+    {
+      "module": "cryptocore.digest_io",
+      "file": "src/cryptocore/digest_io.py",
+      "module_docstring": true,
+      "internal_module": false,
+      "symbols": [
+        {
+          "name": "check_output_path",
+          "kind": "function",
+          "signature": "(input_path: str, output_path: str | None) -> None",
+          "methods": []
+        },
+        {
+          "name": "digest_input",
+          "kind": "function",
+          "signature": "(input_path: str, context, *, chunk_size: int = 65536) -> bytes",
+          "methods": []
+        },
+        {
+          "name": "publish_text",
+          "kind": "function",
+          "signature": "(output_path: str, text: str) -> None",
+          "methods": []
+        },
+        {
+          "name": "stdout_text",
+          "kind": "function",
+          "signature": "(text: str) -> None",
+          "methods": []
+        }
+      ]
+    },
+    {
+      "module": "cryptocore.file_io",
+      "file": "src/cryptocore/file_io.py",
+      "module_docstring": true,
+      "internal_module": false,
+      "symbols": [
+        {
+          "name": "CipherContext",
+          "kind": "class",
+          "signature": "(*args, **kwargs)",
+          "methods": [
+            {
+              "name": "update",
+              "signature": "(self, data: bytes) -> bytes"
+            },
+            {
+              "name": "finalize",
+              "signature": "(self) -> bytes"
+            }
+          ]
+        },
+        {
+          "name": "transform_file",
+          "kind": "function",
+          "signature": "(input_path: str | pathlib.Path, output_path: str | pathlib.Path, context_factory: Callable[[bytes], cryptocore.file_io.CipherContext], *, chunk_size: int = 65536, header_size: int = 0, output_prefix: bytes = b'') -> None",
+          "methods": []
+        }
+      ]
+    },
+    {
+      "module": "cryptocore.hash",
+      "file": "src/cryptocore/hash/__init__.py",
+      "module_docstring": true,
+      "internal_module": false,
+      "symbols": []
+    },
+    {
+      "module": "cryptocore.hash._keccak",
+      "file": "src/cryptocore/hash/_keccak.py",
+      "module_docstring": true,
+      "internal_module": true,
+      "symbols": [
+        {
+          "name": "permute",
+          "kind": "function",
+          "signature": "(state, constants)",
+          "methods": []
+        }
+      ]
+    },
+    {
+      "module": "cryptocore.hash._sha256",
+      "file": "src/cryptocore/hash/_sha256.py",
+      "module_docstring": true,
+      "internal_module": true,
+      "symbols": [
+        {
+          "name": "rounds",
+          "kind": "function",
+          "signature": "(state, words, constants)",
+          "methods": []
+        }
+      ]
+    },
+    {
+      "module": "cryptocore.hash.sha256",
+      "file": "src/cryptocore/hash/sha256.py",
+      "module_docstring": true,
+      "internal_module": false,
+      "symbols": [
+        {
+          "name": "SHA256",
+          "kind": "class",
+          "signature": "()",
+          "methods": [
+            {
+              "name": "copy",
+              "signature": "(self)"
+            },
+            {
+              "name": "update",
+              "signature": "(self, data: bytes) -> None"
+            },
+            {
+              "name": "digest",
+              "signature": "(self) -> bytes"
+            },
+            {
+              "name": "hexdigest",
+              "signature": "(self) -> str"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "module": "cryptocore.hash.sha3_256",
+      "file": "src/cryptocore/hash/sha3_256.py",
+      "module_docstring": true,
+      "internal_module": false,
+      "symbols": [
+        {
+          "name": "SHA3_256",
+          "kind": "class",
+          "signature": "()",
+          "methods": [
+            {
+              "name": "copy",
+              "signature": "(self)"
+            },
+            {
+              "name": "update",
+              "signature": "(self, data: bytes) -> None"
+            },
+            {
+              "name": "digest",
+              "signature": "(self) -> bytes"
+            },
+            {
+              "name": "hexdigest",
+              "signature": "(self) -> str"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "module": "cryptocore.kdf",
+      "file": "src/cryptocore/kdf/__init__.py",
+      "module_docstring": true,
+      "internal_module": false,
+      "symbols": []
+    },
+    {
+      "module": "cryptocore.kdf._common",
+      "file": "src/cryptocore/kdf/_common.py",
+      "module_docstring": true,
+      "internal_module": true,
+      "symbols": []
+    },
+    {
+      "module": "cryptocore.kdf.hierarchy",
+      "file": "src/cryptocore/kdf/hierarchy.py",
+      "module_docstring": true,
+      "internal_module": false,
+      "symbols": [
+        {
+          "name": "derive_key",
+          "kind": "function",
+          "signature": "(master_key: bytes, context: str, length: int) -> bytes",
+          "methods": []
+        }
+      ]
+    },
+    {
+      "module": "cryptocore.kdf.pbkdf2",
+      "file": "src/cryptocore/kdf/pbkdf2.py",
+      "module_docstring": true,
+      "internal_module": false,
+      "symbols": [
+        {
+          "name": "pbkdf2_hmac_sha256",
+          "kind": "function",
+          "signature": "(password: bytes, salt: bytes, iterations: int, dklen: int) -> bytes",
+          "methods": []
+        }
+      ]
+    },
+    {
+      "module": "cryptocore.kdf_io",
+      "file": "src/cryptocore/kdf_io.py",
+      "module_docstring": true,
+      "internal_module": false,
+      "symbols": [
+        {
+          "name": "publish_key",
+          "kind": "function",
+          "signature": "(output_path: str, key: bytes) -> None",
+          "methods": []
+        }
+      ]
+    },
+    {
+      "module": "cryptocore.mac",
+      "file": "src/cryptocore/mac/__init__.py",
+      "module_docstring": true,
+      "internal_module": false,
+      "symbols": []
+    },
+    {
+      "module": "cryptocore.mac.hmac",
+      "file": "src/cryptocore/mac/hmac.py",
+      "module_docstring": true,
+      "internal_module": false,
+      "symbols": [
+        {
+          "name": "HMAC",
+          "kind": "class",
+          "signature": "(key: bytes)",
+          "methods": [
+            {
+              "name": "update",
+              "signature": "(self, data: bytes) -> None"
+            },
+            {
+              "name": "copy",
+              "signature": "(self)"
+            },
+            {
+              "name": "digest",
+              "signature": "(self) -> bytes"
+            },
+            {
+              "name": "hexdigest",
+              "signature": "(self) -> str"
+            },
+            {
+              "name": "verify",
+              "signature": "(self, expected: bytes) -> bool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "module": "cryptocore.mac_io",
+      "file": "src/cryptocore/mac_io.py",
+      "module_docstring": true,
+      "internal_module": false,
+      "symbols": [
+        {
+          "name": "read_expected_mac",
+          "kind": "function",
+          "signature": "(path: str) -> bytes",
+          "methods": []
+        }
+      ]
+    },
+    {
+      "module": "cryptocore.modes",
+      "file": "src/cryptocore/modes/__init__.py",
+      "module_docstring": true,
+      "internal_module": false,
+      "symbols": [
+        {
+          "name": "create_context",
+          "kind": "function",
+          "signature": "(mode: str, key: bytes, encrypt: bool, iv: bytes | None = None)",
+          "methods": []
+        }
+      ]
+    },
+    {
+      "module": "cryptocore.modes._common",
+      "file": "src/cryptocore/modes/_common.py",
+      "module_docstring": true,
+      "internal_module": true,
+      "symbols": [
+        {
+          "name": "validate_iv",
+          "kind": "function",
+          "signature": "(iv: bytes) -> bytes",
+          "methods": []
+        },
+        {
+          "name": "xor_bytes",
+          "kind": "function",
+          "signature": "(left: bytes, right: bytes) -> bytes",
+          "methods": []
+        }
+      ]
+    },
+    {
+      "module": "cryptocore.modes._padded",
+      "file": "src/cryptocore/modes/_padded.py",
+      "module_docstring": true,
+      "internal_module": true,
+      "symbols": [
+        {
+          "name": "PaddedMode",
+          "kind": "class",
+          "signature": "(key: bytes, encrypt: bool)",
+          "methods": [
+            {
+              "name": "update",
+              "signature": "(self, data: bytes) -> bytes"
+            },
+            {
+              "name": "finalize",
+              "signature": "(self) -> bytes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "module": "cryptocore.modes._stream",
+      "file": "src/cryptocore/modes/_stream.py",
+      "module_docstring": true,
+      "internal_module": true,
+      "symbols": [
+        {
+          "name": "StreamMode",
+          "kind": "class",
+          "signature": "(key: bytes, iv: bytes, encrypt: bool)",
+          "methods": [
+            {
+              "name": "update",
+              "signature": "(self, data: bytes) -> bytes"
+            },
+            {
+              "name": "finalize",
+              "signature": "(self) -> bytes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "module": "cryptocore.modes.cbc",
+      "file": "src/cryptocore/modes/cbc.py",
+      "module_docstring": true,
+      "internal_module": false,
+      "symbols": [
+        {
+          "name": "CBC",
+          "kind": "class",
+          "signature": "(key: bytes, iv: bytes, encrypt: bool)",
+          "methods": []
+        }
+      ]
+    },
+    {
+      "module": "cryptocore.modes.cfb",
+      "file": "src/cryptocore/modes/cfb.py",
+      "module_docstring": true,
+      "internal_module": false,
+      "symbols": [
+        {
+          "name": "CFB",
+          "kind": "class",
+          "signature": "(key: bytes, iv: bytes, encrypt: bool)",
+          "methods": []
+        }
+      ]
+    },
+    {
+      "module": "cryptocore.modes.ctr",
+      "file": "src/cryptocore/modes/ctr.py",
+      "module_docstring": true,
+      "internal_module": false,
+      "symbols": [
+        {
+          "name": "CTR",
+          "kind": "class",
+          "signature": "(key: bytes, iv: bytes, encrypt: bool)",
+          "methods": []
+        }
+      ]
+    },
+    {
+      "module": "cryptocore.modes.ecb",
+      "file": "src/cryptocore/modes/ecb.py",
+      "module_docstring": true,
+      "internal_module": false,
+      "symbols": [
+        {
+          "name": "ECB",
+          "kind": "class",
+          "signature": "(key: bytes, encrypt: bool)",
+          "methods": []
+        }
+      ]
+    },
+    {
+      "module": "cryptocore.modes.gcm",
+      "file": "src/cryptocore/modes/gcm.py",
+      "module_docstring": true,
+      "internal_module": false,
+      "symbols": [
+        {
+          "name": "inc32",
+          "kind": "function",
+          "signature": "(block: bytes) -> bytes",
+          "methods": []
+        },
+        {
+          "name": "gf_multiply",
+          "kind": "function",
+          "signature": "(x: int, y: int) -> int",
+          "methods": []
+        },
+        {
+          "name": "GCMAuthenticator",
+          "kind": "class",
+          "signature": "(key: bytes, nonce: bytes)",
+          "methods": [
+            {
+              "name": "update_aad",
+              "signature": "(self, data: bytes) -> None"
+            },
+            {
+              "name": "update_ciphertext",
+              "signature": "(self, data: bytes) -> None"
+            },
+            {
+              "name": "finalize",
+              "signature": "(self) -> bytes"
+            },
+            {
+              "name": "verify",
+              "signature": "(self, tag: bytes) -> None"
+            }
+          ]
+        },
+        {
+          "name": "GCMEncryptor",
+          "kind": "class",
+          "signature": "(key: bytes, nonce: bytes)",
+          "methods": [
+            {
+              "name": "update_aad",
+              "signature": "(self, data: bytes) -> None"
+            },
+            {
+              "name": "update",
+              "signature": "(self, data: bytes) -> bytes"
+            },
+            {
+              "name": "finalize",
+              "signature": "(self) -> bytes"
+            }
+          ]
+        },
+        {
+          "name": "GCMDecryptor",
+          "kind": "class",
+          "signature": "(key: bytes, nonce: bytes)",
+          "methods": [
+            {
+              "name": "update_aad",
+              "signature": "(self, data: bytes) -> None"
+            },
+            {
+              "name": "update",
+              "signature": "(self, data: bytes) -> None"
+            },
+            {
+              "name": "finalize",
+              "signature": "(self, tag: bytes) -> None"
+            },
+            {
+              "name": "read",
+              "signature": "(self, size: int = 65536) -> bytes"
+            },
+            {
+              "name": "close",
+              "signature": "(self) -> None"
+            }
+          ]
+        },
+        {
+          "name": "encrypt",
+          "kind": "function",
+          "signature": "(key: bytes, nonce: bytes, plaintext: bytes, aad: bytes = b'') -> tuple[bytes, bytes]",
+          "methods": []
+        },
+        {
+          "name": "decrypt",
+          "kind": "function",
+          "signature": "(key: bytes, nonce: bytes, ciphertext: bytes, tag: bytes, aad: bytes = b'') -> bytes",
+          "methods": []
+        }
+      ]
+    },
+    {
+      "module": "cryptocore.modes.ofb",
+      "file": "src/cryptocore/modes/ofb.py",
+      "module_docstring": true,
+      "internal_module": false,
+      "symbols": [
+        {
+          "name": "OFB",
+          "kind": "class",
+          "signature": "(key: bytes, iv: bytes, encrypt: bool)",
+          "methods": []
+        }
+      ]
+    },
+    {
+      "module": "cryptocore.padding",
+      "file": "src/cryptocore/padding.py",
+      "module_docstring": true,
+      "internal_module": false,
+      "symbols": [
+        {
+          "name": "pad",
+          "kind": "function",
+          "signature": "(data: bytes, block_size: int = 16) -> bytes",
+          "methods": []
+        },
+        {
+          "name": "unpad",
+          "kind": "function",
+          "signature": "(data: bytes, block_size: int = 16) -> bytes",
+          "methods": []
+        }
+      ]
+    }
+  ]
+}

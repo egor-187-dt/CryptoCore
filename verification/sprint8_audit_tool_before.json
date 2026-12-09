@@ -1,0 +1,6 @@
+{
+  "status": "AUDIT_TOOL_FALSE_POSITIVE",
+  "old_sha256": "9839940215ef1a51b0697e4e1526b7b8791aeb61c00b52d0f2d64992c362e637",
+  "reason": "AST import audit confused relative from .hmac import HMAC with absolute standard-library hmac; no runtime/test defect",
+  "original_run_error": "AssertionError on compare_digest import guard"
+}

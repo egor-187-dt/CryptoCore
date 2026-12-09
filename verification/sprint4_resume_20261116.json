@@ -11,9 +11,9 @@
   "sha256sum": {
     "command": [
       "C:/Program Files/Git/usr/bin/sha256sum.exe",
-      "C:/Users/sizov/PycharmProjects/CryptoCore/artifacts/sprint4_completion_20261112/large/large_input.bin"
+      "artifacts/sprint4_completion_20261112/large/large_input.bin"
     ],
-    "stdout": "9e47f0af13e7ef049b193f9669280ed3bfb4f03e7d3ce2e90116b8bb66ffd5ff *C:/Users/sizov/PycharmProjects/CryptoCore/artifacts/sprint4_completion_20261112/large/large_input.bin\n",
+    "stdout": "9e47f0af13e7ef049b193f9669280ed3bfb4f03e7d3ce2e90116b8bb66ffd5ff *artifacts/sprint4_completion_20261112/large/large_input.bin\n",
     "stderr": "",
     "exit_code": 0,
     "seconds": 3.5105294003151357

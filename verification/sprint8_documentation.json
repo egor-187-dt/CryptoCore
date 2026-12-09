@@ -1,0 +1,23 @@
+{
+  "timestamp_utc": "2026-11-30T11:19:15.840113+00:00",
+  "status": "PASSED",
+  "files_sha256": {
+    "docs/API.md": "42a91ad0732857b6fba115c2c349d4538b59bdafbf6958688b4347e10781bea6",
+    "docs/USERGUIDE.md": "3115847fefc2d511c167d093b54a613add002c69edac0c5cd64246ea02092011",
+    "docs/DEVELOPMENT.md": "250f923265089aaef052a07f7d583604ec228e12c6faeb9f039c4c497e069770",
+    "DEMO_GUIDE.md": "2692d352ea51ec4f983f94b0bc4d22d216f368f79e8d5b5ebda7f791aea1574e",
+    "CHANGELOG.md": "4ff98e3a9566c1dee0458abd132319971226ce572732c637e9fbdcc2770ab58f",
+    "CONTRIBUTING.md": "1b58a2bf0a56af124669998d4afc57751999245a316c70fc0a83cf0848ce0f07",
+    "SECURITY.md": "6eebe2d6ed543c3b47ee25c6296f579f0b32fa9c60bfe07b6bba10323e99cebd",
+    "SPRINT8_CONTRACTS.md": "b48be009422b1197e9f8fd0e6092559ac9f19b4ba15543b5f4b8ee72fcc06610"
+  },
+  "inventory": "verification/sprint8_api_inventory.json",
+  "modules": 35,
+  "module_docstrings": 35,
+  "api_examples_executed": 6,
+  "demo_report": "verification\\sprint8_demo_final2.json",
+  "diagram": "docs/API.md#зависимости",
+  "api_review": "All public signatures, parameters/units/limits, results, failures, examples and security notes reviewed in docs/API.md; common contracts explicitly shared by mode/hash classes.",
+  "platform_scope": "Windows 11/Python 3.14.0 tested. Linux/macOS installation instructions supplied, not executed or claimed tested.",
+  "compatibility": "AES128 only; optional CMAC absent; GCM actual module modes.gcm, accepted C18/C19/C25 explicit."
+}

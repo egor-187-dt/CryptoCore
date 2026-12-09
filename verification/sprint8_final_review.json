@@ -1,0 +1,85 @@
+{
+  "timestamp_utc": "2026-11-30T11:25:43.282711+00:00",
+  "status": "PASSED",
+  "source_manifest_files": 120,
+  "unchanged_manifest_files": 119,
+  "post_regression_reporter_changes": {
+    "tools/audit_final.py": {
+      "recorded": "9839940215ef1a51b0697e4e1526b7b8791aeb61c00b52d0f2d64992c362e637",
+      "current": "4cbc01901609e173afe9b018fcf17a9b0b4cdf150644b32787578803cee323da"
+    }
+  },
+  "original_9_requirements_sha256": {
+    "requirements/sprints/m1.md": "d7fd6663a8be00203e5fcb79499876e764fc298f43ba5e318fc6c4aac5bbe537",
+    "requirements/sprints/m2.md": "c2c53a8fbd8ce3ac52961030512b35110b100545711d25fffad9bb5620697a5e",
+    "requirements/sprints/m3.md": "8c3e3feb00144c7373079fa2984984ca71072318659db76f903824eff8591b1a",
+    "requirements/sprints/m4.md": "44489a8b2fabd063ec51d28d865a55ffd02e524d0bf75836bd44d402eb04a0e1",
+    "requirements/sprints/m5.md": "58461dc10b25baa8aeff05a62465b4f1cbc8b00d91d7bb8bff455b3c08f5b668",
+    "requirements/sprints/m6.md": "93d9c4dedc19c14f4b151134de156efbfc21c62d47932e30fa0ca1c32f078cab",
+    "requirements/sprints/m7.md": "b89caeeee5c64e5a3d9a9001c42540b1aeee8aefea397048060dc313dc450d79",
+    "requirements/sprints/m8.md": "bc1346fd1fd956cadc13dcfff246a9302dc3f523795b9a3a65ec09c53fef1f20",
+    "requirements/syllabus_scientific_ru.md": "3c77d7b2a8f03a60c7b92ac460a7e15f5212fea3a70f43d60143c7347acaafa1"
+  },
+  "unchanged_history_reports_sha256": {
+    "NIST_STS_REPORT.md": "50b8297c42d4c73db3e2c059128a6df1bd1e15598df8a8cb8582ae4fdf09b8da",
+    "SPRINT1_REPORT.md": "cc5e5508fc0bac8c216ccdd6f4d995752af99883aa8639e128067c7394ee6c71",
+    "SPRINT2_REPORT.md": "9da88202c22734f89cca8330fc409305cdda9481e67df597d8f1c8106ffe9bfb",
+    "SPRINT3_REPORT.md": "bef14a1419f60166b413a2d5da177d4776824da827e580e3a9a1bc616e0a3554",
+    "SPRINT4_REPORT.md": "45c41afa6a356d35f22f8f6dd0ae5528ecdf2b280c4f11205a4a28d8681d6a76",
+    "SPRINT5_REPORT.md": "e601717e68b65c70ff3a27dc91c0e3b3fb484ca6a2a6ee5d5063ef132ae3123b",
+    "SPRINT6_REPORT.md": "4d385bad8954d5c5139d1cf537bde529f7f3547cef55848e535d9f9a41bf4770",
+    "SPRINT7_REPORT.md": "2491f13189131688ac3d7516296cccfd3e6afd6d6982bdd01500f1a6a00b7970",
+    "STAGE1_AUDIT.md": "bac67bb03554b208cc6c967b298b8e14c5f3ea9c78418e232794f391e656d703",
+    "STAGE2_PROGRESS.md": "79380cd175469d906dad32f87fa130fe482dd61bce7adfc483e1b8450bc73aea"
+  },
+  "legacy_68_results_preserved": true,
+  "all_python_module_docstrings": 94,
+  "local_markdown_links_checked": 1256,
+  "missing_local_links": [],
+  "final_documents_sha256": {
+    "ARCHITECTURE.md": "50814711bdb83fb2104344f6bf8be1cba792eb847e937330dfbf418d3f715c8b",
+    "IMPLEMENTATION_PLAN.md": "16476a97e58f3656d8566ce5758229bda7f3b58ce1c0a2d3b648ebee8c6fc8b9",
+    "PROGRESS_CHECKPOINT.md": "e5b4bb67f965f7260e7318d1e602ed32babbdd1032e486ce6c65020f127b2fb9",
+    "README.md": "d1ac730de17d1660742cdbdebeb6c75bd8e0c2d440e8667ccd2575548701addc",
+    "REQUIREMENTS_CONFLICTS.md": "1c73f46ce81ad8ad6b700d364cd725c7e708ff4ab7e77d87474f8ceef1873c60",
+    "REQUIREMENTS_MATRIX.md": "fbd708b429b50ab3bafd6fe9681106cd64b8321c7c1a1ad7d29a502c7705808d",
+    "STAGE3_PROGRESS.md": "d2ff11b0bbf3e4b29a6b0b434edd8dc2c4a9eef3bbfd90d4b3d0b176b4c49c14",
+    "TESTING.md": "c925a43d06ac744fe1d3ae5e4786cf0d02e0e581a840a1548dd42572e256b03f",
+    "CHANGELOG.md": "4ff98e3a9566c1dee0458abd132319971226ce572732c637e9fbdcc2770ab58f",
+    "CONTRIBUTING.md": "1b58a2bf0a56af124669998d4afc57751999245a316c70fc0a83cf0848ce0f07",
+    "DEMO_GUIDE.md": "2692d352ea51ec4f983f94b0bc4d22d216f368f79e8d5b5ebda7f791aea1574e",
+    "FINAL_ACCEPTANCE_REPORT.md": "9693e57fc8fc69a50305d19af5517b345f92b70236314f6397ab4ae679a13bd6",
+    "FINAL_TEST_REPORT.md": "f566ae578bf5d624e568f5ab8f557c569d412486118cd2b40037f1d22b308866",
+    "SECURITY.md": "6eebe2d6ed543c3b47ee25c6296f579f0b32fa9c60bfe07b6bba10323e99cebd",
+    "SPRINT8_CONTRACTS.md": "b48be009422b1197e9f8fd0e6092559ac9f19b4ba15543b5f4b8ee72fcc06610",
+    "SPRINT8_PLAN.md": "8219b0d2b82cb30c995cb006a88d2179008013ee54ec0beff233f4bc485fa84f",
+    "SPRINT8_REPORT.md": "bd01245c003ef1cc71d701e1383a6d6ac8900d6a542d676459392affd47a2210",
+    "docs/API.md": "42a91ad0732857b6fba115c2c349d4538b59bdafbf6958688b4347e10781bea6",
+    "docs/DEVELOPMENT.md": "250f923265089aaef052a07f7d583604ec228e12c6faeb9f039c4c497e069770",
+    "docs/USERGUIDE.md": "3115847fefc2d511c167d093b54a613add002c69edac0c5cd64246ea02092011"
+  },
+  "heuristic_credential_hits": [],
+  "new_files_over_1_MiB": [],
+  "manual_diff_review": "Only checked writes and sanitized parser diagnostics in runtime. Prior tests retain content and original IDs; changed evidence guards retain original fingerprints and exact AST-diff proof. No runtime crypto substitution, no secret literals. Public fixtures in tests/reports are intentional.",
+  "requirements_counts": {
+    "Must": {
+      "total": 172,
+      "passed": 172
+    },
+    "Should": {
+      "total": 20,
+      "passed": 20
+    },
+    "Could": {
+      "total": 7,
+      "passed": 1
+    }
+  },
+  "acceptance_basis": [
+    "SPRINT6_CONTRACTS.md",
+    "SPRINT7_CONTRACTS.md",
+    "SPRINT8_CONTRACTS.md"
+  ],
+  "publication": "Ready for separate user review and permission; no commit or push performed",
+  "no_heavy_previous_checks_repeated": true
+}
